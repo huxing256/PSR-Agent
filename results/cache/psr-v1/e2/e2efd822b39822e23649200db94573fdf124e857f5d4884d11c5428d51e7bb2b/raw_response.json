@@ -1,0 +1,253 @@
+{
+  "returncode": 0,
+  "raw_text": "{\n  \"packet_sha256\": \"39741a424289b4523561d6e10c1fe8e9d6c19c93e5f07bce512477fa44457995\",\n  \"stage\": \"INITIAL\",\n  \"decisions\": [\n    {\n      \"region_id\": \"R001\",\n      \"action\": \"TARGET\",\n      \"reason_codes\": [\"MATERIAL_DIFFERENCE\", \"SPATIAL_COHERENCE\", \"DETECTOR_AGREEMENT\"],\n      \"evidence_refs\": [\"R001.E02\", \"R001.E03\", \"R001.E04\", \"R001.E05\", \"R001.E08\", \"R001.E09\", \"R001.E10\", \"R001.E11\"],\n      \"queries\": []\n    },\n    {\n      \"region_id\": \"R002\",\n      \"action\": \"TARGET\",\n      \"reason_codes\": [\"MATERIAL_DIFFERENCE\", \"SPATIAL_COHERENCE\", \"DETECTOR_AGREEMENT\"],\n      \"evidence_refs\": [\"R002.E02\", \"R002.E03\", \"R002.E04\", \"R002.E05\", \"R002.E08\", \"R002.E09\", \"R002.E10\", \"R002.E11\"],\n      \"queries\": []\n    },\n    {\n      \"region_id\": \"R003\",\n      \"action\": \"TARGET\",\n      \"reason_codes\": [\"MATERIAL_DIFFERENCE\", \"SPATIAL_COHERENCE\", \"DETECTOR_AGREEMENT\"],\n      \"evidence_refs\": [\"R003.E02\", \"R003.E03\", \"R003.E04\", \"R003.E05\", \"R003.E08\", \"R003.E09\", \"R003.E10\", \"R003.E11\"],\n      \"queries\": []\n    },\n    {\n      \"region_id\": \"R004\",\n      \"action\": \"TARGET\",\n      \"reason_codes\": [\"MATERIAL_DIFFERENCE\", \"SPATIAL_COHERENCE\", \"DETECTOR_AGREEMENT\"],\n      \"evidence_refs\": [\"R004.E02\", \"R004.E03\", \"R004.E04\", \"R004.E05\", \"R004.E08\", \"R004.E09\", \"R004.E10\", \"R004.E11\"],\n      \"queries\": []\n    },\n    {\n      \"region_id\": \"R005\",\n      \"action\": \"QUERY\",\n      \"reason_codes\": [\"MATERIAL_DIFFERENCE\", \"SPATIAL_COHERENCE\", \"BACKGROUND_REPEAT\", \"CONFLICTING_EVIDENCE\"],\n      \"evidence_refs\": [\"R005.E02\", \"R005.E03\", \"R005.E04\", \"R005.E05\", \"R005.E08\", \"R005.E10\", \"R005.E11\"],\n      \"queries\": [\"PROBE_BACKGROUND\"]\n    },\n    {\n      \"region_id\": \"R006\",\n      \"action\": \"BACKGROUND\",\n      \"reason_codes\": [\"BACKGROUND_REPEAT\", \"EDGE_EXPLAINED\"],\n      \"evidence_refs\": [\"R006.E10\", \"R006.E11\"],\n      \"queries\": []\n    },\n    {\n      \"region_id\": \"R007\",\n      \"action\": \"QUERY\",\n      \"reason_codes\": [\"MATERIAL_DIFFERENCE\", \"DETECTOR_AGREEMENT\", \"SPATIAL_COHERENCE\", \"BACKGROUND_REPEAT\", \"CONFLICTING_EVIDENCE\"],\n      \"evidence_refs\": [\"R007.E02\", \"R007.E03\", \"R007.E04\", \"R007.E05\", \"R007.E08\", \"R007.E10\", \"R007.E11\"],\n      \"queries\": [\"PROBE_BACKGROUND\"]\n    },\n    {\n      \"region_id\": \"R008\",\n      \"action\": \"TARGET\",\n      \"reason_codes\": [\"MATERIAL_DIFFERENCE\", \"SPATIAL_COHERENCE\"],\n      \"evidence_refs\": [\"R008.E02\", \"R008.E03\", \"R008.E04\", \"R008.E05\", \"R008.E08\", \"R008.E09\", \"R008.E10\", \"R008.E11\", \"R008.E12\"],\n      \"queries\": []\n    },\n    {\n      \"region_id\": \"R009\",\n      \"action\": \"TARGET\",\n      \"reason_codes\": [\"MATERIAL_DIFFERENCE\", \"SPATIAL_COHERENCE\", \"DETECTOR_AGREEMENT\"],\n      \"evidence_refs\": [\"R009.E02\", \"R009.E03\", \"R009.E04\", \"R009.E05\", \"R009.E08\", \"R009.E09\", \"R009.E10\", \"R009.E11\"],\n      \"queries\": []\n    },\n    {\n      \"region_id\": \"R010\",\n      \"action\": \"QUERY\",\n      \"reason_codes\": [\"MATERIAL_DIFFERENCE\", \"SPATIAL_COHERENCE\", \"BACKGROUND_REPEAT\", \"CONFLICTING_EVIDENCE\"],\n      \"evidence_refs\": [\"R010.E02\", \"R010.E03\", \"R010.E04\", \"R010.E05\", \"R010.E08\", \"R010.E10\", \"R010.E11\"],\n      \"queries\": [\"PROBE_BACKGROUND\"]\n    },\n    {\n      \"region_id\": \"R011\",\n      \"action\": \"QUERY\",\n      \"reason_codes\": [\"MATERIAL_DIFFERENCE\", \"SPATIAL_COHERENCE\", \"BACKGROUND_REPEAT\", \"CONFLICTING_EVIDENCE\"],\n      \"evidence_refs\": [\"R011.E02\", \"R011.E03\", \"R011.E04\", \"R011.E05\", \"R011.E08\", \"R011.E10\", \"R011.E11\"],\n      \"queries\": [\"PROBE_BACKGROUND\", \"QUERY_CONTEXT\"]\n    },\n    {\n      \"region_id\": \"R012\",\n      \"action\": \"TARGET\",\n      \"reason_codes\": [\"MATERIAL_DIFFERENCE\", \"SPATIAL_COHERENCE\", \"DETECTOR_AGREEMENT\"],\n      \"evidence_refs\": [\"R012.E02\", \"R012.E03\", \"R012.E04\", \"R012.E05\", \"R012.E08\", \"R012.E09\", \"R012.E10\", \"R012.E11\"],\n      \"queries\": []\n    }\n  ]\n}",
+  "parsed": {
+    "packet_sha256": "39741a424289b4523561d6e10c1fe8e9d6c19c93e5f07bce512477fa44457995",
+    "stage": "INITIAL",
+    "decisions": [
+      {
+        "region_id": "R001",
+        "action": "TARGET",
+        "reason_codes": [
+          "MATERIAL_DIFFERENCE",
+          "SPATIAL_COHERENCE",
+          "DETECTOR_AGREEMENT"
+        ],
+        "evidence_refs": [
+          "R001.E02",
+          "R001.E03",
+          "R001.E04",
+          "R001.E05",
+          "R001.E08",
+          "R001.E09",
+          "R001.E10",
+          "R001.E11"
+        ],
+        "queries": []
+      },
+      {
+        "region_id": "R002",
+        "action": "TARGET",
+        "reason_codes": [
+          "MATERIAL_DIFFERENCE",
+          "SPATIAL_COHERENCE",
+          "DETECTOR_AGREEMENT"
+        ],
+        "evidence_refs": [
+          "R002.E02",
+          "R002.E03",
+          "R002.E04",
+          "R002.E05",
+          "R002.E08",
+          "R002.E09",
+          "R002.E10",
+          "R002.E11"
+        ],
+        "queries": []
+      },
+      {
+        "region_id": "R003",
+        "action": "TARGET",
+        "reason_codes": [
+          "MATERIAL_DIFFERENCE",
+          "SPATIAL_COHERENCE",
+          "DETECTOR_AGREEMENT"
+        ],
+        "evidence_refs": [
+          "R003.E02",
+          "R003.E03",
+          "R003.E04",
+          "R003.E05",
+          "R003.E08",
+          "R003.E09",
+          "R003.E10",
+          "R003.E11"
+        ],
+        "queries": []
+      },
+      {
+        "region_id": "R004",
+        "action": "TARGET",
+        "reason_codes": [
+          "MATERIAL_DIFFERENCE",
+          "SPATIAL_COHERENCE",
+          "DETECTOR_AGREEMENT"
+        ],
+        "evidence_refs": [
+          "R004.E02",
+          "R004.E03",
+          "R004.E04",
+          "R004.E05",
+          "R004.E08",
+          "R004.E09",
+          "R004.E10",
+          "R004.E11"
+        ],
+        "queries": []
+      },
+      {
+        "region_id": "R005",
+        "action": "QUERY",
+        "reason_codes": [
+          "MATERIAL_DIFFERENCE",
+          "SPATIAL_COHERENCE",
+          "BACKGROUND_REPEAT",
+          "CONFLICTING_EVIDENCE"
+        ],
+        "evidence_refs": [
+          "R005.E02",
+          "R005.E03",
+          "R005.E04",
+          "R005.E05",
+          "R005.E08",
+          "R005.E10",
+          "R005.E11"
+        ],
+        "queries": [
+          "PROBE_BACKGROUND"
+        ]
+      },
+      {
+        "region_id": "R006",
+        "action": "BACKGROUND",
+        "reason_codes": [
+          "BACKGROUND_REPEAT",
+          "EDGE_EXPLAINED"
+        ],
+        "evidence_refs": [
+          "R006.E10",
+          "R006.E11"
+        ],
+        "queries": []
+      },
+      {
+        "region_id": "R007",
+        "action": "QUERY",
+        "reason_codes": [
+          "MATERIAL_DIFFERENCE",
+          "DETECTOR_AGREEMENT",
+          "SPATIAL_COHERENCE",
+          "BACKGROUND_REPEAT",
+          "CONFLICTING_EVIDENCE"
+        ],
+        "evidence_refs": [
+          "R007.E02",
+          "R007.E03",
+          "R007.E04",
+          "R007.E05",
+          "R007.E08",
+          "R007.E10",
+          "R007.E11"
+        ],
+        "queries": [
+          "PROBE_BACKGROUND"
+        ]
+      },
+      {
+        "region_id": "R008",
+        "action": "TARGET",
+        "reason_codes": [
+          "MATERIAL_DIFFERENCE",
+          "SPATIAL_COHERENCE"
+        ],
+        "evidence_refs": [
+          "R008.E02",
+          "R008.E03",
+          "R008.E04",
+          "R008.E05",
+          "R008.E08",
+          "R008.E09",
+          "R008.E10",
+          "R008.E11",
+          "R008.E12"
+        ],
+        "queries": []
+      },
+      {
+        "region_id": "R009",
+        "action": "TARGET",
+        "reason_codes": [
+          "MATERIAL_DIFFERENCE",
+          "SPATIAL_COHERENCE",
+          "DETECTOR_AGREEMENT"
+        ],
+        "evidence_refs": [
+          "R009.E02",
+          "R009.E03",
+          "R009.E04",
+          "R009.E05",
+          "R009.E08",
+          "R009.E09",
+          "R009.E10",
+          "R009.E11"
+        ],
+        "queries": []
+      },
+      {
+        "region_id": "R010",
+        "action": "QUERY",
+        "reason_codes": [
+          "MATERIAL_DIFFERENCE",
+          "SPATIAL_COHERENCE",
+          "BACKGROUND_REPEAT",
+          "CONFLICTING_EVIDENCE"
+        ],
+        "evidence_refs": [
+          "R010.E02",
+          "R010.E03",
+          "R010.E04",
+          "R010.E05",
+          "R010.E08",
+          "R010.E10",
+          "R010.E11"
+        ],
+        "queries": [
+          "PROBE_BACKGROUND"
+        ]
+      },
+      {
+        "region_id": "R011",
+        "action": "QUERY",
+        "reason_codes": [
+          "MATERIAL_DIFFERENCE",
+          "SPATIAL_COHERENCE",
+          "BACKGROUND_REPEAT",
+          "CONFLICTING_EVIDENCE"
+        ],
+        "evidence_refs": [
+          "R011.E02",
+          "R011.E03",
+          "R011.E04",
+          "R011.E05",
+          "R011.E08",
+          "R011.E10",
+          "R011.E11"
+        ],
+        "queries": [
+          "PROBE_BACKGROUND",
+          "QUERY_CONTEXT"
+        ]
+      },
+      {
+        "region_id": "R012",
+        "action": "TARGET",
+        "reason_codes": [
+          "MATERIAL_DIFFERENCE",
+          "SPATIAL_COHERENCE",
+          "DETECTOR_AGREEMENT"
+        ],
+        "evidence_refs": [
+          "R012.E02",
+          "R012.E03",
+          "R012.E04",
+          "R012.E05",
+          "R012.E08",
+          "R012.E09",
+          "R012.E10",
+          "R012.E11"
+        ],
+        "queries": []
+      }
+    ]
+  }
+}

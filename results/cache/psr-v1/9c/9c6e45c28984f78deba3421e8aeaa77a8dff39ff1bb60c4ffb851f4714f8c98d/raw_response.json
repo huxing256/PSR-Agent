@@ -1,0 +1,190 @@
+{
+  "returncode": 0,
+  "raw_text": "{\n  \"packet_sha256\": \"b905b55395243d0a93fa628e3c8f194240d59acac9c6f3eb01a8f62f97bc50cb\",\n  \"stage\": \"REVIEW\",\n  \"decisions\": [\n    {\n      \"region_id\": \"R001\",\n      \"action\": \"TARGET\",\n      \"reason_codes\": [\"MATERIAL_DIFFERENCE\", \"SPATIAL_COHERENCE\"],\n      \"evidence_refs\": [\"R001.E04\", \"R001.E05\", \"R001.E08\", \"R001.E09\", \"R001.E10\", \"R001.E11\"],\n      \"queries\": []\n    },\n    {\n      \"region_id\": \"R002\",\n      \"action\": \"TARGET\",\n      \"reason_codes\": [\"MATERIAL_DIFFERENCE\", \"SPATIAL_COHERENCE\", \"DETECTOR_AGREEMENT\"],\n      \"evidence_refs\": [\"R002.E02\", \"R002.E03\", \"R002.E04\", \"R002.E05\", \"R002.E08\", \"R002.E10\"],\n      \"queries\": []\n    },\n    {\n      \"region_id\": \"R003\",\n      \"action\": \"BACKGROUND\",\n      \"reason_codes\": [\"BACKGROUND_REPEAT\"],\n      \"evidence_refs\": [\"R003.E03\", \"R003.E08\", \"R003.E11\", \"R003.E14\"],\n      \"queries\": []\n    },\n    {\n      \"region_id\": \"R004\",\n      \"action\": \"BACKGROUND\",\n      \"reason_codes\": [\"EDGE_EXPLAINED\"],\n      \"evidence_refs\": [\"R004.E07\", \"R004.E08\", \"R004.E11\"],\n      \"queries\": []\n    },\n    {\n      \"region_id\": \"R005\",\n      \"action\": \"ABSTAIN\",\n      \"reason_codes\": [\"CONFLICTING_EVIDENCE\"],\n      \"evidence_refs\": [\"R005.E03\", \"R005.E04\", \"R005.E05\", \"R005.E08\", \"R005.E11\", \"R005.E14\"],\n      \"queries\": []\n    },\n    {\n      \"region_id\": \"R006\",\n      \"action\": \"BACKGROUND\",\n      \"reason_codes\": [\"GAIN_EXPLAINED\", \"BACKGROUND_REPEAT\"],\n      \"evidence_refs\": [\"R006.E04\", \"R006.E05\", \"R006.E08\", \"R006.E11\"],\n      \"queries\": []\n    },\n    {\n      \"region_id\": \"R007\",\n      \"action\": \"BACKGROUND\",\n      \"reason_codes\": [\"BACKGROUND_REPEAT\"],\n      \"evidence_refs\": [\"R007.E02\", \"R007.E03\", \"R007.E08\", \"R007.E11\"],\n      \"queries\": []\n    },\n    {\n      \"region_id\": \"R008\",\n      \"action\": \"ABSTAIN\",\n      \"reason_codes\": [\"CONFLICTING_EVIDENCE\"],\n      \"evidence_refs\": [\"R008.E03\", \"R008.E04\", \"R008.E05\", \"R008.E08\", \"R008.E10\", \"R008.E11\", \"R008.E14\"],\n      \"queries\": []\n    },\n    {\n      \"region_id\": \"R009\",\n      \"action\": \"BACKGROUND\",\n      \"reason_codes\": [\"BACKGROUND_REPEAT\"],\n      \"evidence_refs\": [\"R009.E03\", \"R009.E04\", \"R009.E08\", \"R009.E11\"],\n      \"queries\": []\n    },\n    {\n      \"region_id\": \"R010\",\n      \"action\": \"BACKGROUND\",\n      \"reason_codes\": [\"BACKGROUND_REPEAT\"],\n      \"evidence_refs\": [\"R010.E02\", \"R010.E03\", \"R010.E04\", \"R010.E08\", \"R010.E11\"],\n      \"queries\": []\n    },\n    {\n      \"region_id\": \"R011\",\n      \"action\": \"BACKGROUND\",\n      \"reason_codes\": [\"EDGE_EXPLAINED\"],\n      \"evidence_refs\": [\"R011.E07\", \"R011.E08\", \"R011.E11\"],\n      \"queries\": []\n    },\n    {\n      \"region_id\": \"R012\",\n      \"action\": \"BACKGROUND\",\n      \"reason_codes\": [\"EDGE_EXPLAINED\", \"BACKGROUND_REPEAT\"],\n      \"evidence_refs\": [\"R012.E04\", \"R012.E08\", \"R012.E11\"],\n      \"queries\": []\n    }\n  ]\n}",
+  "parsed": {
+    "packet_sha256": "b905b55395243d0a93fa628e3c8f194240d59acac9c6f3eb01a8f62f97bc50cb",
+    "stage": "REVIEW",
+    "decisions": [
+      {
+        "region_id": "R001",
+        "action": "TARGET",
+        "reason_codes": [
+          "MATERIAL_DIFFERENCE",
+          "SPATIAL_COHERENCE"
+        ],
+        "evidence_refs": [
+          "R001.E04",
+          "R001.E05",
+          "R001.E08",
+          "R001.E09",
+          "R001.E10",
+          "R001.E11"
+        ],
+        "queries": []
+      },
+      {
+        "region_id": "R002",
+        "action": "TARGET",
+        "reason_codes": [
+          "MATERIAL_DIFFERENCE",
+          "SPATIAL_COHERENCE",
+          "DETECTOR_AGREEMENT"
+        ],
+        "evidence_refs": [
+          "R002.E02",
+          "R002.E03",
+          "R002.E04",
+          "R002.E05",
+          "R002.E08",
+          "R002.E10"
+        ],
+        "queries": []
+      },
+      {
+        "region_id": "R003",
+        "action": "BACKGROUND",
+        "reason_codes": [
+          "BACKGROUND_REPEAT"
+        ],
+        "evidence_refs": [
+          "R003.E03",
+          "R003.E08",
+          "R003.E11",
+          "R003.E14"
+        ],
+        "queries": []
+      },
+      {
+        "region_id": "R004",
+        "action": "BACKGROUND",
+        "reason_codes": [
+          "EDGE_EXPLAINED"
+        ],
+        "evidence_refs": [
+          "R004.E07",
+          "R004.E08",
+          "R004.E11"
+        ],
+        "queries": []
+      },
+      {
+        "region_id": "R005",
+        "action": "ABSTAIN",
+        "reason_codes": [
+          "CONFLICTING_EVIDENCE"
+        ],
+        "evidence_refs": [
+          "R005.E03",
+          "R005.E04",
+          "R005.E05",
+          "R005.E08",
+          "R005.E11",
+          "R005.E14"
+        ],
+        "queries": []
+      },
+      {
+        "region_id": "R006",
+        "action": "BACKGROUND",
+        "reason_codes": [
+          "GAIN_EXPLAINED",
+          "BACKGROUND_REPEAT"
+        ],
+        "evidence_refs": [
+          "R006.E04",
+          "R006.E05",
+          "R006.E08",
+          "R006.E11"
+        ],
+        "queries": []
+      },
+      {
+        "region_id": "R007",
+        "action": "BACKGROUND",
+        "reason_codes": [
+          "BACKGROUND_REPEAT"
+        ],
+        "evidence_refs": [
+          "R007.E02",
+          "R007.E03",
+          "R007.E08",
+          "R007.E11"
+        ],
+        "queries": []
+      },
+      {
+        "region_id": "R008",
+        "action": "ABSTAIN",
+        "reason_codes": [
+          "CONFLICTING_EVIDENCE"
+        ],
+        "evidence_refs": [
+          "R008.E03",
+          "R008.E04",
+          "R008.E05",
+          "R008.E08",
+          "R008.E10",
+          "R008.E11",
+          "R008.E14"
+        ],
+        "queries": []
+      },
+      {
+        "region_id": "R009",
+        "action": "BACKGROUND",
+        "reason_codes": [
+          "BACKGROUND_REPEAT"
+        ],
+        "evidence_refs": [
+          "R009.E03",
+          "R009.E04",
+          "R009.E08",
+          "R009.E11"
+        ],
+        "queries": []
+      },
+      {
+        "region_id": "R010",
+        "action": "BACKGROUND",
+        "reason_codes": [
+          "BACKGROUND_REPEAT"
+        ],
+        "evidence_refs": [
+          "R010.E02",
+          "R010.E03",
+          "R010.E04",
+          "R010.E08",
+          "R010.E11"
+        ],
+        "queries": []
+      },
+      {
+        "region_id": "R011",
+        "action": "BACKGROUND",
+        "reason_codes": [
+          "EDGE_EXPLAINED"
+        ],
+        "evidence_refs": [
+          "R011.E07",
+          "R011.E08",
+          "R011.E11"
+        ],
+        "queries": []
+      },
+      {
+        "region_id": "R012",
+        "action": "BACKGROUND",
+        "reason_codes": [
+          "EDGE_EXPLAINED",
+          "BACKGROUND_REPEAT"
+        ],
+        "evidence_refs": [
+          "R012.E04",
+          "R012.E08",
+          "R012.E11"
+        ],
+        "queries": []
+      }
+    ]
+  }
+}

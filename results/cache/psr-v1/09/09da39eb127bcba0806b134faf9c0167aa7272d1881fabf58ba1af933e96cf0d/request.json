@@ -1,0 +1,1218 @@
+{
+  "protocol_version": "psr-agent-v1",
+  "backend": "codex-cli:gpt-6.2-sol:medium",
+  "system_prompt_sha256": "10de77b5aa0767619c21c279d1f7613f7139e30beb294b93d0740ac3919df630",
+  "packet_sha256": "1c5e35a276b18bf793e29b88a63dfe363f1a8fabbd6c82c62f95242793ab3b61",
+  "evidence_packet": {
+    "schema_version": "psr-evidence-v1",
+    "iteration": 0,
+    "stage": "INITIAL",
+    "radiometry": {
+      "wavelengths_available": false,
+      "has_negative": false,
+      "spectral_axis": "relative_band_order"
+    },
+    "regions": [
+      {
+        "id": "R001",
+        "area_core": 11,
+        "area_support": 52,
+        "scale_support": 4,
+        "evidence": [
+          {
+            "id": "R001.E01",
+            "code": "PRIMARY_TAIL_Q",
+            "available": true,
+            "value": 0.00035
+          },
+          {
+            "id": "R001.E02",
+            "code": "GRX0_TAIL_Q",
+            "available": true,
+            "value": 0.00035
+          },
+          {
+            "id": "R001.E03",
+            "code": "CRD0_TAIL_Q",
+            "available": true,
+            "value": 5e-05
+          },
+          {
+            "id": "R001.E04",
+            "code": "MATERIAL_RESIDUAL_E_MAT",
+            "available": true,
+            "value": 4.9197
+          },
+          {
+            "id": "R001.E05",
+            "code": "MATERIAL_RESIDUAL_ETA",
+            "available": true,
+            "value": 0.479
+          },
+          {
+            "id": "R001.E06",
+            "code": "ROBUST_DIFF_RMS",
+            "available": true,
+            "value": 6.1787
+          },
+          {
+            "id": "R001.E07",
+            "code": "BRIGHTNESS_PERCENTILE",
+            "available": true,
+            "value": 0.9929
+          },
+          {
+            "id": "R001.E08",
+            "code": "SPECTRAL_BLOCK_SUPPORT_OF_8",
+            "available": true,
+            "value": 7
+          },
+          {
+            "id": "R001.E09",
+            "code": "IMPULSE_3BAND_CONCENTRATION",
+            "available": true,
+            "value": 0.0438
+          },
+          {
+            "id": "R001.E10",
+            "code": "SPATIAL_CORE_AREA_AND_COHERENCE",
+            "available": true,
+            "value": {
+              "area_core": 11,
+              "area_support": 52,
+              "spatial_cosine": 0.9932,
+              "scale_support": 4
+            }
+          },
+          {
+            "id": "R001.E11",
+            "code": "EDGE_AND_REPEAT_EXPLANATION",
+            "available": true,
+            "value": {
+              "edge_explanation": 0.1976,
+              "n_repeated_background": 2,
+              "touches_border": false
+            }
+          },
+          {
+            "id": "R001.E12",
+            "code": "STRIPE_ARTIFACT_METRICS",
+            "available": true,
+            "value": {
+              "stripe_energy_ratio": 0.3011,
+              "line_bias_z": 0.574,
+              "line_coverage": 0.01
+            }
+          },
+          {
+            "id": "R001.E13",
+            "code": "CONTINUUM_DEPTH",
+            "available": false,
+            "value": null,
+            "reason": "MISSING_WAVELENGTH_TABLE"
+          }
+        ]
+      },
+      {
+        "id": "R002",
+        "area_core": 58,
+        "area_support": 94,
+        "scale_support": 4,
+        "evidence": [
+          {
+            "id": "R002.E01",
+            "code": "PRIMARY_TAIL_Q",
+            "available": true,
+            "value": 0.00075
+          },
+          {
+            "id": "R002.E02",
+            "code": "GRX0_TAIL_Q",
+            "available": true,
+            "value": 0.00075
+          },
+          {
+            "id": "R002.E03",
+            "code": "CRD0_TAIL_Q",
+            "available": true,
+            "value": 0.00395
+          },
+          {
+            "id": "R002.E04",
+            "code": "MATERIAL_RESIDUAL_E_MAT",
+            "available": true,
+            "value": 2.3736
+          },
+          {
+            "id": "R002.E05",
+            "code": "MATERIAL_RESIDUAL_ETA",
+            "available": true,
+            "value": 0.2522
+          },
+          {
+            "id": "R002.E06",
+            "code": "ROBUST_DIFF_RMS",
+            "available": true,
+            "value": 5.1585
+          },
+          {
+            "id": "R002.E07",
+            "code": "BRIGHTNESS_PERCENTILE",
+            "available": true,
+            "value": 0.9971
+          },
+          {
+            "id": "R002.E08",
+            "code": "SPECTRAL_BLOCK_SUPPORT_OF_8",
+            "available": true,
+            "value": 7
+          },
+          {
+            "id": "R002.E09",
+            "code": "IMPULSE_3BAND_CONCENTRATION",
+            "available": true,
+            "value": 0.0348
+          },
+          {
+            "id": "R002.E10",
+            "code": "SPATIAL_CORE_AREA_AND_COHERENCE",
+            "available": true,
+            "value": {
+              "area_core": 58,
+              "area_support": 94,
+              "spatial_cosine": 0.9984,
+              "scale_support": 4
+            }
+          },
+          {
+            "id": "R002.E11",
+            "code": "EDGE_AND_REPEAT_EXPLANATION",
+            "available": true,
+            "value": {
+              "edge_explanation": 0.0704,
+              "n_repeated_background": 0,
+              "touches_border": true
+            }
+          },
+          {
+            "id": "R002.E12",
+            "code": "STRIPE_ARTIFACT_METRICS",
+            "available": true,
+            "value": {
+              "stripe_energy_ratio": 0.5705,
+              "line_bias_z": 0.655,
+              "line_coverage": 0.07
+            }
+          },
+          {
+            "id": "R002.E13",
+            "code": "CONTINUUM_DEPTH",
+            "available": false,
+            "value": null,
+            "reason": "MISSING_WAVELENGTH_TABLE"
+          }
+        ]
+      },
+      {
+        "id": "R003",
+        "area_core": 5,
+        "area_support": 43,
+        "scale_support": 4,
+        "evidence": [
+          {
+            "id": "R003.E01",
+            "code": "PRIMARY_TAIL_Q",
+            "available": true,
+            "value": 0.00055
+          },
+          {
+            "id": "R003.E02",
+            "code": "GRX0_TAIL_Q",
+            "available": true,
+            "value": 0.00055
+          },
+          {
+            "id": "R003.E03",
+            "code": "CRD0_TAIL_Q",
+            "available": true,
+            "value": 0.00015
+          },
+          {
+            "id": "R003.E04",
+            "code": "MATERIAL_RESIDUAL_E_MAT",
+            "available": true,
+            "value": 4.6216
+          },
+          {
+            "id": "R003.E05",
+            "code": "MATERIAL_RESIDUAL_ETA",
+            "available": true,
+            "value": 0.4105
+          },
+          {
+            "id": "R003.E06",
+            "code": "ROBUST_DIFF_RMS",
+            "available": true,
+            "value": 5.9796
+          },
+          {
+            "id": "R003.E07",
+            "code": "BRIGHTNESS_PERCENTILE",
+            "available": true,
+            "value": 0.9924
+          },
+          {
+            "id": "R003.E08",
+            "code": "SPECTRAL_BLOCK_SUPPORT_OF_8",
+            "available": true,
+            "value": 6
+          },
+          {
+            "id": "R003.E09",
+            "code": "IMPULSE_3BAND_CONCENTRATION",
+            "available": true,
+            "value": 0.0486
+          },
+          {
+            "id": "R003.E10",
+            "code": "SPATIAL_CORE_AREA_AND_COHERENCE",
+            "available": true,
+            "value": {
+              "area_core": 5,
+              "area_support": 43,
+              "spatial_cosine": 0.9967,
+              "scale_support": 4
+            }
+          },
+          {
+            "id": "R003.E11",
+            "code": "EDGE_AND_REPEAT_EXPLANATION",
+            "available": true,
+            "value": {
+              "edge_explanation": 0.0143,
+              "n_repeated_background": 2,
+              "touches_border": false
+            }
+          },
+          {
+            "id": "R003.E12",
+            "code": "STRIPE_ARTIFACT_METRICS",
+            "available": true,
+            "value": {
+              "stripe_energy_ratio": 0.3422,
+              "line_bias_z": 0.951,
+              "line_coverage": 0.04
+            }
+          },
+          {
+            "id": "R003.E13",
+            "code": "CONTINUUM_DEPTH",
+            "available": false,
+            "value": null,
+            "reason": "MISSING_WAVELENGTH_TABLE"
+          }
+        ]
+      },
+      {
+        "id": "R004",
+        "area_core": 5,
+        "area_support": 50,
+        "scale_support": 3,
+        "evidence": [
+          {
+            "id": "R004.E01",
+            "code": "PRIMARY_TAIL_Q",
+            "available": true,
+            "value": 5e-05
+          },
+          {
+            "id": "R004.E02",
+            "code": "GRX0_TAIL_Q",
+            "available": true,
+            "value": 5e-05
+          },
+          {
+            "id": "R004.E03",
+            "code": "CRD0_TAIL_Q",
+            "available": true,
+            "value": 0.00595
+          },
+          {
+            "id": "R004.E04",
+            "code": "MATERIAL_RESIDUAL_E_MAT",
+            "available": true,
+            "value": 0.984
+          },
+          {
+            "id": "R004.E05",
+            "code": "MATERIAL_RESIDUAL_ETA",
+            "available": true,
+            "value": 0.8967
+          },
+          {
+            "id": "R004.E06",
+            "code": "ROBUST_DIFF_RMS",
+            "available": true,
+            "value": 1.039
+          },
+          {
+            "id": "R004.E07",
+            "code": "BRIGHTNESS_PERCENTILE",
+            "available": true,
+            "value": 0.3934
+          },
+          {
+            "id": "R004.E08",
+            "code": "SPECTRAL_BLOCK_SUPPORT_OF_8",
+            "available": true,
+            "value": 0
+          },
+          {
+            "id": "R004.E09",
+            "code": "IMPULSE_3BAND_CONCENTRATION",
+            "available": true,
+            "value": 0.035
+          },
+          {
+            "id": "R004.E10",
+            "code": "SPATIAL_CORE_AREA_AND_COHERENCE",
+            "available": true,
+            "value": {
+              "area_core": 5,
+              "area_support": 50,
+              "spatial_cosine": 0.944,
+              "scale_support": 3
+            }
+          },
+          {
+            "id": "R004.E11",
+            "code": "EDGE_AND_REPEAT_EXPLANATION",
+            "available": true,
+            "value": {
+              "edge_explanation": 0.1111,
+              "n_repeated_background": 0,
+              "touches_border": false
+            }
+          },
+          {
+            "id": "R004.E12",
+            "code": "STRIPE_ARTIFACT_METRICS",
+            "available": true,
+            "value": {
+              "stripe_energy_ratio": 0.2802,
+              "line_bias_z": 1.016,
+              "line_coverage": 0.0
+            }
+          },
+          {
+            "id": "R004.E13",
+            "code": "CONTINUUM_DEPTH",
+            "available": false,
+            "value": null,
+            "reason": "MISSING_WAVELENGTH_TABLE"
+          }
+        ]
+      },
+      {
+        "id": "R005",
+        "area_core": 5,
+        "area_support": 7,
+        "scale_support": 1,
+        "evidence": [
+          {
+            "id": "R005.E01",
+            "code": "PRIMARY_TAIL_Q",
+            "available": true,
+            "value": 0.0009
+          },
+          {
+            "id": "R005.E02",
+            "code": "GRX0_TAIL_Q",
+            "available": true,
+            "value": 0.0009
+          },
+          {
+            "id": "R005.E03",
+            "code": "CRD0_TAIL_Q",
+            "available": true,
+            "value": 0.00115
+          },
+          {
+            "id": "R005.E04",
+            "code": "MATERIAL_RESIDUAL_E_MAT",
+            "available": true,
+            "value": 4.6437
+          },
+          {
+            "id": "R005.E05",
+            "code": "MATERIAL_RESIDUAL_ETA",
+            "available": true,
+            "value": 0.3529
+          },
+          {
+            "id": "R005.E06",
+            "code": "ROBUST_DIFF_RMS",
+            "available": true,
+            "value": 6.2444
+          },
+          {
+            "id": "R005.E07",
+            "code": "BRIGHTNESS_PERCENTILE",
+            "available": true,
+            "value": 0.994
+          },
+          {
+            "id": "R005.E08",
+            "code": "SPECTRAL_BLOCK_SUPPORT_OF_8",
+            "available": true,
+            "value": 6
+          },
+          {
+            "id": "R005.E09",
+            "code": "IMPULSE_3BAND_CONCENTRATION",
+            "available": true,
+            "value": 0.0393
+          },
+          {
+            "id": "R005.E10",
+            "code": "SPATIAL_CORE_AREA_AND_COHERENCE",
+            "available": true,
+            "value": {
+              "area_core": 5,
+              "area_support": 7,
+              "spatial_cosine": 0.9951,
+              "scale_support": 1
+            }
+          },
+          {
+            "id": "R005.E11",
+            "code": "EDGE_AND_REPEAT_EXPLANATION",
+            "available": true,
+            "value": {
+              "edge_explanation": 0.0492,
+              "n_repeated_background": 1,
+              "touches_border": false
+            }
+          },
+          {
+            "id": "R005.E12",
+            "code": "STRIPE_ARTIFACT_METRICS",
+            "available": true,
+            "value": {
+              "stripe_energy_ratio": 0.4221,
+              "line_bias_z": 0.512,
+              "line_coverage": 0.03
+            }
+          },
+          {
+            "id": "R005.E13",
+            "code": "CONTINUUM_DEPTH",
+            "available": false,
+            "value": null,
+            "reason": "MISSING_WAVELENGTH_TABLE"
+          }
+        ]
+      },
+      {
+        "id": "R006",
+        "area_core": 4,
+        "area_support": 16,
+        "scale_support": 2,
+        "evidence": [
+          {
+            "id": "R006.E01",
+            "code": "PRIMARY_TAIL_Q",
+            "available": true,
+            "value": 0.00105
+          },
+          {
+            "id": "R006.E02",
+            "code": "GRX0_TAIL_Q",
+            "available": true,
+            "value": 0.00105
+          },
+          {
+            "id": "R006.E03",
+            "code": "CRD0_TAIL_Q",
+            "available": true,
+            "value": 0.00615
+          },
+          {
+            "id": "R006.E04",
+            "code": "MATERIAL_RESIDUAL_E_MAT",
+            "available": true,
+            "value": 1.4571
+          },
+          {
+            "id": "R006.E05",
+            "code": "MATERIAL_RESIDUAL_ETA",
+            "available": true,
+            "value": 0.6283
+          },
+          {
+            "id": "R006.E06",
+            "code": "ROBUST_DIFF_RMS",
+            "available": true,
+            "value": 1.8467
+          },
+          {
+            "id": "R006.E07",
+            "code": "BRIGHTNESS_PERCENTILE",
+            "available": true,
+            "value": 0.5776
+          },
+          {
+            "id": "R006.E08",
+            "code": "SPECTRAL_BLOCK_SUPPORT_OF_8",
+            "available": true,
+            "value": 2
+          },
+          {
+            "id": "R006.E09",
+            "code": "IMPULSE_3BAND_CONCENTRATION",
+            "available": true,
+            "value": 0.0607
+          },
+          {
+            "id": "R006.E10",
+            "code": "SPATIAL_CORE_AREA_AND_COHERENCE",
+            "available": true,
+            "value": {
+              "area_core": 4,
+              "area_support": 16,
+              "spatial_cosine": 0.9587,
+              "scale_support": 2
+            }
+          },
+          {
+            "id": "R006.E11",
+            "code": "EDGE_AND_REPEAT_EXPLANATION",
+            "available": true,
+            "value": {
+              "edge_explanation": 0.2615,
+              "n_repeated_background": 0,
+              "touches_border": false
+            }
+          },
+          {
+            "id": "R006.E12",
+            "code": "STRIPE_ARTIFACT_METRICS",
+            "available": true,
+            "value": {
+              "stripe_energy_ratio": 0.3857,
+              "line_bias_z": 0.859,
+              "line_coverage": 0.0
+            }
+          },
+          {
+            "id": "R006.E13",
+            "code": "CONTINUUM_DEPTH",
+            "available": false,
+            "value": null,
+            "reason": "MISSING_WAVELENGTH_TABLE"
+          }
+        ]
+      },
+      {
+        "id": "R007",
+        "area_core": 1,
+        "area_support": 33,
+        "scale_support": 3,
+        "evidence": [
+          {
+            "id": "R007.E01",
+            "code": "PRIMARY_TAIL_Q",
+            "available": true,
+            "value": 0.00365
+          },
+          {
+            "id": "R007.E02",
+            "code": "GRX0_TAIL_Q",
+            "available": true,
+            "value": 0.00365
+          },
+          {
+            "id": "R007.E03",
+            "code": "CRD0_TAIL_Q",
+            "available": true,
+            "value": 0.02915
+          },
+          {
+            "id": "R007.E04",
+            "code": "MATERIAL_RESIDUAL_E_MAT",
+            "available": true,
+            "value": 1.3963
+          },
+          {
+            "id": "R007.E05",
+            "code": "MATERIAL_RESIDUAL_ETA",
+            "available": true,
+            "value": 0.4395
+          },
+          {
+            "id": "R007.E06",
+            "code": "ROBUST_DIFF_RMS",
+            "available": true,
+            "value": 2.1061
+          },
+          {
+            "id": "R007.E07",
+            "code": "BRIGHTNESS_PERCENTILE",
+            "available": true,
+            "value": 0.9223
+          },
+          {
+            "id": "R007.E08",
+            "code": "SPECTRAL_BLOCK_SUPPORT_OF_8",
+            "available": true,
+            "value": 6
+          },
+          {
+            "id": "R007.E09",
+            "code": "IMPULSE_3BAND_CONCENTRATION",
+            "available": true,
+            "value": 0.0398
+          },
+          {
+            "id": "R007.E10",
+            "code": "SPATIAL_CORE_AREA_AND_COHERENCE",
+            "available": true,
+            "value": {
+              "area_core": 1,
+              "area_support": 33,
+              "spatial_cosine": 1.0,
+              "scale_support": 3
+            }
+          },
+          {
+            "id": "R007.E11",
+            "code": "EDGE_AND_REPEAT_EXPLANATION",
+            "available": true,
+            "value": {
+              "edge_explanation": 0.5504,
+              "n_repeated_background": 0,
+              "touches_border": false
+            }
+          },
+          {
+            "id": "R007.E12",
+            "code": "STRIPE_ARTIFACT_METRICS",
+            "available": true,
+            "value": {
+              "stripe_energy_ratio": 0.5302,
+              "line_bias_z": 0.736,
+              "line_coverage": 0.04
+            }
+          },
+          {
+            "id": "R007.E13",
+            "code": "CONTINUUM_DEPTH",
+            "available": false,
+            "value": null,
+            "reason": "MISSING_WAVELENGTH_TABLE"
+          }
+        ]
+      },
+      {
+        "id": "R008",
+        "area_core": 1,
+        "area_support": 4,
+        "scale_support": 1,
+        "evidence": [
+          {
+            "id": "R008.E01",
+            "code": "PRIMARY_TAIL_Q",
+            "available": true,
+            "value": 0.00505
+          },
+          {
+            "id": "R008.E02",
+            "code": "GRX0_TAIL_Q",
+            "available": true,
+            "value": 0.00505
+          },
+          {
+            "id": "R008.E03",
+            "code": "CRD0_TAIL_Q",
+            "available": true,
+            "value": 0.00165
+          },
+          {
+            "id": "R008.E04",
+            "code": "MATERIAL_RESIDUAL_E_MAT",
+            "available": true,
+            "value": 0.3567
+          },
+          {
+            "id": "R008.E05",
+            "code": "MATERIAL_RESIDUAL_ETA",
+            "available": true,
+            "value": 0.2764
+          },
+          {
+            "id": "R008.E06",
+            "code": "ROBUST_DIFF_RMS",
+            "available": true,
+            "value": 0.6528
+          },
+          {
+            "id": "R008.E07",
+            "code": "BRIGHTNESS_PERCENTILE",
+            "available": true,
+            "value": 0.395
+          },
+          {
+            "id": "R008.E08",
+            "code": "SPECTRAL_BLOCK_SUPPORT_OF_8",
+            "available": true,
+            "value": 0
+          },
+          {
+            "id": "R008.E09",
+            "code": "IMPULSE_3BAND_CONCENTRATION",
+            "available": true,
+            "value": 0.0695
+          },
+          {
+            "id": "R008.E10",
+            "code": "SPATIAL_CORE_AREA_AND_COHERENCE",
+            "available": true,
+            "value": {
+              "area_core": 1,
+              "area_support": 4,
+              "spatial_cosine": 1.0,
+              "scale_support": 1
+            }
+          },
+          {
+            "id": "R008.E11",
+            "code": "EDGE_AND_REPEAT_EXPLANATION",
+            "available": true,
+            "value": {
+              "edge_explanation": 0.622,
+              "n_repeated_background": 0,
+              "touches_border": false
+            }
+          },
+          {
+            "id": "R008.E12",
+            "code": "STRIPE_ARTIFACT_METRICS",
+            "available": true,
+            "value": {
+              "stripe_energy_ratio": 0.3604,
+              "line_bias_z": 0.654,
+              "line_coverage": 0.0
+            }
+          },
+          {
+            "id": "R008.E13",
+            "code": "CONTINUUM_DEPTH",
+            "available": false,
+            "value": null,
+            "reason": "MISSING_WAVELENGTH_TABLE"
+          }
+        ]
+      },
+      {
+        "id": "R009",
+        "area_core": 3,
+        "area_support": 3,
+        "scale_support": 1,
+        "evidence": [
+          {
+            "id": "R009.E01",
+            "code": "PRIMARY_TAIL_Q",
+            "available": true,
+            "value": 0.01035
+          },
+          {
+            "id": "R009.E02",
+            "code": "GRX0_TAIL_Q",
+            "available": true,
+            "value": 0.01035
+          },
+          {
+            "id": "R009.E03",
+            "code": "CRD0_TAIL_Q",
+            "available": true,
+            "value": 0.00085
+          },
+          {
+            "id": "R009.E04",
+            "code": "MATERIAL_RESIDUAL_E_MAT",
+            "available": true,
+            "value": 0.5284
+          },
+          {
+            "id": "R009.E05",
+            "code": "MATERIAL_RESIDUAL_ETA",
+            "available": true,
+            "value": 0.6704
+          },
+          {
+            "id": "R009.E06",
+            "code": "ROBUST_DIFF_RMS",
+            "available": true,
+            "value": 0.5385
+          },
+          {
+            "id": "R009.E07",
+            "code": "BRIGHTNESS_PERCENTILE",
+            "available": true,
+            "value": 0.4566
+          },
+          {
+            "id": "R009.E08",
+            "code": "SPECTRAL_BLOCK_SUPPORT_OF_8",
+            "available": true,
+            "value": 0
+          },
+          {
+            "id": "R009.E09",
+            "code": "IMPULSE_3BAND_CONCENTRATION",
+            "available": true,
+            "value": 0.0647
+          },
+          {
+            "id": "R009.E10",
+            "code": "SPATIAL_CORE_AREA_AND_COHERENCE",
+            "available": true,
+            "value": {
+              "area_core": 3,
+              "area_support": 3,
+              "spatial_cosine": 1.0,
+              "scale_support": 1
+            }
+          },
+          {
+            "id": "R009.E11",
+            "code": "EDGE_AND_REPEAT_EXPLANATION",
+            "available": true,
+            "value": {
+              "edge_explanation": 0.3245,
+              "n_repeated_background": 8,
+              "touches_border": true
+            }
+          },
+          {
+            "id": "R009.E12",
+            "code": "STRIPE_ARTIFACT_METRICS",
+            "available": true,
+            "value": {
+              "stripe_energy_ratio": 0.5194,
+              "line_bias_z": 0.916,
+              "line_coverage": 0.04
+            }
+          },
+          {
+            "id": "R009.E13",
+            "code": "CONTINUUM_DEPTH",
+            "available": false,
+            "value": null,
+            "reason": "MISSING_WAVELENGTH_TABLE"
+          }
+        ]
+      },
+      {
+        "id": "R010",
+        "area_core": 6,
+        "area_support": 20,
+        "scale_support": 1,
+        "evidence": [
+          {
+            "id": "R010.E01",
+            "code": "PRIMARY_TAIL_Q",
+            "available": true,
+            "value": 0.00355
+          },
+          {
+            "id": "R010.E02",
+            "code": "GRX0_TAIL_Q",
+            "available": true,
+            "value": 0.00355
+          },
+          {
+            "id": "R010.E03",
+            "code": "CRD0_TAIL_Q",
+            "available": true,
+            "value": 0.02045
+          },
+          {
+            "id": "R010.E04",
+            "code": "MATERIAL_RESIDUAL_E_MAT",
+            "available": true,
+            "value": 3.5378
+          },
+          {
+            "id": "R010.E05",
+            "code": "MATERIAL_RESIDUAL_ETA",
+            "available": true,
+            "value": 0.2257
+          },
+          {
+            "id": "R010.E06",
+            "code": "ROBUST_DIFF_RMS",
+            "available": true,
+            "value": 6.6377
+          },
+          {
+            "id": "R010.E07",
+            "code": "BRIGHTNESS_PERCENTILE",
+            "available": true,
+            "value": 0.9969
+          },
+          {
+            "id": "R010.E08",
+            "code": "SPECTRAL_BLOCK_SUPPORT_OF_8",
+            "available": true,
+            "value": 8
+          },
+          {
+            "id": "R010.E09",
+            "code": "IMPULSE_3BAND_CONCENTRATION",
+            "available": true,
+            "value": 0.0421
+          },
+          {
+            "id": "R010.E10",
+            "code": "SPATIAL_CORE_AREA_AND_COHERENCE",
+            "available": true,
+            "value": {
+              "area_core": 6,
+              "area_support": 20,
+              "spatial_cosine": 0.9994,
+              "scale_support": 1
+            }
+          },
+          {
+            "id": "R010.E11",
+            "code": "EDGE_AND_REPEAT_EXPLANATION",
+            "available": true,
+            "value": {
+              "edge_explanation": 0.1889,
+              "n_repeated_background": 0,
+              "touches_border": true
+            }
+          },
+          {
+            "id": "R010.E12",
+            "code": "STRIPE_ARTIFACT_METRICS",
+            "available": true,
+            "value": {
+              "stripe_energy_ratio": 0.5697,
+              "line_bias_z": 0.754,
+              "line_coverage": 0.11
+            }
+          },
+          {
+            "id": "R010.E13",
+            "code": "CONTINUUM_DEPTH",
+            "available": false,
+            "value": null,
+            "reason": "MISSING_WAVELENGTH_TABLE"
+          }
+        ]
+      },
+      {
+        "id": "R011",
+        "area_core": 7,
+        "area_support": 29,
+        "scale_support": 2,
+        "evidence": [
+          {
+            "id": "R011.E01",
+            "code": "PRIMARY_TAIL_Q",
+            "available": true,
+            "value": 0.01095
+          },
+          {
+            "id": "R011.E02",
+            "code": "GRX0_TAIL_Q",
+            "available": true,
+            "value": 0.01095
+          },
+          {
+            "id": "R011.E03",
+            "code": "CRD0_TAIL_Q",
+            "available": true,
+            "value": 0.01005
+          },
+          {
+            "id": "R011.E04",
+            "code": "MATERIAL_RESIDUAL_E_MAT",
+            "available": true,
+            "value": 0.8112
+          },
+          {
+            "id": "R011.E05",
+            "code": "MATERIAL_RESIDUAL_ETA",
+            "available": true,
+            "value": 0.1698
+          },
+          {
+            "id": "R011.E06",
+            "code": "ROBUST_DIFF_RMS",
+            "available": true,
+            "value": 2.0109
+          },
+          {
+            "id": "R011.E07",
+            "code": "BRIGHTNESS_PERCENTILE",
+            "available": true,
+            "value": 0.4763
+          },
+          {
+            "id": "R011.E08",
+            "code": "SPECTRAL_BLOCK_SUPPORT_OF_8",
+            "available": true,
+            "value": 2
+          },
+          {
+            "id": "R011.E09",
+            "code": "IMPULSE_3BAND_CONCENTRATION",
+            "available": true,
+            "value": 0.0936
+          },
+          {
+            "id": "R011.E10",
+            "code": "SPATIAL_CORE_AREA_AND_COHERENCE",
+            "available": true,
+            "value": {
+              "area_core": 7,
+              "area_support": 29,
+              "spatial_cosine": 0.7657,
+              "scale_support": 2
+            }
+          },
+          {
+            "id": "R011.E11",
+            "code": "EDGE_AND_REPEAT_EXPLANATION",
+            "available": true,
+            "value": {
+              "edge_explanation": 0.1666,
+              "n_repeated_background": 0,
+              "touches_border": false
+            }
+          },
+          {
+            "id": "R011.E12",
+            "code": "STRIPE_ARTIFACT_METRICS",
+            "available": true,
+            "value": {
+              "stripe_energy_ratio": 0.3142,
+              "line_bias_z": 0.833,
+              "line_coverage": 0.01
+            }
+          },
+          {
+            "id": "R011.E13",
+            "code": "CONTINUUM_DEPTH",
+            "available": false,
+            "value": null,
+            "reason": "MISSING_WAVELENGTH_TABLE"
+          }
+        ]
+      },
+      {
+        "id": "R012",
+        "area_core": 18,
+        "area_support": 82,
+        "scale_support": 3,
+        "evidence": [
+          {
+            "id": "R012.E01",
+            "code": "PRIMARY_TAIL_Q",
+            "available": true,
+            "value": 0.01495
+          },
+          {
+            "id": "R012.E02",
+            "code": "GRX0_TAIL_Q",
+            "available": true,
+            "value": 0.01495
+          },
+          {
+            "id": "R012.E03",
+            "code": "CRD0_TAIL_Q",
+            "available": true,
+            "value": 0.08585
+          },
+          {
+            "id": "R012.E04",
+            "code": "MATERIAL_RESIDUAL_E_MAT",
+            "available": true,
+            "value": 0.3885
+          },
+          {
+            "id": "R012.E05",
+            "code": "MATERIAL_RESIDUAL_ETA",
+            "available": true,
+            "value": 0.2148
+          },
+          {
+            "id": "R012.E06",
+            "code": "ROBUST_DIFF_RMS",
+            "available": true,
+            "value": 0.8078
+          },
+          {
+            "id": "R012.E07",
+            "code": "BRIGHTNESS_PERCENTILE",
+            "available": true,
+            "value": 0.4504
+          },
+          {
+            "id": "R012.E08",
+            "code": "SPECTRAL_BLOCK_SUPPORT_OF_8",
+            "available": true,
+            "value": 0
+          },
+          {
+            "id": "R012.E09",
+            "code": "IMPULSE_3BAND_CONCENTRATION",
+            "available": true,
+            "value": 0.0535
+          },
+          {
+            "id": "R012.E10",
+            "code": "SPATIAL_CORE_AREA_AND_COHERENCE",
+            "available": true,
+            "value": {
+              "area_core": 18,
+              "area_support": 82,
+              "spatial_cosine": 0.8898,
+              "scale_support": 3
+            }
+          },
+          {
+            "id": "R012.E11",
+            "code": "EDGE_AND_REPEAT_EXPLANATION",
+            "available": true,
+            "value": {
+              "edge_explanation": 0.3432,
+              "n_repeated_background": 15,
+              "touches_border": false
+            }
+          },
+          {
+            "id": "R012.E12",
+            "code": "STRIPE_ARTIFACT_METRICS",
+            "available": true,
+            "value": {
+              "stripe_energy_ratio": 0.414,
+              "line_bias_z": 0.784,
+              "line_coverage": 0.06
+            }
+          },
+          {
+            "id": "R012.E13",
+            "code": "CONTINUUM_DEPTH",
+            "available": false,
+            "value": null,
+            "reason": "MISSING_WAVELENGTH_TABLE"
+          }
+        ]
+      }
+    ]
+  }
+}

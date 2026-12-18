@@ -1,0 +1,26 @@
+{
+  "PSR_PDBSNet_vs_PDBSNet": {
+    "mean_diff": 0.01437624377843697,
+    "median_diff": 0.0,
+    "ci95_lo": 0.0002626257845717322,
+    "ci95_hi": 0.037379987899882096,
+    "wilcoxon_p": 0.1953125,
+    "wins": 5,
+    "ties": 7,
+    "losses": 3,
+    "worst_drop": -0.006582490575070349,
+    "best_gain": 0.157981220657277
+  },
+  "PSR_GTHAD_vs_GTHAD": {
+    "mean_diff": 0.0036292240297193515,
+    "median_diff": 0.0,
+    "ci95_lo": -0.0022552989426898196,
+    "ci95_hi": 0.012829045093881716,
+    "wilcoxon_p": 0.8125,
+    "wins": 4,
+    "ties": 8,
+    "losses": 3,
+    "worst_drop": -0.012408138802591187,
+    "best_gain": 0.06020336252894409
+  }
+}

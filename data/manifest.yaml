@@ -1,0 +1,570 @@
+version: '1.0'
+n_scenes: 15
+potential_duplicate_fingerprints: {}
+scenes:
+  abu-airport-1:
+    scene_id: abu-airport-1
+    collection: ABU
+    source_url: https://github.com/sxt1996/Airport-Beach-Urban-ABU
+    cube_path: data/raw/ABU_repo/abu-airport-1.mat
+    gt_path: data/raw/ABU_repo/abu-airport-1.mat
+    cube_key: data
+    gt_key: map
+    cube_sha256: 0705395c9922948083bdd60a2889300c30d17d901648849705b4f35157b8c780
+    gt_sha256: 0705395c9922948083bdd60a2889300c30d17d901648849705b4f35157b8c780
+    fingerprint: 7532bea3953b
+    n_pixels: 10000
+    n_anomalies: 144
+    anomaly_ratio: 0.0144
+    quality:
+      shape:
+      - 100
+      - 100
+      - 205
+      dtype_original: uint16
+      n_nonfinite_values: 0
+      n_invalid_pixels: 0
+      zero_var_bands: []
+      n_valid_bands: 205
+      min: 0.0
+      max: 6604.0
+      p01: 20.0
+      p99: 2713.0
+      has_negative: false
+    metadata:
+      spectral_axis: relative_band_order
+      wavelength_nm_available: false
+      radiometric_calibration: unknown
+      band_continuity: unknown
+      normalization: raw
+  abu-airport-2:
+    scene_id: abu-airport-2
+    collection: ABU
+    source_url: https://github.com/sxt1996/Airport-Beach-Urban-ABU
+    cube_path: data/raw/ABU_repo/abu-airport-2.mat
+    gt_path: data/raw/ABU_repo/abu-airport-2.mat
+    cube_key: data
+    gt_key: map
+    cube_sha256: 7121476e700001e76191d6ee6bc6f2d5f680c0fe49186b61a57f10fcac7718b9
+    gt_sha256: 7121476e700001e76191d6ee6bc6f2d5f680c0fe49186b61a57f10fcac7718b9
+    fingerprint: 7e5981c52dc8
+    n_pixels: 10000
+    n_anomalies: 87
+    anomaly_ratio: 0.0087
+    quality:
+      shape:
+      - 100
+      - 100
+      - 205
+      dtype_original: uint16
+      n_nonfinite_values: 0
+      n_invalid_pixels: 0
+      zero_var_bands: []
+      n_valid_bands: 205
+      min: 0.0
+      max: 6644.0
+      p01: 21.0
+      p99: 2736.0
+      has_negative: false
+    metadata:
+      spectral_axis: relative_band_order
+      wavelength_nm_available: false
+      radiometric_calibration: unknown
+      band_continuity: unknown
+      normalization: raw
+  abu-airport-3:
+    scene_id: abu-airport-3
+    collection: ABU
+    source_url: https://github.com/sxt1996/Airport-Beach-Urban-ABU
+    cube_path: data/raw/ABU_repo/abu-airport-3.mat
+    gt_path: data/raw/ABU_repo/abu-airport-3.mat
+    cube_key: data
+    gt_key: map
+    cube_sha256: 97b574be2de8c1ae3158b60b4aa34676c59a218398fc096c0dcdf125a6c74495
+    gt_sha256: 97b574be2de8c1ae3158b60b4aa34676c59a218398fc096c0dcdf125a6c74495
+    fingerprint: 1bdf78c48f72
+    n_pixels: 10000
+    n_anomalies: 170
+    anomaly_ratio: 0.017
+    quality:
+      shape:
+      - 100
+      - 100
+      - 205
+      dtype_original: int16
+      n_nonfinite_values: 0
+      n_invalid_pixels: 0
+      zero_var_bands: []
+      n_valid_bands: 205
+      min: -1.0
+      max: 5651.0
+      p01: 13.0
+      p99: 2136.0
+      has_negative: true
+    metadata:
+      spectral_axis: relative_band_order
+      wavelength_nm_available: false
+      radiometric_calibration: unknown
+      band_continuity: unknown
+      normalization: raw
+  abu-airport-4:
+    scene_id: abu-airport-4
+    collection: ABU
+    source_url: https://github.com/sxt1996/Airport-Beach-Urban-ABU
+    cube_path: data/raw/ABU_repo/abu-airport-4.mat
+    gt_path: data/raw/ABU_repo/abu-airport-4.mat
+    cube_key: data
+    gt_key: map
+    cube_sha256: c10cb987f0a75ad5834da2be35e2cfe740660fd9094521dd6d047de535a2a72b
+    gt_sha256: c10cb987f0a75ad5834da2be35e2cfe740660fd9094521dd6d047de535a2a72b
+    fingerprint: 2174654780d2
+    n_pixels: 10000
+    n_anomalies: 60
+    anomaly_ratio: 0.006
+    quality:
+      shape:
+      - 100
+      - 100
+      - 191
+      dtype_original: uint16
+      n_nonfinite_values: 0
+      n_invalid_pixels: 0
+      zero_var_bands: []
+      n_valid_bands: 191
+      min: 1.0
+      max: 5061.0
+      p01: 17.0
+      p99: 2987.0
+      has_negative: false
+    metadata:
+      spectral_axis: relative_band_order
+      wavelength_nm_available: false
+      radiometric_calibration: unknown
+      band_continuity: unknown
+      normalization: raw
+  abu-beach-1:
+    scene_id: abu-beach-1
+    collection: ABU
+    source_url: https://github.com/sxt1996/Airport-Beach-Urban-ABU
+    cube_path: data/raw/ABU_repo/abu-beach-1.mat
+    gt_path: data/raw/ABU_repo/abu-beach-1.mat
+    cube_key: data
+    gt_key: map
+    cube_sha256: b1fa88474fbc06f2e654e4452d8f7f98757c199197e2b7fec1977a5c5753fcb0
+    gt_sha256: b1fa88474fbc06f2e654e4452d8f7f98757c199197e2b7fec1977a5c5753fcb0
+    fingerprint: 3076f1128080
+    n_pixels: 22500
+    n_anomalies: 19
+    anomaly_ratio: 0.0008444444444444444
+    quality:
+      shape:
+      - 150
+      - 150
+      - 188
+      dtype_original: int16
+      n_nonfinite_values: 0
+      n_invalid_pixels: 0
+      zero_var_bands: []
+      n_valid_bands: 188
+      min: -32.0
+      max: 6593.0
+      p01: 0.0
+      p99: 1858.0
+      has_negative: true
+    metadata:
+      spectral_axis: relative_band_order
+      wavelength_nm_available: false
+      radiometric_calibration: unknown
+      band_continuity: unknown
+      normalization: raw
+  abu-beach-2:
+    scene_id: abu-beach-2
+    collection: ABU
+    source_url: https://github.com/sxt1996/Airport-Beach-Urban-ABU
+    cube_path: data/raw/ABU_repo/abu-beach-2.mat
+    gt_path: data/raw/ABU_repo/abu-beach-2.mat
+    cube_key: data
+    gt_key: map
+    cube_sha256: 3ec5f0c5c36b2f98a41f9d9e69946e9f3e6fdbeee0f42b3e402485a4efd9bb80
+    gt_sha256: 3ec5f0c5c36b2f98a41f9d9e69946e9f3e6fdbeee0f42b3e402485a4efd9bb80
+    fingerprint: db0d5d1f8053
+    n_pixels: 10000
+    n_anomalies: 202
+    anomaly_ratio: 0.0202
+    quality:
+      shape:
+      - 100
+      - 100
+      - 193
+      dtype_original: int16
+      n_nonfinite_values: 0
+      n_invalid_pixels: 0
+      zero_var_bands: []
+      n_valid_bands: 193
+      min: -19.0
+      max: 4100.0
+      p01: 0.0
+      p99: 1370.0
+      has_negative: true
+    metadata:
+      spectral_axis: relative_band_order
+      wavelength_nm_available: false
+      radiometric_calibration: unknown
+      band_continuity: unknown
+      normalization: raw
+  abu-beach-3:
+    scene_id: abu-beach-3
+    collection: ABU
+    source_url: https://github.com/sxt1996/Airport-Beach-Urban-ABU
+    cube_path: data/raw/ABU_repo/abu-beach-3.mat
+    gt_path: data/raw/ABU_repo/abu-beach-3.mat
+    cube_key: data
+    gt_key: map
+    cube_sha256: 56622ebe89aa1a37aced4b41286eb0a045677553f637c63f90c8222f1027f576
+    gt_sha256: 56622ebe89aa1a37aced4b41286eb0a045677553f637c63f90c8222f1027f576
+    fingerprint: 7b2483ee9a9d
+    n_pixels: 10000
+    n_anomalies: 11
+    anomaly_ratio: 0.0011
+    quality:
+      shape:
+      - 100
+      - 100
+      - 188
+      dtype_original: int16
+      n_nonfinite_values: 0
+      n_invalid_pixels: 0
+      zero_var_bands: []
+      n_valid_bands: 188
+      min: -34.0
+      max: 5404.0
+      p01: 10.0
+      p99: 2681.0
+      has_negative: true
+    metadata:
+      spectral_axis: relative_band_order
+      wavelength_nm_available: false
+      radiometric_calibration: unknown
+      band_continuity: unknown
+      normalization: raw
+  abu-beach-4:
+    scene_id: abu-beach-4
+    collection: ABU
+    source_url: https://github.com/sxt1996/Airport-Beach-Urban-ABU
+    cube_path: data/raw/ABU_repo/abu-beach-4.mat
+    gt_path: data/raw/ABU_repo/abu-beach-4.mat
+    cube_key: data
+    gt_key: map
+    cube_sha256: 8afeb82db5cffcd942bc595568526ac6ad8635ee1b43050275cf8f8e339b797f
+    gt_sha256: 8afeb82db5cffcd942bc595568526ac6ad8635ee1b43050275cf8f8e339b797f
+    fingerprint: 65e55fc324b2
+    n_pixels: 22500
+    n_anomalies: 68
+    anomaly_ratio: 0.003022222222222222
+    quality:
+      shape:
+      - 150
+      - 150
+      - 102
+      dtype_original: float64
+      n_nonfinite_values: 0
+      n_invalid_pixels: 0
+      zero_var_bands: []
+      n_valid_bands: 102
+      min: 0.0
+      max: 1.0
+      p01: 0.0
+      p99: 0.5520651541593949
+      has_negative: false
+    metadata:
+      spectral_axis: relative_band_order
+      wavelength_nm_available: false
+      radiometric_calibration: unknown
+      band_continuity: unknown
+      normalization: raw
+  abu-urban-1:
+    scene_id: abu-urban-1
+    collection: ABU
+    source_url: https://github.com/sxt1996/Airport-Beach-Urban-ABU
+    cube_path: data/raw/ABU_repo/abu-urban-1.mat
+    gt_path: data/raw/ABU_repo/abu-urban-1.mat
+    cube_key: data
+    gt_key: map
+    cube_sha256: 951d8d9c405d7ae200634dfd5244586545c01a561b1028f0e65e09e562523942
+    gt_sha256: 951d8d9c405d7ae200634dfd5244586545c01a561b1028f0e65e09e562523942
+    fingerprint: 1c297a517128
+    n_pixels: 10000
+    n_anomalies: 67
+    anomaly_ratio: 0.0067
+    quality:
+      shape:
+      - 100
+      - 100
+      - 204
+      dtype_original: int16
+      n_nonfinite_values: 0
+      n_invalid_pixels: 0
+      zero_var_bands: []
+      n_valid_bands: 204
+      min: -50.0
+      max: 6534.0
+      p01: -2.0
+      p99: 2950.0
+      has_negative: true
+    metadata:
+      spectral_axis: relative_band_order
+      wavelength_nm_available: false
+      radiometric_calibration: unknown
+      band_continuity: unknown
+      normalization: raw
+  abu-urban-2:
+    scene_id: abu-urban-2
+    collection: ABU
+    source_url: https://github.com/sxt1996/Airport-Beach-Urban-ABU
+    cube_path: data/raw/ABU_repo/abu-urban-2.mat
+    gt_path: data/raw/ABU_repo/abu-urban-2.mat
+    cube_key: data
+    gt_key: map
+    cube_sha256: ed900cbde844582dd51943f920eac47c3a4e7f4cf3e0ae7612fdfb80b7ee7807
+    gt_sha256: ed900cbde844582dd51943f920eac47c3a4e7f4cf3e0ae7612fdfb80b7ee7807
+    fingerprint: 9a14f7883239
+    n_pixels: 10000
+    n_anomalies: 155
+    anomaly_ratio: 0.0155
+    quality:
+      shape:
+      - 100
+      - 100
+      - 207
+      dtype_original: int16
+      n_nonfinite_values: 0
+      n_invalid_pixels: 0
+      zero_var_bands: []
+      n_valid_bands: 207
+      min: -50.0
+      max: 14060.0
+      p01: -3.0
+      p99: 3079.0
+      has_negative: true
+    metadata:
+      spectral_axis: relative_band_order
+      wavelength_nm_available: false
+      radiometric_calibration: unknown
+      band_continuity: unknown
+      normalization: raw
+  abu-urban-3:
+    scene_id: abu-urban-3
+    collection: ABU
+    source_url: https://github.com/sxt1996/Airport-Beach-Urban-ABU
+    cube_path: data/raw/ABU_repo/abu-urban-3.mat
+    gt_path: data/raw/ABU_repo/abu-urban-3.mat
+    cube_key: data
+    gt_key: map
+    cube_sha256: a4e4ef3c512b72510f5852300a5050e9e544f80abb021d79ee04921c2070598b
+    gt_sha256: a4e4ef3c512b72510f5852300a5050e9e544f80abb021d79ee04921c2070598b
+    fingerprint: ca406c127f13
+    n_pixels: 10000
+    n_anomalies: 52
+    anomaly_ratio: 0.0052
+    quality:
+      shape:
+      - 100
+      - 100
+      - 191
+      dtype_original: uint16
+      n_nonfinite_values: 0
+      n_invalid_pixels: 0
+      zero_var_bands: []
+      n_valid_bands: 191
+      min: 0.0
+      max: 7208.0
+      p01: 9.0
+      p99: 3193.0
+      has_negative: false
+    metadata:
+      spectral_axis: relative_band_order
+      wavelength_nm_available: false
+      radiometric_calibration: unknown
+      band_continuity: unknown
+      normalization: raw
+  abu-urban-4:
+    scene_id: abu-urban-4
+    collection: ABU
+    source_url: https://github.com/sxt1996/Airport-Beach-Urban-ABU
+    cube_path: data/raw/ABU_repo/abu-urban-4.mat
+    gt_path: data/raw/ABU_repo/abu-urban-4.mat
+    cube_key: data
+    gt_key: map
+    cube_sha256: 6d6b81c9688f883a9ca59ff99ebc8053c5be1a14099960c460ba420d8507e676
+    gt_sha256: 6d6b81c9688f883a9ca59ff99ebc8053c5be1a14099960c460ba420d8507e676
+    fingerprint: e5b77c90930c
+    n_pixels: 10000
+    n_anomalies: 272
+    anomaly_ratio: 0.0272
+    quality:
+      shape:
+      - 100
+      - 100
+      - 205
+      dtype_original: int16
+      n_nonfinite_values: 0
+      n_invalid_pixels: 0
+      zero_var_bands: []
+      n_valid_bands: 205
+      min: -2.0
+      max: 19492.0
+      p01: 14.0
+      p99: 2699.0
+      has_negative: true
+    metadata:
+      spectral_axis: relative_band_order
+      wavelength_nm_available: false
+      radiometric_calibration: unknown
+      band_continuity: unknown
+      normalization: raw
+  abu-urban-5:
+    scene_id: abu-urban-5
+    collection: ABU
+    source_url: https://github.com/sxt1996/Airport-Beach-Urban-ABU
+    cube_path: data/raw/ABU_repo/abu-urban-5.mat
+    gt_path: data/raw/ABU_repo/abu-urban-5.mat
+    cube_key: data
+    gt_key: map
+    cube_sha256: 16a50cfca9d6c4783adfd663e9d1e5e948ddaad950912b58577a604c86eb64c5
+    gt_sha256: 16a50cfca9d6c4783adfd663e9d1e5e948ddaad950912b58577a604c86eb64c5
+    fingerprint: 1c60a2203b9c
+    n_pixels: 10000
+    n_anomalies: 232
+    anomaly_ratio: 0.0232
+    quality:
+      shape:
+      - 100
+      - 100
+      - 205
+      dtype_original: int16
+      n_nonfinite_values: 0
+      n_invalid_pixels: 0
+      zero_var_bands: []
+      n_valid_bands: 205
+      min: -1.0
+      max: 7120.0
+      p01: 17.0
+      p99: 3006.0
+      has_negative: true
+    metadata:
+      spectral_axis: relative_band_order
+      wavelength_nm_available: false
+      radiometric_calibration: unknown
+      band_continuity: unknown
+      normalization: raw
+  hydice-urban:
+    scene_id: hydice-urban
+    collection: HYDICE
+    source_url: https://github.com/sxt1996/HYDICE
+    cube_path: data/raw/HYDICE_repo/HYDICE-urban.mat
+    gt_path: data/raw/HYDICE_repo/HYDICE-urban.mat
+    cube_key: data
+    gt_key: map
+    cube_sha256: a998766a7180bcacaf5d2163d57857726d80b42f64b490083de85f072b593f4b
+    gt_sha256: a998766a7180bcacaf5d2163d57857726d80b42f64b490083de85f072b593f4b
+    fingerprint: 63fb62b6bd2f
+    n_pixels: 8000
+    n_anomalies: 21
+    anomaly_ratio: 0.002625
+    quality:
+      shape:
+      - 80
+      - 100
+      - 175
+      dtype_original: float64
+      n_nonfinite_values: 0
+      n_invalid_pixels: 0
+      zero_var_bands: []
+      n_valid_bands: 175
+      min: 0.0
+      max: 1.0
+      p01: 0.052364864864864864
+      p99: 0.7010135135135135
+      has_negative: false
+    metadata:
+      spectral_axis: relative_band_order
+      wavelength_nm_available: false
+      radiometric_calibration: unknown
+      band_continuity: unknown
+      normalization: raw
+  sandiego-100:
+    scene_id: sandiego-100
+    collection: AVIRIS-SanDiego
+    source_url: https://github.com/huyanning/Hyperspectral-Anomaly-Detection
+    cube_path: data/raw/SanDiego_repo/Sandiego.mat
+    gt_path: data/raw/SanDiego_repo/PlaneGT.mat
+    cube_key: Sandiego
+    gt_key: PlaneGT
+    crop_box:
+    - 0
+    - 100
+    - 0
+    - 100
+    remove_bands:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 32
+    - 33
+    - 34
+    - 96
+    - 106
+    - 107
+    - 108
+    - 109
+    - 110
+    - 111
+    - 112
+    - 152
+    - 153
+    - 154
+    - 155
+    - 156
+    - 157
+    - 158
+    - 159
+    - 160
+    - 161
+    - 162
+    - 163
+    - 164
+    - 165
+    - 220
+    - 221
+    - 222
+    - 223
+    cube_sha256: 563799ce06ae6efec3b8c3efbb39816c7722624d51736bc8e127db0cd916fafc
+    gt_sha256: 2e97d8b4f78a8c295c2d2a7f68442b7632ad10a397abbf07d8f38694ac17d24d
+    fingerprint: 451b15d74eae
+    n_pixels: 10000
+    n_anomalies: 57
+    anomaly_ratio: 0.0057
+    quality:
+      shape:
+      - 100
+      - 100
+      - 189
+      dtype_original: int16
+      n_nonfinite_values: 0
+      n_invalid_pixels: 0
+      zero_var_bands: []
+      n_valid_bands: 189
+      min: 20.0
+      max: 7136.0
+      p01: 832.0
+      p99: 4538.0
+      has_negative: false
+    metadata:
+      spectral_axis: relative_band_order
+      wavelength_nm_available: false
+      radiometric_calibration: unknown
+      band_continuity: segmented
+      normalization: raw

@@ -1,0 +1,586 @@
+\documentclass[journal]{IEEEtran}
+
+\usepackage{amsmath,amssymb,amsthm,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{xcolor}
+\definecolor{oursred}{RGB}{192,0,0}
+\newcommand{\ours}[1]{\textcolor{oursred}{#1}}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\textfloatsep}{5pt plus 1.5pt minus 1.5pt}
+\setlength{\dbltextfloatsep}{5pt plus 1.5pt minus 1.5pt}
+\setlength{\floatsep}{4pt plus 1.5pt minus 1.5pt}
+\setlength{\dblfloatsep}{4pt plus 1.5pt minus 1.5pt}
+\setcounter{dbltopnumber}{2}
+\renewcommand{\dbltopfraction}{0.90}
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\textfraction}{0.08}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+
+\title{PSR-Agent: Safeguarded Iterative Background Purification With Certified Rank Retention for High-Dimensional Hyperspectral Anomaly Detection}
+
+% TODO (Optional before submission): Add institution affiliations, corresponding email, and grant numbers inside \thanks{...}.
+\author{
+  Xing~Hu$^*$, Qianqian~Duan$^*$, Huiliang~Shang, and Dawei~Zhang
+  \thanks{$^*$Xing~Hu and Qianqian~Duan contributed equally to this work.}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Unsupervised iterative background refinement in high-dimensional hyperspectral anomaly detection (HAD) can sharpen background estimation when initial detections are accurate, yet frequently triggers severe scene-dependent degradation when rare normal structures or artifacts occupy the upper score tail. We first diagnose this instability theoretically and empirically: for weighted shrinkage Global Reed--Xiaoli (GRX) detectors under a fixed shrinkage target, reducing a pixel's background weight cannot decrease its own anomaly score and strictly increases it whenever the pixel differs from the weighted mean, creating a self-reinforcing positive-feedback trap. We further analyze how ranking-preserving monotone score transformations leave ranking metrics invariant while strongly distorting threshold-integrated 3D-ROC areas, concealing low-false-alarm collapse. To achieve risk-controlled refinement across general imaging paradigms, we propose \textbf{PSR-Agent}, integrating metadata-aware spectral--spatial evidence, active counterfactual background probing, four-layer validation gating with automatic rollback, and two label-free certificates: a whitened background drift bound for GRX and a detector-independent $O(K\log K)$ certified rank projection guaranteeing worst-case $\mathrm{pAUC}_\beta$ retention. Controlled synthetic studies, 15 primary real scenes across 11 classical and recent detectors, and external cross-sensor tests demonstrate that PSR-Agent cuts worst observed low-false-alarm degradation by $60\times$ under strict certification, yields heterogeneous gains across statistical, collaborative, and deep reconstruction detectors with bounded risk under random decision corruption, and reproduces identical evaluation metrics via zero-API offline replay. Source code and frozen replay caches are publicly available at \url{https://github.com/huxing256/PSR-Agent}.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Hyperspectral anomaly detection, agentic reasoning, iterative background purification, 3D-ROC scale sensitivity, certified rank projection, risk-controlled refinement.
+\end{IEEEkeywords}
+
+% ============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+\IEEEPARstart{H}{yperspectral} imaging captures hundreds of contiguous narrow spectral bands across the visible, near-infrared, and shortwave-infrared spectrum, enabling material-level discrimination that conventional three-channel RGB imagery cannot resolve~\cite{matteoli2010tutorial,nasrabadi2014hyperspectral,xiong2020material,su2022hyperspectral}. Within high-dimensional image processing and Earth observation, hyperspectral anomaly detection (HAD) seeks to identify pixels or compact spatial targets whose spectral signatures deviate markedly from their surrounding background without access to target spectral libraries or labeled training data~\cite{reed1990adaptive,shah2022hyperspectral}. Because genuine anomalies---such as aircraft on aprons, vessels at sea, vehicles on urban roads, or localized foreign materials---typically occupy only $0.08\%$ to $2.72\%$ of a scene, operational utility depends overwhelmingly on \emph{low-false-alarm performance}: achieving high detection probability $P_D$ while keeping the false-alarm rate $P_F$ strictly below $10^{-2}$ or $10^{-3}$.
+
+Over three decades, HAD algorithms have evolved across statistical modeling~\cite{reed1990adaptive,chang2002anomaly,kwon2005kernel}, collaborative and low-rank/sparse representations~\cite{li2015collaborative,zhang2016lsmad,xu2016anomaly,qu2018hyperspectral}, tensor and isolation-forest methods~\cite{li2020kifd,li2020pta}, and deep reconstruction networks including Auto-AD~\cite{wang2022auto}, Robust Graph Autoencoders (RGAE)~\cite{fan2022robust}, Guided Autoencoders (GAED)~\cite{xiang2022gaed}, blind-spot networks~\cite{wang2023pdbsnet}, and Transformers~\cite{lian2024gthad}. Despite substantial architectural progress, virtually every unsupervised detector faces a common statistical bottleneck: \emph{background contamination}. Because ground-truth labels are absent, anomalous pixels inevitably participate in fitting the background covariance matrix, local dictionary, or neural reconstruction manifold, biasing the estimated background toward the anomalies and diminishing target--background separability.
+
+To purify background estimation, iterative reweighting strategies such as Iteratively Reweighted RX (IRW-GRX)~\cite{taitano2010adaptive}, Weighted-RXD~\cite{guo2014weighted}, and self-weighted autoencoders~\cite{wang2022auto} iteratively downweight high-scoring pixels and refit the background model. Yet, as illustrated in Fig.~\ref{fig:principle}(a), blind score-driven iteration harbors a dangerous failure mechanism. Whenever the initial upper tail contains rare normal background objects (e.g., bright roofs, coastal glare, or structural edges), downweighting those pixels mechanically amplifies their own anomaly scores (Proposition~\ref{prop:self_feedback}). As those false alarms explode in magnitude ($2.7\times$--$7.5\times$ on real benchmarks), they evict genuine targets from the low-false-alarm operating regime. Paradoxically, this collapse can be camouflaged by conventional threshold-integrated 3D-ROC metrics~\cite{chang2021effective}: inflating the maximum score compresses normalized background scores toward zero, producing an illusory drop in $\mathrm{AUC}_{(F,\tau)}$ even as low-FPR detection collapses.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.86\textwidth]{figures/fig_principle.pdf}
+  \caption{Working principle of PSR-Agent versus blind iterative refinement. (a) Blind score-driven reweighting (IRW-GRX) downweights rare bright normal backgrounds in the upper tail, inducing self-amplification under Proposition~1 and degrading low-FPR $\mathrm{pAUC}_{0.01}$ on 12 of 15 benchmark scenes. (b) PSR-Agent acts as a risk-controlled sequential controller: it proposes multi-scale rank-tail candidates, separates spectral material differences from gain-only illumination shifts, invokes counterfactual background probes under anti-hallucination validation, enforces drift/rollback gating, and certifies low-FPR ranking via Proposition~3.}
+  \label{fig:principle}
+\end{figure*}
+
+Meanwhile, large language model (LLM) agents equipped with structured tool calling, tree search, and interactive environment interfaces~\cite{wei2022chain,yao2023react,schick2023toolformer,shinn2023reflexion,zhou2024lats,yang2024sweagent,wang2024survey_agents} have begun permeating remote sensing workflows~\cite{hu2023rsgpt,guo2024rschatgpt,liu2024changeagent,singh2024geollm,shabbir2025thinkgeo}. However, transplanting generic RGB-centric LLM wrappers into hyperspectral anomaly detection raises four severe scientific obstacles: (i) standard vision--language models cannot natively parse 200-band spectral vectors, while collapsing cubes to pseudo-RGB discards diagnostic spectral residuals; (ii) public HAD datasets frequently lack calibrated wavelength tables and contain negative radiometric values, inviting physically invalid wavelength hallucinations; (iii) allowing an LLM to output arbitrary pixel weights directly risks unbounded covariance collapse or semantic shortcutting on memorized scenes; and (iv) live hosted LLM calls undermine bit-exact scientific reproducibility.
+
+To bridge this gap, we reframe unsupervised HAD refinement as a \emph{risk-controlled sequential background intervention problem} and introduce \textbf{PSR-Agent} (Physics-Guided Agentic Reasoning for Safeguarded Iterative Background Purification), depicted conceptually in Fig.~\ref{fig:principle}(b). Instead of replacing numerical detectors with black-box LLM prompts, PSR-Agent operates through an auditable closed loop (\texttt{Detect} $\to$ \texttt{Propose} $\to$ \texttt{Investigate} $\to$ \texttt{Intervene} $\to$ \texttt{Verify} $\to$ \texttt{Accept/Rollback}). The agent inspects anonymous, metadata-aware spectral--spatial evidence, actively requests deterministic counterfactual probes (\texttt{PROBE\_BACKGROUND}) to test how reweighting a suspect region affects global covariance drift and sibling candidates, and outputs strictly schema-validated discrete actions. A deterministic numerical controller then translates those actions into bounded trust weights and verifies every candidate model through a four-layer validation gate backed by explicit mathematical certificates and automatic rollback.
+
+Our main contributions address four core gaps in unsupervised hyperspectral anomaly detection:
+\begin{enumerate}
+  \item \textbf{Diagnosing blind iterative collapse and 3D-ROC scale sensitivity.} Existing iterative HAD methods frequently suffer sudden low-false-alarm degradation that conventional 3D-ROC scores can mask. We derive the self-feedback mechanism of weighted shrinkage RX detection and quantify how monotone score transformations distort threshold-integrated 3D-ROC areas without changing rankings, motivating a frozen, scale-invariant low-FPR evaluation protocol.
+  \item \textbf{Physics-guided agentic reasoning for hyperspectral background purification (PSR-Agent).} Rather than feeding pseudo-RGB renderings to generic vision--language wrappers that risk hallucinating missing wavelengths, we construct a metadata-aware spectral--spatial evidence bridge (separating material anomalies from illumination shifts and sensor striping) coupled with deterministic counterfactual background probing (\texttt{PROBE\_BACKGROUND}) under strict anti-hallucination validation.
+  \item \textbf{Label-free mathematical safeguards and offline replayability.} To prevent unconstrained updates from destabilizing background models, we introduce a four-layer validation gate with automatic rollback, a whitened covariance drift bound for GRX, a detector-independent $O(K\log K)$ certified rank projection guaranteeing worst-case $\mathrm{pAUC}_\beta$ retention, and a SHA-256 content-addressed cache enabling zero-API offline replay.
+  \item \textbf{Comprehensive cross-detector evaluation and boundary analysis.} Benchmarked across 15 real scenes against 11 classical and recent (2022--2025) detectors, strict certification reduces the largest observed low-FPR degradation relative to GRX from $0.3431$ under blind iterative reweighting to $0.0057$ ($60\times$ reduction), yields macro-mean gains across GRX, CRD, Auto-AD, PDBSNet, and GT-HAD alongside transparent statistical and graph-boundary analysis, and preserves tight worst-scene bounds under up to 40\% random decision corruption.
+\end{enumerate}
+
+% ============================================================================
+\section{Related Work}
+\label{sec:related}
+
+\subsection{Classical Statistical, Representation, and Iterative HAD}
+The Global Reed--Xiaoli (GRX) detector~\cite{reed1990adaptive} remains the foundational statistical benchmark for HAD, modeling background spectra as a single multivariate Gaussian and scoring pixels by Mahalanobis distance. Subsequent refinements addressed local non-stationarity via Local RX and dual-window variants~\cite{chang2002anomaly}, nonlinear spectral manifolds via Kernel RX~\cite{kwon2005kernel}, and edge-preserving spatial filtering~\cite{kang2017hyperspectral}. Recognizing that anomalies contaminate global background moments, Weighted-RXD~\cite{guo2014weighted} and Iterative RX~\cite{taitano2010adaptive} downweighted outlier-like pixels using score-dependent heuristics, while robust M-estimation and shrinkage covariance estimators~\cite{ledoit2004well} stabilized high-dimensional covariance inversion.
+
+To relax Gaussianity assumptions, Collaborative Representation Detection (CRD)~\cite{li2015collaborative} approximates each test pixel as a regularized linear combination of its surrounding dual-window dictionary atoms. Low-rank and sparse matrix decomposition methods---including LSMAD~\cite{zhang2016lsmad}, LRASR~\cite{xu2016anomaly}, and spectral--spatial low-rank models~\cite{qu2018hyperspectral}---separate a low-rank background subspace from a sparse anomaly matrix. Graph pixel selection~\cite{yuan2016hyperspectral}, kernel isolation forests (KIFD)~\cite{li2020kifd}, prior-based tensor approximation (PTA)~\cite{li2020pta}, and irregular tensor low-rank representations~\cite{han2025itlr} further exploited spectral--spatial geometry. Comprehensive benchmarks~\cite{su2022hyperspectral,shah2022hyperspectral} highlight that while CRD and low-rank methods often surpass GRX at low false-alarm rates, iterative feedback without false-alarm verification remains vulnerable to amplifying rare background structures.
+
+\subsection{Deep Reconstruction, Foundation Models, and HAD Evaluation}
+Deep neural networks have reshaped both general image anomaly detection~\cite{lu2024heterogeneous,feng2025bigrid} and hyperspectral anomaly detection by learning nonlinear background manifolds without explicit distributional formulas~\cite{li2017transferred,xie2019spectral,jiang2020hadgan}. Low-Rank Embedded Networks (LREN)~\cite{jiang2021lren} and interpretable deep unfolding networks such as LRR-Net~\cite{li2023lrrnet} embed low-rank priors into neural layers; Auto-AD~\cite{wang2022auto} trains a fully convolutional autoencoder with internal adaptive pixel weighting; RGAE~\cite{fan2022robust} combines $\ell_{2,1}$ robust reconstruction with superpixel graph Laplacian regularization~\cite{achanta2012slic}; GAED~\cite{xiang2022gaed} introduces guided feedback into autoencoder decoding; PDBSNet~\cite{wang2023pdbsnet} employs pixel-shuffle blind-spot masking; and AETNet~\cite{li2023aetnet} learns generalizable anomaly enhancement alongside HAD100. More recently, 2024--2026 architectures have expanded HAD into multi-scale autoencoder suppression and self-supervised masked graph autoencoders~\cite{tu2025msass,tu2025smgae}, hyperbolic autoencoders~\cite{sun2024hyperbolic}, sliding dual-window and finite-attention self-supervised networks~\cite{wang2024s2dwrn,wang2024finite}, gated Transformers (GT-HAD~\cite{lian2024gthad}), state-space Mamba models (MMR-HAD~\cite{fu2025mmrhad} and Mamba-diffusion~\cite{sun2024mambadiff}), spectral diffusion models (DWSDiff~\cite{chen2025dwsdiff} and BSDM~\cite{ma2026bsdm}), and channel-adaptive hyperspectral foundation models including SpectralGPT~\cite{hong2024spectralgpt}, HyperSIGMA~\cite{wang2025hypersigma}, and HyperFree~\cite{li2025hyperfree}.
+
+For performance evaluation, Chang~\cite{chang2021effective} popularized 3D-ROC analysis, extending 2D $\mathrm{AUC}_{(D,F)}$ with threshold-dependent areas $\mathrm{AUC}_{(D,\tau)}$, $\mathrm{AUC}_{(F,\tau)}$, and derived ratios such as $\mathrm{AUC}_{\mathrm{SNPR}}$. While 3D-ROC captures threshold behavior, Section~\ref{sec:theory} shows that threshold integrals are directly sensitive to monotone score scaling and must be paired with scale-invariant low-FPR metrics ($\mathrm{pAUC}_{0.01}$, $P_D@P_F\le 10^{-2}$, and AUPR).
+
+\subsection{Multimodal LLMs and Agentic Reasoning in Remote Sensing}
+General-purpose LLM agents have progressed from chain-of-thought prompting~\cite{wei2022chain} to interleaved reasoning and acting (ReAct~\cite{yao2023react}), self-taught tool execution (Toolformer~\cite{schick2023toolformer}), iterative self-critique (Reflexion~\cite{shinn2023reflexion}), tree-search planning (LATS~\cite{zhou2024lats}), and structured agent--computer interfaces and realistic benchmarks (SWE-agent~\cite{yang2024sweagent}, AgentBench~\cite{liu2024agentbench}, and OSWorld~\cite{xie2024osworld}), as surveyed in~\cite{wang2024survey_agents}. In remote sensing, vision--language foundation models such as RemoteCLIP~\cite{liu2024remoteclip}, RSGPT~\cite{hu2023rsgpt}, GeoChat~\cite{kuckreja2024geochat}, EarthGPT~\cite{zhang2024earthgpt}, and SkyEyeGPT~\cite{zhan2025skyeyegpt} align overhead imagery with natural language, while agentic pipelines and geospatial benchmarks---including Remote Sensing ChatGPT~\cite{guo2024rschatgpt}, Change-Agent~\cite{liu2024changeagent}, GeoLLM-Engine~\cite{singh2024geollm}, ThinkGeo~\cite{shabbir2025thinkgeo}, and Earth-Agent~\cite{feng2025earthagent}---orchestrate multi-step remote sensing tool use.
+
+However, existing remote sensing agents predominantly focus on RGB/multispectral semantic recognition or open-ended tool chaining without formal stability guarantees when modifying numerical estimators. PSR-Agent departs fundamentally from open-loop tool wrappers by embedding agentic reasoning inside a \emph{physics-constrained, counterfactually probed, mathematically certified} background-estimation loop tailored specifically to high-dimensional, often uncalibrated hyperspectral cubes.
+
+% ============================================================================
+\section{Why Blind Iterative Refinement Fails: Core Principles}
+\label{sec:theory}
+
+Rather than stacking extensive derivations, we isolate three concise mathematical principles that govern unsupervised iterative HAD and directly motivate PSR-Agent.
+
+\subsection{Weighted Shrinkage GRX and the Self-Feedback Trap}
+Let $X \in \mathbb{R}^{N \times B}$ denote an unfolded hyperspectral cube with $N = HW$ pixels, $B$ bands, and background trust weights $w_i \in [\epsilon_w, w_{\max}]$ (normalized as $p_i = w_i / \sum_j w_j$). Using the weighted mean $\mu = \sum_i p_i x_i$ and sample covariance $C = \sum_i p_i (x_i - \mu)(x_i - \mu)^\top$, we stabilize high-dimensional inversion via fixed-target diagonal shrinkage~\cite{ledoit2004well}:
+\begin{equation}
+  \Sigma = (1-\rho) C + \rho T, \qquad s_i = (x_i - \mu)^\top \Sigma^{-1} (x_i - \mu),
+  \label{eq:shrinkage}
+\end{equation}
+where $T = \mathrm{diag}(\max(\mathrm{diag}(C^{(0)}), \tau))$ is frozen at initialization so $\Sigma \succeq \rho\tau I$.
+
+\begin{proposition}[Self-Feedback Instability of Weighted Shrinkage GRX]
+\label{prop:self_feedback}
+Under~\eqref{eq:shrinkage} with fixed $T \succ 0$ and $\rho \in [0,1)$ (assuming invertible $C$ when $\rho=0$), the single-coordinate sensitivity of pixel $i$'s anomaly score to its own log-weight (holding all other weights fixed) is non-positive, with strict inequality whenever $d_i = x_i - \mu \neq 0$:
+\begin{equation}
+  \frac{\partial s_i}{\partial \log w_i}
+  = -p_i\!\left[s_i + (1-\rho)s_i^2 + \rho\, d_i^\top \Sigma^{-1} T \Sigma^{-1} d_i\right] \le 0.
+  \label{eq:prop1_prime}
+\end{equation}
+When $\rho=0$, this reduces to $-p_i(s_i + s_i^2) \le 0$.
+\end{proposition}
+
+\textbf{Physical implication.} Equation~\eqref{eq:prop1_prime} reveals why blind iterative reweighting is inherently risky: lowering $w_i$ on \emph{any} pixel---even a completely normal bright roof---mechanically inflates its own anomaly score, creating a self-fulfilling feedback loop. Conversely, cautiously raising $w_i$ on a verified rare background region suppresses its false-alarm score. However, because changing $w_i$ shifts $(\mu, \Sigma)$ globally and can move other pixels' scores in either direction, freezing a false alarm's weight alone is insufficient; shadow refitting and whole-map validation are essential.
+
+\subsection{Why Global Residual Minimization Cannot Serve as a Stopping Rule}
+A tempting unsupervised stopping criterion is monotonic reduction of full-image reconstruction error. Yet a simple 1-D example disproves it: with background $\{-1,0,1\}$ ($w=1$) and anomalies $\{3,3\}$ ($w=0.01$), initial separation is perfect ($\mathrm{AUROC}=1$). Erroneously restoring $w=1$ on the anomalies pulls the mean to $1.2$, reducing total unweighted squared residual by $35\%$ ($19.76 \to 12.80$), yet drops $\mathrm{AUROC}$ from $1$ to $2/3$ because normal pixel $-1$ now lies farther from the mean than the anomalies. Stopping criteria must therefore evaluate target--background ranking consistency rather than unconstrained global residual.
+
+\subsection{Scale Sensitivity of Threshold-Integrated 3D-ROC Metrics}
+For normalized scores $s_i \in [0,1]$ and binary labels $y_i \in \{0,1\}$, exact step integration of the 3D-ROC threshold areas~\cite{chang2021effective} satisfies
+\begin{equation}
+  \mathrm{AUC}_{(D,\tau)} = \frac{1}{N_+}\sum_{y_i=1} s_i, \qquad
+  \mathrm{AUC}_{(F,\tau)} = \frac{1}{N_-}\sum_{y_i=0} s_i.
+  \label{eq:3droc_identity}
+\end{equation}
+Consequently, any strictly increasing transform $s'_i = s_i^\gamma$ ($\gamma > 1$) preserves all ranking metrics ($\mathrm{AUC}_{(D,F)}$, $\mathrm{pAUC}_\beta$, AUPR, $P_D@P_F$) identically while reducing both class-conditional threshold areas $\mathrm{AUC}_{(D,\tau)}$ and $\mathrm{AUC}_{(F,\tau)}$; depending on the score distributions, their ratio $\mathrm{AUC}_{\mathrm{SNPR}} = \mathrm{AUC}_{(D,\tau)} / \mathrm{AUC}_{(F,\tau)}$ can shift dramatically and grow arbitrarily large when top-scoring anomalies exceed background scores. Blind iterative detectors inadvertently trigger this scale illusion whenever an amplified false alarm inflates $s_{\max}$. We therefore freeze linear min--max normalization and adopt scale-invariant low-FPR metrics---primarily normalized $\mathrm{pAUC}_{0.01} = \frac{1}{0.01}\int_0^{0.01} P_D(u)\,du$, achievable $P_D@P_F\le 10^{-2}$, AUPR, and the strictly offline \emph{Initial-miss Recovery Rate} $R_{\mathrm{new}} = |\mathcal{Y}_+ \cap (\mathcal{D}_T \setminus \mathcal{C}_0)| / |\mathcal{Y}_+ \setminus \mathcal{C}_0|$ measuring newly recovered anomaly pixels outside the initial proposal mask $\mathcal{C}_0$ at $P_F \le 10^{-2}$.
+
+% ============================================================================
+\section{The PSR-Agent Framework}
+\label{sec:method}
+
+Fig.~\ref{fig:architecture} illustrates the end-to-end architecture of PSR-Agent across three modular stages, strictly isolated from ground-truth evaluation by a zero-leakage firewall. Below we detail each module with its dedicated schematic.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.86\textwidth]{figures/fig_architecture.pdf}
+  \caption{End-to-end technical overview of PSR-Agent across three decoupled modules and a strict offline evaluation firewall. Module~I proposes multi-scale rank-tail candidates and computes metadata-aware spectral--spatial evidence; Module~II executes isolated agentic reasoning with counterfactual probing and zero-API SHA-256 replay caching; Module~III applies damped, budgeted weight updates across pluggable detectors (GRX, CRD, Auto-AD, PDBSNet, GT-HAD, RGAE) governed by a four-layer validation gate and certified rank projection.}
+  \label{fig:architecture}
+\end{figure*}
+
+\subsection{Module I: Multi-Scale Proposal and Metadata-Aware Evidence Bridge}
+
+As shown schematically in Fig.~\ref{fig:mod1}, Module~I bridges raw hyperspectral cubes and structured agentic evidence without assuming calibrated wavelengths or positive-only intensities.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig_mod1_bridge.pdf}
+  \caption{Module~I schematic: rank-invariant 4-scale proposal pyramid, core-excluded concentric background rings $A_r$, and weighted non-negative affine decomposition separating spectral material shape ($E^{\mathrm{mat}}, \eta_r$) from illumination gain.}
+  \label{fig:mod1}
+\end{figure}
+
+\subsubsection{Separated Views and Multi-Scale Rank-Tail Proposals}
+Because public HAD scenes frequently contain negative values and lack calibrated nanometer axes, we maintain three strictly separated views: native signed intensities $X_{\mathrm{native}}$, bandwise median--MAD standardized $X_{\mathrm{robust}}$, and $[0,1]$-scaled $X_{\mathrm{net}}$ (used exclusively by neural detectors). We never add $+|X_{\min}|$ to fabricate reflectances or interpolate synthetic wavelengths; continuum-removal depth is explicitly flagged \texttt{unavailable} when wavelengths are absent or negative values occur.
+
+To keep candidate extraction invariant to detector score scale, scores $S_t$ are converted into descending mid-rank tail probabilities $q_i \in (0,1]$ and log-tail intensities $L_i = -\log_{10}\max(q_i, \frac{1}{2N})$. Masked Gaussian smoothing across four spatial scales $\sigma \in \{0, 0.8, 1.6, 3.2\}$, hysteresis thresholding, persistence-gated watershed splitting, and cross-scale IoU/IoM merging yield $K \le 12$ ($100\times 100$) or $K \le 16$ ($150\times 150$) regions with core mask $C_R$ and support mask $R$. A 25\% secondary exploration channel ($0.01 < q_0 \le 0.10$) supported by coarser-scale persistence or frozen auxiliary CRD ensures suppressed targets remain discoverable.
+
+\subsubsection{Metadata-Aware Spectral--Spatial Evidence}
+Around each region $R$, three concentric core-excluded background rings $A_r(R)$ at Euclidean radii $(1,4]$, $(4,8]$, and $(8,15]$ provide local reference spectra $a_r$ and robust scales $d_r$. To separate gain/brightness scaling of normal roofs from genuine spectral material differences, we fit a weighted non-negative affine model to the candidate median spectrum $c$:
+\begin{equation}
+  c \approx g_r^* a_r + b_r^* \mathbf{1}\ (g_r^* \ge 0), \qquad
+  \eta_r = \frac{\|(c - g_r^* a_r - b_r^*\mathbf{1})/d_r\|_2^2}{\|(c - a_r)/d_r\|_2^2 + \epsilon},
+  \label{eq:mat_decomp}
+\end{equation}
+yielding the clipped RMS material residual $E_r^{\mathrm{mat}}$ and unexplained material fraction $\eta_r \in [0,1]$. This core descriptor is paired with four complementary GT-free checks: (i) spectral angle, 8-block broadband support, and 3-band impulse concentration (catching narrow-band spikes); (ii) internal core spatial cosine coherence, 8-sector directional edge matching, and non-local background repetition ($>12$~px away); (iii) local 2D FFT axial striping ratio and full-row/column bias $z$-score; and (iv) frozen global-versus-local agreement between $\mathrm{GRX}_0$ and $\mathrm{CRD}_0$.
+
+\subsection{Module II: Active Reasoning, Counterfactual Probing, and Replay}
+
+Fig.~\ref{fig:mod2} depicts Module~II. All evidence is packaged into an anonymous, GT-free canonical JSON packet tagged by its SHA-256 hash (\texttt{packet\_sha256}), removing scene identifiers and semantic hints.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig_mod2_agent.pdf}
+  \caption{Module~II schematic: anonymous evidence packet routed through the LLM agent with optional counterfactual \texttt{PROBE\_BACKGROUND} querying, deterministic anti-hallucination validation, and zero-API SHA-256 replay caching.}
+  \label{fig:mod2}
+\end{figure}
+
+We evaluate two interchangeable decision engines:
+\begin{itemize}
+  \item \textbf{Decision Engine D (\texttt{PhysicsBackend})}: A zero-API deterministic controller mapping evidence predicates to five discrete actions: \texttt{TARGET} ($v_R = w_{\min}$), \texttt{POINT\_TARGET} ($v_R = 0.60$), \texttt{BACKGROUND} ($v_R = w_{\max}$), \texttt{ARTIFACT} ($v_R = 1.0$, blocking Proposition-1 amplification without polluting covariance), and \texttt{ABSTAIN} ($v_R = 1.0$).
+  \item \textbf{Decision Engine E (Full PSR-Agent)}: A hosted LLM accessed via isolated CLI under deployment identifier \texttt{gpt-6.2-sol} (medium reasoning effort, fixed JSON schema and prompts, empty working directory with zero scene-identifying metadata sent to the provider). In stage \texttt{INITIAL}, it may emit \texttt{QUERY} (up to 4 ambiguous regions/round) to trigger the deterministic local tool \texttt{PROBE\_BACKGROUND}, which tests temporary enhancement $w^{\mathrm{probe}} = \mathrm{clip}(w_t + 0.25\,\mathbf{1}_{C_R}, w_{\min}, 1.5)$ and returns global drift and sibling-region rank shifts before stage \texttt{REVIEW} finalizes actions.
+\end{itemize}
+
+A strict \textbf{anti-hallucination validator} enforces schema compliance, exact \texttt{packet\_sha256} match, and verifies that every cited \texttt{evidence\_ref} exists with \texttt{available=true}; any hallucinated claim (such as citing unavailable continuum depth) is downgraded to \texttt{ABSTAIN}. All validated calls are stored atomically in a SHA-256 content-addressed cache supporting \texttt{record} and offline zero-API \texttt{replay\_strict} execution.
+
+\subsection{Module III: Pluggable Trust Weighting and Four-Layer Safeguard}
+
+As illustrated in Fig.~\ref{fig:mod3}, Module~III converts discrete actions into safe, detector-agnostic background updates governed by four validation gates and two label-free certificates.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/fig_mod3_safeguard.pdf}
+  \caption{Module~III schematic: paired shadow refitting ($S_C, S_B$), Gates~1--3 verification with step-halving backtracking ($\gamma/2$) and rollback, followed by Proposition~3 $O(K\log K)$ certified rank projection limiting downward displacement to at most $d$ ranks.}
+  \label{fig:mod3}
+\end{figure}
+
+\subsubsection{Budgeted Control and Multi-Paradigm Integration}
+Soft masks ($1.0$ on core $C_R$, $0.35$ on support; conflicts resolved to $1.0$) form target weights $\hat{w}$, updated via damped steps with backtracking $\gamma \in \{0.5, 0.25, 0.125\}$:
+\begin{equation}
+  w_{t+1}^{\mathrm{trial}} = \mathrm{clip}\!\left((1-\gamma)w_t + \gamma\hat{w},\; w_{\min},\; w_{\max}\right),
+  \label{eq:damped_update}
+\end{equation}
+subject to global budgets on mean downweighting ($M_- = \frac{1}{N}\sum_i [1-w_i]_+ \le 0.015$), mean enhancement ($M_+ = \frac{1}{N}\sum_i [w_i-1]_+ \le 0.008$), lower weight floor ($w_{\min}=0.25$), and effective sample size ($N_{\mathrm{eff}} = (\sum_i w_i)^2 / \sum_i w_i^2 \ge 0.96N$). Each detector preserves its native scoring while consuming $w$:
+\begin{itemize}
+  \item \textbf{GRX}: Weighted shrinkage covariance~\eqref{eq:shrinkage} (FP64 Cholesky).
+  \item \textbf{CRD}: Trust weights penalize local dictionary atoms via $\Gamma_i = \mathrm{diag}((d_{ij}^2+\delta)/w_j)$ inside $(D_i^\top D_i + \lambda \Gamma_i)^{-1} D_i^\top x_i$ (avoiding invariance of scalar outer loss scaling).
+  \item \textbf{Auto-AD}: External $w_i$ multiplies internal adaptive weights $a_i$ in normalized MSE reconstruction, with verified background pixels ($w_i > 1.01$) protected via $a_i \leftarrow \max(a_i, 0.80)$.
+  \item \textbf{RGAE}: External $w_i$ weights per-pixel $\ell_{2,1}$ reconstruction; we also test weight-aware graph edges $A_{ij}^{\mathrm{PSR}} = A_{ij}\sqrt{w_i w_j}$.
+  \item \textbf{PDBSNet \& GT-HAD (2023--2025 SOTA)}: External $w_i$ weights per-pixel blind-spot reconstruction loss (pixel-shuffled alongside input slices in PDBSNet~\cite{wang2023pdbsnet}) and gated Transformer window reconstruction loss (GT-HAD~\cite{lian2024gthad}), preserving exact $w=\mathbf{1}$ parity.
+\end{itemize}
+All detectors output strictly unweighted native anomaly scores.
+
+\subsubsection{Four-Layer Validation Gate and Theoretical Certificates}
+\textbf{Gate 1 (Whitened Drift Certificate).} Measuring whitened mean drift $h_t = \|\Sigma_0^{-1/2}(\mu_t - \mu_0)\|_2$ and covariance drift $\delta_A \equiv \delta_t = \|\Sigma_0^{-1/2}\Sigma_t\Sigma_0^{-1/2} - I\|_2$, we enforce $\delta_A \le 0.25$ and $h_t \le 0.10$.
+
+\begin{proposition}[Whitened Background Drift Bound]
+\label{prop:drift}
+Whenever $\delta_A < 1$, every pixel's updated GRX score $s_t(x)$ is bounded without ground truth by
+\begin{equation}
+  \frac{[\sqrt{s_0(x)} - h_t]_+^2}{1 + \delta_A}
+  \le s_t(x) \le
+  \frac{(\sqrt{s_0(x)} + h_t)^2}{1 - \delta_A}.
+  \label{eq:prop2}
+\end{equation}
+\end{proposition}
+Intuitively,~\eqref{eq:prop2} follows from bounding the whitened mean shift by $h_t$ via the triangle inequality and constraining eigenvalues of the relative covariance shift within $[1-\delta_A, 1+\delta_A]$. Proposition~\ref{prop:drift} directly bounds weighted GRX scores; for non-GRX backbones (CRD, Auto-AD, PDBSNet, GT-HAD, RGAE), Gates~2--3 and the detector-independent Proposition~\ref{prop:pauc_bound} provide the operational safeguards.
+
+\textbf{Gates 2--3 (Utility and Paired Counterfactual Enhancement).} From mid-rank tail probabilities $q_i(S)$, each region's low-FPR core utility is defined as $U(R,S) = \frac{1}{|C_R|}\sum_{i\in C_R}(0.8\,[1 - q_i(S)/0.01]_+ + 0.2\,[1 - q_i(S)/0.05]_+)$, and the global utility objective is $J(S) = \overline{U}_{\mathcal{H}}(S) - 0.8\,\overline{U}_{\mathcal{F}}(S)$, where $\overline{U}_{\mathcal{H}}$ and $\overline{U}_{\mathcal{F}}$ average $U(R,S)$ over anomaly-labeled ($\mathcal{H}=\{\texttt{TARGET},\texttt{POINT\_TARGET}\}$) and false-alarm-labeled ($\mathcal{F}=\{\texttt{BACKGROUND},\texttt{ARTIFACT}\}$) regions (set to $0$ if empty). Gate~2 requires net gain $\Delta J = J(S_{\mathrm{trial}}) - J(S_t) \ge 0.001$ while preventing drops on $\mathcal{H}$ ($\min_{R\in\mathcal{H}}\Delta U \ge -0.03$) or spikes on $\mathcal{F}$ ($\le 0.02$) and abstained regions ($\le 0.10$). Gate~3 runs paired shadow models sharing identical anomaly downweighting---conservative $S_C$ ($w_{\max}=1.0$) versus enhanced $S_B$ ($w_{\max}=1.5$)---accepting $S_B$ only when it improves $J$ and suppresses $\mathcal{F}$ over $S_C$ (otherwise accepting $S_C$ if Gate~2 passes). Failing all $\gamma$ triggers full rollback and stops the loop.
+
+\textbf{Gate 4 (Certified Rank Projection).}
+\begin{proposition}[Label-Free $\mathrm{pAUC}_\beta$ Retention Bound]
+\label{prop:pauc_bound}
+Under deterministic total ordering with $M$ background pixels, if no pixel drops more than $d = \max_i [r'_i - r_i]_+$ ranks from baseline $S_0$ to refined map $S'$, then
+\begin{equation}
+  \mathrm{pAUC}_\beta(S') \ge \mathrm{pAUC}_\beta(S_0) - \frac{d}{\beta M}.
+  \label{eq:prop3}
+\end{equation}
+Restricting reordering to the top-$K$ baseline prefix ($K = \lfloor 0.006N \rfloor$, $d = \lfloor 0.10(0.009N - K + 1) \rfloor$) guarantees $\mathrm{pAUC}_{0.01}(S') \ge 0.90\,\mathrm{pAUC}_{0.01}(S_0)$ whenever background prevalence satisfies $M \ge 0.9N$, while preserving achievable $P_D@P_F\le 10^{-2}$.
+\end{proposition}
+Proposition~\ref{prop:pauc_bound} holds because capping every pixel's downward displacement at $d$ increases the number of background pixels ranked above any anomaly by at most $d$, limiting its low-FPR ROC loss to $d/(\beta M)$. Given the sorted top-$K$ baseline prefix, projection runs in $O(K\log K)$ time via an earliest-deadline pointer and trial-score max-heap, reassigning sorted baseline values to preserve score scale. This yields three operating points: uncertified \texttt{Raw} (no rank-retention certificate), \texttt{CertExp} ($K=\lfloor 0.02N\rfloor$, $d=\lfloor 0.0003N\rfloor$), and \texttt{CertStrict} ($\ge 90\%$ worst-case retention). Algorithm~\ref{alg:psr} summarizes the procedure.
+
+\begin{algorithm}[t]
+\caption{PSR-Agent Safeguarded Iterative Purification}
+\label{alg:psr}
+\begin{algorithmic}[1]
+\REQUIRE Cube $X$, valid mask $M$, base detector $\mathcal{D}$, backend $\mathcal{B}$, budget $T_{\max}$
+\STATE Initialize $w_0 \leftarrow \mathbf{1}$, fit $S_0 = \mathcal{D}(X, w_0)$ (freeze shrinkage target $T_0$)
+\FOR{$t = 0$ to $T_{\max}-1$}
+  \STATE Propose multi-scale regions $\mathcal{C}_t$; extract metadata-aware descriptors $\mathcal{E}_t$
+  \STATE Obtain batch actions $\mathcal{A}_t \leftarrow \mathcal{B}(\mathcal{E}_t, \text{INITIAL})$
+  \IF{any region requests \texttt{QUERY} (Engine E)}
+    \STATE Run deterministic \texttt{PROBE\_BACKGROUND}; update $\mathcal{A}_t \leftarrow \mathcal{B}(\mathcal{E}_t, \text{REVIEW})$
+  \ENDIF
+  \STATE Validate schema \& evidence refs; form $\hat{w}^C$ ($w_{\max}=1$) and $\hat{w}^B$ ($w_{\max}=1.5$)
+  \STATE \textbf{Backtrack} $\gamma \in \{0.5, 0.25, 0.125\}$: enforce budgets; refit $S_C, S_B$; check Gates~1--3
+  \IF{Gates accept $S_B$ or $S_C$}
+    \STATE Update $(w_{t+1}, S_{t+1})$ to accepted shadow model
+  \ELSE
+    \STATE Rollback to $(w_t, S_t)$ and \textbf{break}
+  \ENDIF
+\ENDFOR
+\STATE Apply Certified Rank Projection ($S_{\mathrm{CertExp}}, S_{\mathrm{CertStrict}}$) via Proposition~\ref{prop:pauc_bound}
+\RETURN $S_{\mathrm{Raw}}, S_{\mathrm{CertExp}}, S_{\mathrm{CertStrict}}$, and auditable decision trace
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Complexity and Inference Budget}
+On our dual GTX~1080~Ti workstation, mean single-pass runtimes per scene are $0.07$~s for GRX (CPU FP64), $0.51$~s for GAED, $0.61$~s for KIFD, $1.03$~s for LSMAD, $1.12$~s for Auto-AD, $1.32$~s for GPU FP64 CRD, $1.97$~s for PDBSNet, $2.41$~s for RGAE, $2.53$~s for LRR-Net, and $2.65$~s for GT-HAD. Multi-scale proposal, evidence extraction, and $O(K\log K)$ projection add $<0.4$~s/iter, while full closed-loop PSR refitting averages $4.88$~s/scene on PDBSNet and $6.51$~s/scene on GT-HAD ($2.5\times$ baseline cost across shadow refits). Because all $K \le 16$ regions are batched into one \texttt{INITIAL} and at most one \texttt{REVIEW} request per outer round, first-pass GRX \texttt{record} mode averages $5.3$ LLM calls/scene, while offline GRX \texttt{replay\_strict} requires \textbf{0 API calls} ($2.7$~s/scene using cached decisions and live numerical refitting).
+
+% ============================================================================
+\section{Experimental Results and Analysis}
+\label{sec:experiments}
+
+\subsection{Datasets, Quality Audit, Hardware, and Statistical Protocol}
+We benchmark across 15 public real hyperspectral scenes: all 13 scenes of the \textbf{ABU (Airport--Beach--Urban)} dataset~\cite{kang2017hyperspectral}, \textbf{HYDICE Urban}, and \textbf{San Diego} ($100\times 100\times 189$ after standard removal of 35 water-vapor/low-SNR bands). Table~\ref{tab:datasets} summarizes our manifest audit: 8 of 15 scenes contain negative values (down to $-50.0$), 2 scenes are pre-normalized to $[0,1]$, and none include calibrated wavelength tables.
+
+All experiments execute on an Intel i7-6800K (32~GB RAM) with dual NVIDIA GTX~1080~Ti GPUs (11~GB each, Python~3.11.9, PyTorch~2.5.1+cu118, fixed random seed $2026$). \textbf{Implementation provenance:} To ensure strict apples-to-apples comparisons under identical preprocessing and frozen evaluation, all 11 baseline detectors were executed in our unified PyTorch/NumPy codebase following their published architectures; results characterize these unified implementations and may differ from original MATLAB/vendor repositories. \textbf{Statistical protocol:} We report scene-level paired mean differences, 95\% paired bootstrap CIs (10,000 resamples, seed $2026$), win/tie/loss counts (tie tolerance $|\Delta| \le 10^{-4}$), and exploratory two-sided Wilcoxon signed-rank tests (excluding exact zero differences $|\Delta| \le 10^{-12}$); we also assess Holm multiplicity correction across the nine primary exploratory comparisons (smallest adjusted $p_{\mathrm{Holm}} = 0.3516$, indicating no comparison survives family-wise correction at $n=15$). Deep models pass internal weight-parity assertions ($\|S(w=\mathrm{None}) - S(w=\mathbf{1})\|_\infty < 10^{-6}$), and Propositions~1--3 pass automated numerical unit tests (finite-difference error $<10^{-6}$, verification over all 254 nondegenerate binary labelings across 15 test permutations at $N=8$, and 90\% strict retention under inverted trial rankings).
+
+\begin{table}[t]
+\centering
+\caption{Automated Quality and Metadata Audit of the 15 Benchmark Scenes}
+\label{tab:datasets}
+\renewcommand{\arraystretch}{0.92}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Scene ID & Shape $(H,W,B)$ & Anom.\ (Ratio) & Native Range & Neg.\ / nm \\
+\midrule
+abu-airport-1 & $(100,100,205)$ & 144 (1.44\%) & $[0.0, 6604.0]$ & No / No \\
+abu-airport-2 & $(100,100,205)$ & 87 (0.87\%) & $[0.0, 6644.0]$ & No / No \\
+abu-airport-3 & $(100,100,205)$ & 170 (1.70\%) & $[-1.0, 5651.0]$ & Yes / No \\
+abu-airport-4 & $(100,100,191)$ & 60 (0.60\%) & $[1.0, 5061.0]$ & No / No \\
+abu-beach-1   & $(150,150,188)$ & 19 (0.08\%) & $[-32.0, 6593.0]$ & Yes / No \\
+abu-beach-2   & $(100,100,193)$ & 202 (2.02\%) & $[-19.0, 4100.0]$ & Yes / No \\
+abu-beach-3   & $(100,100,188)$ & 11 (0.11\%) & $[-34.0, 5404.0]$ & Yes / No \\
+abu-beach-4   & $(150,150,102)$ & 68 (0.30\%) & $[0.0, 1.0]$ & No / No \\
+abu-urban-1   & $(100,100,204)$ & 67 (0.67\%) & $[-50.0, 6534.0]$ & Yes / No \\
+abu-urban-2   & $(100,100,207)$ & 155 (1.55\%) & $[-50.0, 14060.0]$ & Yes / No \\
+abu-urban-3   & $(100,100,191)$ & 52 (0.52\%) & $[0.0, 7208.0]$ & No / No \\
+abu-urban-4   & $(100,100,205)$ & 272 (2.72\%) & $[-2.0, 19492.0]$ & Yes / No \\
+abu-urban-5   & $(100,100,205)$ & 232 (2.32\%) & $[-1.0, 7120.0]$ & Yes / No \\
+hydice-urban  & $(80,100,175)$  & 21 (0.26\%) & $[0.0, 1.0]$ & No / No \\
+sandiego-100  & $(100,100,189)$ & 57 (0.57\%) & $[20.0, 7136.0]$ & No / No \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Exp 1: 3D-ROC Scale Sensitivity and Controlled Synthetic Study}
+Table~\ref{tab:scale_trap} and Fig.~\ref{fig:trap_deltas}(a) apply $S_\gamma = S^\gamma$ ($\gamma \in \{0.5, 1.0, 2.0, 4.0\}$) to the identical 15 GRX score maps (reporting the 15-scene mean of per-scene $\mathrm{SNPR}$ ratios). Every ranking-based metric ($\mathrm{AUC}_{(D,F)}$, $\mathrm{pAUC}_{0.01}$, AUPR, $P_D@10^{-2}$) remains strictly constant, whereas $\gamma=1.0 \to 4.0$ reduces $\mathrm{AUC}_{(F,\tau)}$ by $76.9\times$ ($0.0232 \to 0.0003$) and inflates mean $\mathrm{AUC}_{\mathrm{SNPR}}$ by $14{,}150\times$ ($12.32 \to 174{,}353.66$). Threshold-integrated 3D-ROC metrics therefore cannot independently establish improved anomaly ranking.
+
+To validate Propositions~\ref{prop:self_feedback} and~\ref{prop:pauc_bound} under controlled physical conditions, Fig.~\ref{fig:synthetic} evaluates 5-seed synthetic cubes ($80\times 80\times 100$) mixing three smooth background endmembers, four compact $3\times 3$ broadband material anomalies, and rare bright normal confounders ($1.28\times$ pure affine gain shift). As confounder area reaches $0.8\%$--$1.2\%$ (Fig.~\ref{fig:synthetic}(a)), blind IRW-GRX triggers Proposition-1 collapse ($\mathrm{pAUC}_{0.01}: 0.1488 \to 0.0000$), whereas PSR-Agent separates gain-only confounders from material anomalies and lifts $\mathrm{pAUC}_{0.01}$ to $0.7195$ ($4.8\times$ GRX). Across target SNRs of $0$--$12$~dB under $1.2\%$ confounders (Fig.~\ref{fig:synthetic}(b)), blind IRW-GRX collapses to $0.0000$ everywhere while PSR-Agent surges to $0.5703$ ($6$~dB), $0.8755$ ($9$~dB), and $0.9634$ ($12$~dB), with \texttt{CertStrict} strictly exceeding both GRX and the theoretical Proposition~3 floor ($0.9\times\mathrm{GRX}$).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.82\textwidth]{figures/fig_synthetic_study.pdf}
+  \caption{Controlled 5-seed synthetic hyperspectral validation (mean $\pm$ std). (a) Increasing rare bright normal confounder area (pure affine gain shift) triggers complete Proposition-1 collapse in blind IRW-GRX ($0.0000$ at $1.2\%$), whereas PSR-Agent separates material from gain and boosts $\mathrm{pAUC}_{0.01}$ to $0.7195$. (b) Across target SNRs under $1.2\%$ confounders, IRW-GRX collapses across all SNRs while PSR-Agent climbs to $0.9634$ and \texttt{CertStrict} strictly respects the theoretical Proposition~3 floor ($0.9\times\mathrm{GRX}$).}
+  \label{fig:synthetic}
+\end{figure*}
+
+\begin{table}[t]
+\centering
+\caption{3D-ROC Scale Sensitivity Under Ranking-Preserving Transform $S_\gamma = S^\gamma$ (15-Scene GRX Mean)}
+\label{tab:scale_trap}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+$\gamma$ & $\mathrm{AUC}_{DF}$ & $\mathrm{pAUC}_{0.01}$ & AUPR & $P_D@10^{-2}$ & $\mathrm{AUC}_{D\tau}$ & $\mathrm{AUC}_{F\tau}\downarrow$ & $\mathrm{SNPR}\uparrow$ \\
+\midrule
+0.5 & 0.9608 & 0.3352 & 0.3557 & 0.4258 & 0.3567 & 0.1259 & 3.21 \\
+1.0 & 0.9608 & 0.3352 & 0.3557 & 0.4258 & 0.1715 & 0.0232 & 12.32 \\
+2.0 & 0.9608 & 0.3352 & 0.3557 & 0.4258 & 0.0691 & 0.0020 & 262.13 \\
+4.0 & 0.9608 & 0.3352 & 0.3557 & 0.4258 & 0.0314 & \textbf{0.0003} & \textbf{174,353.66} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.84\textwidth]{figures/fig1_prop1_trap_and_deltas.pdf}
+  \caption{(a) 3D-ROC threshold-integral scale sensitivity across 15 scenes: ranking metrics remain invariant while $\mathrm{AUC}_{(F,\tau)}$ drops $76.9\times$ and mean $\mathrm{AUC}_{\mathrm{SNPR}}$ inflates $14{,}150\times$ from $\gamma=1$ to $4$. (b) Per-scene $\Delta\mathrm{pAUC}_{0.01}$ relative to GRX: blind IRW-GRX suffers severe degradation (down to $-0.3431$ on ABU-Beach-1), whereas PSR-Agent-E cuts worst-case degradation $60\times$ under strict certification while improving 10 of 15 scenes.}
+  \label{fig:trap_deltas}
+\end{figure*}
+
+\subsection{Exp 2: Intermediate Process Feature Maps and Mechanism Audit}
+Fig.~\ref{fig:intermediate} visualizes eight real intermediate diagnostic outputs of PSR-Agent-E on \textbf{ABU-Airport-2}, where blind IRW-GRX suffers a $-52\%$ low-FPR collapse ($0.1579 \to 0.0764$) while PSR-Agent achieves $+17.7\%$ gain ($0.1579 \to 0.1859$):
+\begin{itemize}
+  \item \textbf{Multi-scale rank-tail extraction} (Fig.~\ref{fig:intermediate}(a)--(c)): Log-tail maps $L_{\sigma=0}$ and $L_{\sigma=1.6}$ isolate both central aircraft (\texttt{R001}) and bright airport structures (\texttt{R007}) without scale saturation, placing concentric background rings around each candidate.
+  \item \textbf{Material vs.\ gain separation} (Fig.~\ref{fig:intermediate}(d)--(f)): Aircraft \texttt{R001} exhibits a strong broadband material residual ($E^{\mathrm{mat}} = 5.02, \eta = 0.50$), whereas normal structure \texttt{R007} shows $3.3\times$ smaller residual ($E^{\mathrm{mat}} = 1.54$), and 2D FFT rules out push-broom striping.
+  \item \textbf{Surgical background purification} (Fig.~\ref{fig:intermediate}(g)--(h)): PSR-Agent-E downweights \emph{exclusively} the two aircraft silhouettes in blue ($w_i < 1$) while protecting the left-edge bright false alarm, monotonically lifting $\mathrm{pAUC}_{0.01}$ ($0.1579 \to 0.1859$) under strict drift containment ($\delta_A < 0.25$).
+\end{itemize}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.86\textwidth]{figures/fig_intermediate_features.pdf}
+  \caption{Real intermediate feature and diagnostic process visualization of PSR-Agent-E on ABU-Airport-2. (a) Multi-scale candidate cores and concentric background rings overlaid on pseudo-RGB. (b)--(c) Scale-invariant rank-tail maps $L_{\sigma=0}$ and $L_{\sigma=1.6}$. (d) Local 2D FFT log power spectrum for striping verification. (e)--(f) Weighted affine material residual decomposition separating verified aircraft target \texttt{R001} ($E^{\mathrm{mat}}=5.02$) from normal structure \texttt{R007} ($E^{\mathrm{mat}}=1.54$). (g) Final purified trust weight map $w^{(T)}$ pinpointing both aircraft in blue ($w<1$) while shielding background false alarms. (h) Outer-iteration $\mathrm{pAUC}_{0.01}$ and drift $\delta_A$ trajectories contrasting PSR-Agent-E against blind IRW-GRX collapse.}
+  \label{fig:intermediate}
+\end{figure*}
+
+\subsection{Exp 3: Full 15-Scene GRX Family Comparison and Qualitative Maps}
+Tables~\ref{tab:grx_summary} and~\ref{tab:per_scene} summarize 15-scene quantitative results, alongside 6-scene $\times$ 8-method qualitative maps (Fig.~\ref{fig:expanded_maps}) and low-FPR logarithmic ROC curves (Fig.~\ref{fig:roc_curves}).
+
+\begin{enumerate}
+  \item \textbf{Blind IRW-GRX collapse}: IRW-GRX degrades $\mathrm{pAUC}_{0.01}$ on \textbf{12 of 15 scenes} (mean $-0.0160$, $P_D@10^{-2}$ $-0.0321$, worst drop $-0.3431$ on ABU-Beach-1), while its $\mathrm{AUC}_{(F,\tau)}$ drops deceptively from $0.0232$ to $0.0126$. As seen in Fig.~\ref{fig:expanded_maps}, IRW-GRX explodes the left-edge rectangular roof on ABU-Airport-2 ($72$~px cluster, $2.7\times$ score inflation) and the bright coastal island on ABU-Beach-1.
+  \item \textbf{PSR-Agent-E gains and statistical honesty}: \texttt{PSR-Agent-E (Raw)} improves $\mathrm{pAUC}_{0.01}$ on \textbf{10 of 15 scenes} over GRX (mean $+0.0064$, 95\% CI $[-0.0016, +0.0178]$, Wilcoxon $p=0.2769$), raises AUPR ($0.3557 \to 0.3640$, $p=0.4543$) and $P_D@10^{-2}$ ($0.4258 \to 0.4280$), and recovers $13.55\%$ of initially missed targets ($R_{\mathrm{new}}$). Relative to deterministic \texttt{Physics-D} (W/T/L $=5/4/6$ vs.\ GRX at $|\Delta|\le 10^{-4}$, mean $+0.0048$), \texttt{PSR-Agent-E} leads 8 of 15 scenes head-to-head (mean $+0.0015$, $p=0.4887$, not statistically significant at $n=15$).
+  \item \textbf{Certified performance--risk frontier}: Proposition~\ref{prop:pauc_bound} traces an explicit operating frontier: \texttt{Raw} ($+0.0064$ / worst $-0.0130$) $\to$ \texttt{CertExp} ($+0.0033$ / worst $-0.0069$) $\to$ \texttt{CertStrict} ($+0.0017$ / worst $-0.0057$, reducing worst observed degradation $60\times$ vs.\ IRW-GRX with W/T/L $=11/0/4$ and Wilcoxon $p=0.1876$ against IRW-GRX).
+\end{enumerate}
+
+\begin{table*}[t]
+\centering
+\caption{15-Scene Macro-Mean Comparison on the GRX Family (Offline \texttt{replay\_strict} Reproduces Identical Metrics With 0 API Calls; W/T/L Tie Tolerance $|\Delta|\le 10^{-4}$)}
+\label{tab:grx_summary}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+Method & $\mathrm{AUC}_{(D,F)}\uparrow$ & $\mathrm{pAUC}_{0.01}\uparrow$ & $\mathrm{pAUC}_{0.05}\uparrow$ & $P_D@10^{-2}\uparrow$ & AUPR$\uparrow$ & $\mathrm{AUC}_{(F,\tau)}\downarrow$ & W/T/L vs.\ GRX & Mean $\Delta\mathrm{pAUC}_{0.01}$ & Worst Drop \\
+\midrule
+GRX (Baseline) & 0.9608 & 0.3352 & 0.6091 & 0.4258 & 0.3557 & 0.0232 & --- & --- & --- \\
+IRW-GRX (Blind) & \textbf{0.9635} & 0.3192 & 0.5932 & 0.3937 & \textbf{0.3664} & 0.0126$^\dagger$ & 3 / 0 / 12 & $-0.0160$ & $-0.3431$ \\
+\midrule
+\ours{PSR-Phys-C ($w_{\max}=1.0$)} & 0.9614 & 0.3398 & 0.6115 & 0.4248 & 0.3609 & 0.0222 & 4 / 5 / 6 & $+0.0046$ & $-0.0080$ \\
+\ours{PSR-Phys-D ($w_{\max}=1.5$)} & 0.9614 & 0.3401 & \textbf{0.6118} & 0.4248 & 0.3620 & 0.0223 & 5 / 4 / 6 & $+0.0048$ & $-0.0082$ \\
+\ours{\textbf{PSR-Agent-E (Raw)}} & 0.9613 & \textbf{0.3416} & 0.6107 & \textbf{0.4280} & 0.3640 & 0.0214 & \textbf{10 / 0 / 5} & $\mathbf{+0.0064}$ & $-0.0130$ \\
+\ours{PSR-Agent-E (CertExp)} & 0.9609 & 0.3386 & 0.6098 & 0.4269 & 0.3589 & 0.0232 & 9 / 0 / 6 & $+0.0033$ & $-0.0069$ \\
+\ours{PSR-Agent-E (CertStrict)} & 0.9609 & 0.3369 & 0.6094 & 0.4258 & 0.3596 & 0.0232 & 7 / 2 / 6 & $+0.0017$ & $\mathbf{-0.0057}$ \\
+\bottomrule
+\multicolumn{10}{@{}l@{}}{\footnotesize \textcolor{oursred}{Red rows} denote our proposed PSR-Agent variants. $^\dagger$Lower $\mathrm{AUC}_{(F,\tau)}$ in IRW-GRX reflects Proposition-1 score inflation compressing background scores.}
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Per-Scene $\mathrm{pAUC}_{0.01}$ Across All 15 Real Hyperspectral Benchmark Scenes}
+\label{tab:per_scene}
+\renewcommand{\arraystretch}{0.90}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcc>{\color{oursred}}c>{\color{oursred}}c>{\color{oursred}}c>{\color{oursred}}c>{\color{oursred}}c|c>{\color{oursred}}c|c>{\color{oursred}}c@{}}
+\toprule
+Scene & GRX & IRW-GRX & Phys-C & Phys-D & Agent-E & CertExp & CertStrict & CRD & PSR-CRD & Auto-AD & PSR-AutoAD \\
+\midrule
+abu-airport-1 & 0.0149 & 0.0000 & 0.0149 & 0.0149 & 0.0140 & 0.0141 & 0.0146 & 0.2838 & 0.2838 & 0.0314 & 0.0313 \\
+abu-airport-2 & 0.1579 & 0.0764 & 0.1858 & 0.1858 & \textbf{0.1859} & 0.1741 & 0.1689 & 0.1632 & \textbf{0.1804} & 0.1036 & \textbf{0.1097} \\
+abu-airport-3 & 0.1291 & 0.1150 & 0.1292 & 0.1292 & 0.1302 & 0.1303 & \textbf{0.1305} & 0.2739 & 0.2731 & 0.1781 & \textbf{0.1841} \\
+abu-airport-4 & \textbf{0.3934} & 0.3821 & 0.3874 & 0.3866 & 0.3803 & 0.3865 & 0.3877 & 0.1117 & 0.1098 & 0.1153 & 0.1153 \\
+abu-beach-1   & 0.4927 & 0.1496 & 0.4885 & 0.4885 & \textbf{0.4976} & 0.4972 & 0.4925 & 0.8785 & \textbf{0.9015} & 0.0000 & 0.0000 \\
+abu-beach-2   & 0.0337 & 0.0136 & 0.0325 & 0.0325 & \textbf{0.0362} & 0.0360 & 0.0352 & 0.1503 & 0.1485 & 0.0000 & 0.0000 \\
+abu-beach-3   & 0.9800 & 0.9754 & 0.9800 & 0.9800 & \textbf{0.9863} & 0.9845 & \textbf{0.9863} & 0.9709 & 0.9709 & 0.5436 & 0.5409 \\
+abu-beach-4   & 0.3744 & 0.2643 & 0.3744 & 0.3744 & \textbf{0.3806} & 0.3805 & 0.3768 & 0.6540 & 0.6530 & 0.1719 & 0.1719 \\
+abu-urban-1   & 0.5657 & \textbf{0.7900} & 0.6190 & 0.6190 & 0.6387 & 0.5915 & 0.5750 & 0.8202 & \textbf{0.8244} & 0.7171 & \textbf{0.7471} \\
+abu-urban-2   & 0.6718 & \textbf{0.8519} & 0.6749 & 0.6749 & 0.6720 & 0.6709 & 0.6717 & 0.3862 & \textbf{0.3896} & 0.9313 & 0.9313 \\
+abu-urban-3   & \textbf{0.0394} & 0.0070 & 0.0366 & 0.0366 & 0.0340 & 0.0380 & 0.0377 & 0.2284 & 0.2217 & 0.3431 & \textbf{0.3623} \\
+abu-urban-4   & 0.4083 & 0.4080 & \textbf{0.4179} & \textbf{0.4179} & 0.3986 & 0.4061 & 0.4078 & 0.3484 & 0.3482 & 0.8256 & 0.8256 \\
+abu-urban-5   & 0.0515 & 0.0182 & 0.0435 & 0.0433 & \textbf{0.0537} & 0.0523 & 0.0514 & 0.1807 & 0.1803 & 0.2988 & \textbf{0.3007} \\
+hydice-urban  & 0.7087 & \textbf{0.7361} & 0.7087 & 0.7122 & 0.7105 & 0.7105 & 0.7105 & 0.6985 & \textbf{0.6991} & 0.3942 & \textbf{0.4186} \\
+sandiego-100  & \textbf{0.0067} & 0.0000 & 0.0044 & 0.0051 & 0.0049 & 0.0059 & \textbf{0.0067} & 0.0183 & 0.0179 & 0.0201 & \textbf{0.0209} \\
+\midrule
+\textbf{Mean} & 0.3352 & 0.3192 & 0.3398 & 0.3401 & \textbf{0.3416} & 0.3386 & 0.3369 & 0.4111 & \textbf{0.4135} & 0.3116 & \textbf{0.3173} \\
+\bottomrule
+\multicolumn{12}{@{}l@{}}{\footnotesize \textcolor{oursred}{Red columns} denote variants of our proposed PSR-Agent framework; \textbf{bold} indicates the best score within each detector family.}
+\end{tabular}}
+\end{table*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.63\textwidth]{figures/fig_expanded_maps.pdf}
+  \caption{Expanded qualitative anomaly detection maps across six diverse scenes (ABU-Airport-2, ABU-Beach-1, ABU-Beach-2, ABU-Urban-1, ABU-Urban-5, and HYDICE Urban) comparing eight detectors. Blind IRW-GRX visibly amplifies false alarms on Airport-2 and Beach-1 and suppresses targets on Beach-2 and Urban-5, whereas PSR-Agent-E and native PSR-AutoAD maintain sharp target localization with clean background suppression.}
+  \label{fig:expanded_maps}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.90\textwidth]{figures/fig3_low_fpr_roc.pdf}
+  \caption{Low-false-alarm logarithmic ROC curves ($P_F \in [10^{-4}, 10^{-1}]$) on four representative scenes. Vertical dotted lines mark $P_F = 10^{-2}$. PSR-Agent-E avoids the low-FPR collapse of blind IRW-GRX on ABU-Airport-2 and ABU-Beach-1 while preserving strong low-FPR detection across all four scenes.}
+  \label{fig:roc_curves}
+\end{figure*}
+
+\subsection{Exp 4: Separability, Pareto Frontier, and Component/Sensitivity Ablations}
+Fig.~\ref{fig:sep_pareto} displays target--background separability boxplots across six scenes, the 15-scene performance--risk Pareto frontier, and hyperparameter sensitivity curves, while Table~\ref{tab:component_ablation} details the evidence-component and gating ablations.
+
+\begin{itemize}
+  \item \textbf{Target--background separability} (Fig.~\ref{fig:sep_pareto}(a)--(f)): On ABU-Airport-2, ABU-Beach-2, and ABU-Urban-5, blind IRW-GRX compresses the red target box down toward the blue background box due to false-alarm score inflation, whereas PSR-Agent-E preserves or expands separation.
+  \item \textbf{Risk-controlled ablation insight} (Table~\ref{tab:component_ablation} and Fig.~\ref{fig:sep_pareto}(g)): PSR-Agent targets \emph{risk-controlled refinement} rather than unconstrained mean maximization. Removing the four-layer validation gate adds $+0.0053$ raw mean $\mathrm{pAUC}_{0.01}$ on benign scenes, but increases worst-case degradation by \textbf{+30.5\%} ($-0.0082 \to -0.0107$) and inflates covariance drift $\delta_A$ by \textbf{+57.8\%} ($0.1412 \to 0.2228$). Removing CRD cross-detector corroboration more than doubles worst-case degradation (\textbf{+108.5\%}, $-0.0082 \to -0.0171$) and lowers $\mathrm{AUC}_{(D,F)}$. Removing spatial/edge cues reduces both $\mathrm{pAUC}_{0.01}$ and AUPR, whereas material decomposition shows a modest standalone margin ($-0.0084$ worst drop when ablated). These ablations provide direct empirical evidence that reliability gating and cross-detector corroboration trade a small portion of aggressive mean gain for substantial protection against negative cross-scene transfer.
+  \item \textbf{Counterfactual probe ablation (Engine E)} (Table~\ref{tab:component_ablation}): Disabling \texttt{PROBE\_BACKGROUND} (mapping \texttt{QUERY} directly to conservative \texttt{ABSTAIN}) yields $\mathrm{pAUC}_{0.01}=0.3424$ ($+0.0072$, worst $-0.0077$; $-0.0019$ under \texttt{CertStrict}) versus $0.3416$ ($+0.0064$, worst $-0.0130$) with probing. Thus, abstaining on ambiguous regions is inherently more conservative than post-probe intervention, confirming that the metadata-aware evidence bridge, validation gate, and Proposition~3 projection drive the primary reliability gains.
+\end{itemize}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.82\textwidth]{figures/fig_separability_pareto.pdf}
+  \caption{(a)--(f) Target--background separability boxplots (10th--90th whiskers, 25th--75th IQR boxes, white median line; dusty rose: targets, steel blue: background) across six scenes. (g) 15-scene Performance--Risk Pareto frontier plotting mean $\Delta\mathrm{pAUC}_{0.01}$ against worst-case drop $|\min\Delta\mathrm{pAUC}_{0.01}|$ (log scale). (h) Convergence of $\mathrm{pAUC}_{0.01}$, AUPR, and drift $\delta_A$ versus outer iteration budget $T_{\max}$. (i) Sensitivity to paired background enhancement cap $w_{\max} \in [1.0, 2.0]$, showing stable worst-case risk.}
+  \label{fig:sep_pareto}
+\end{figure*}
+
+\begin{table}[t]
+\centering
+\caption{Evidence Component, Validation Gate, and Counterfactual Probe Ablation (15-Scene Mean)}
+\label{tab:component_ablation}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Variant & $\mathrm{AUC}_{DF}$ & $\mathrm{pAUC}_{0.01}$ & AUPR & Worst Drop & Drift $\delta_A$ \\
+\midrule
+Full Physics-D & 0.9614 & 0.3401 & 0.3620 & $-0.0082$ & 0.1412 \\
+w/o CRD Support & 0.9610 & 0.3434 & 0.3632 & $-0.0171$ (+109\%) & 0.1241 \\
+w/o Material Fit & 0.9614 & 0.3425 & 0.3637 & $-0.0084$ & 0.1436 \\
+w/o Spatial/Edge & 0.9614 & 0.3398 & 0.3609 & $-0.0080$ & 0.1360 \\
+w/o Val.\ Gate & 0.9615 & 0.3454 & 0.3674 & $-0.0107$ (+31\%) & 0.2228 (+58\%) \\
+\midrule
+\ours{Engine-E (Full w/ Probe)} & \ours{0.9613} & \ours{0.3416} & \ours{0.3640} & \ours{$-0.0130$} & \ours{0.1657} \\
+\ours{Engine-E (w/o Probe)} & \ours{0.9614} & \ours{0.3424} & \ours{0.3639} & \ours{$-0.0077$} & \ours{0.1637} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Exp 5: Comprehensive Comparison Against Recent SOTA and Cross-Paradigm Generalization}
+Table~\ref{tab:multiparadigm} benchmarks PSR-Agent across all 15 scenes against \textbf{11 classical and recent (2022--2025) detectors}---spanning statistical (GRX~\cite{reed1990adaptive}, IRW-GRX~\cite{taitano2010adaptive}), collaborative representation (CRD~\cite{li2015collaborative}), low-rank decomposition (LSMAD~\cite{zhang2016lsmad}), kernel isolation forest (KIFD~\cite{li2020kifd}), adaptive/graph/guided autoencoders (Auto-AD~\cite{wang2022auto}, RGAE~\cite{fan2022robust}, GAED~\cite{xiang2022gaed}), interpretable ADMM deep unfolding (LRR-Net~\cite{li2023lrrnet}), pixel-shuffle blind-spot networks (PDBSNet~\cite{wang2023pdbsnet}), and gated Transformers (GT-HAD~\cite{lian2024gthad}). Whereas GRX uses Engine~E ($T_{\max}=3$), all cross-paradigm native closed-loop integrations (CRD, Auto-AD, PDBSNet, GT-HAD, RGAE) use deterministic Engine~D ($T_{\max}=2$, uncertified \texttt{Raw} output) to isolate zero-API pluggable behavior:
+\begin{itemize}
+  \item \textbf{Comparison across detector families}: Across all 15 scenes, \texttt{PSR-Agent-E (GRX)} ($\mathrm{pAUC}_{0.01}=0.3416$, AUPR $=0.3640$) exceeds the macro-means of all evaluated standalone non-CRD baselines, including LSMAD ($0.1757$), KIFD ($0.0715$), Auto-AD ($0.3116$), GAED ($0.3144$), LRR-Net ($0.2960$), PDBSNet ($0.3194$), and GT-HAD ($0.3171$). \texttt{PSR-CRD} achieves the \textbf{overall highest} $\mathrm{pAUC}_{0.01}$ ($0.4135$), $\mathrm{pAUC}_{0.05}$ ($0.6590$), and AUPR ($0.4421$), though its paired gain over CRD is modest ($+0.0023$, 95\% CI $[-0.0009, +0.0065]$, Wilcoxon $p=1.0000$, median $-0.0001$, W/T/L $=5/2/8$).
+  \item \textbf{Integration with recent 2023--2025 neural detectors (PDBSNet \& GT-HAD)}: Plugging native PSR into \textbf{PDBSNet (TGRS 2023)} raises mean $\mathrm{pAUC}_{0.01}$ by \textbf{+0.0144} ($0.3194 \to 0.3338$, 95\% CI $[+0.0003, +0.0374]$, Wilcoxon $p=0.1953$, median $0.0000$, W/T/L $=5/7/3$, worst drop $-0.0066$), lifts $\mathrm{pAUC}_{0.05}$ by \textbf{+0.0269} ($0.5253 \to 0.5523$) and $P_D@10^{-2}$ by \textbf{+0.0206} ($0.4030 \to 0.4236$), with notable recoveries on ABU-Airport-4 ($0.0053 \to 0.1633$) and San Diego ($0.0065 \to 0.0274$). Plugging PSR into \textbf{GT-HAD (TNNLS 2025)} increases mean $\mathrm{pAUC}_{0.01}$ ($0.3171 \to 0.3207$, $\Delta=+0.0036$, 95\% CI $[-0.0023, +0.0128]$, $p=0.8125$, median $0.0000$, W/T/L $=4/8/3$), $\mathrm{pAUC}_{0.05}$ ($0.5225 \to 0.5270$), and AUPR ($0.3379 \to 0.3442$, highest among evaluated deep detectors) and attains the lowest deep-detector $\mathrm{AUC}_{(F,\tau)}$ ($0.0130$), while $P_D@10^{-2}$ slightly declines ($0.3905 \to 0.3890$, $-0.0015$).
+  \item \textbf{Multi-seed stability (3 seeds: 2026--2028) and external cross-sensor generalization}: Across 3 independent seeds $\times$ 15 scenes, native PSR improves every evaluated deep paradigm on all four ranking metrics: \textbf{PDBSNet} $\mathrm{pAUC}_{0.01}$ rises from $0.3150 \pm 0.0040$ to \textbf{$0.3330 \pm 0.0008$} ($+0.0180$, cutting seed variance $5\times$) and $\mathrm{pAUC}_{0.05}$ from $0.5216 \pm 0.0052$ to $0.5477 \pm 0.0046$; \textbf{Auto-AD} rises from $0.3087 \pm 0.0131$ to $0.3173 \pm 0.0153$ ($+0.0086$); and \textbf{GT-HAD} rises from $0.3200 \pm 0.0050$ to $0.3250 \pm 0.0052$ ($+0.0050$, AUPR $0.3406 \to 0.3467 \pm 0.0024$). Evaluated with \emph{frozen hyperparameters} on two non-overlapping external benchmarks, on \textbf{AVIRIS-2} ($128\times 128\times 189$, 120 anomalies) blind IRW-GRX collapses by $-72\%$ ($0.1667 \to 0.0461$) whereas PSR lifts GRX by \textbf{$+27.2\%$} ($0.1667 \to 0.2121$; \texttt{CertStrict} $0.1812$) and GT-HAD by \textbf{$+9.0\%$} ($0.2352 \to 0.2564$); on the close-range 46-band \textbf{Nuance Cri} scene ($400\times 400\times 46$, 860 anomalies), safe rollback preserves exact baseline performance across GRX ($0.9528$), GT-HAD ($0.3609$), and PDBSNet ($0.0478$) with zero degradation.
+\end{itemize}
+
+\begin{table*}[t]
+\centering
+\caption{Comprehensive 15-Scene Macro-Mean Comparison Against 11 Classical and Recent (2022--2025) HAD Detectors (Unified PyTorch/NumPy Protocol)}
+\label{tab:multiparadigm}
+\renewcommand{\arraystretch}{0.92}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+Category & Method (Venue / Year) & $\mathrm{AUC}_{(D,F)}\uparrow$ & $\mathrm{pAUC}_{0.01}\uparrow$ & $\mathrm{pAUC}_{0.05}\uparrow$ & $P_D@10^{-2}\uparrow$ & AUPR$\uparrow$ & $\mathrm{AUC}_{(F,\tau)}\downarrow$ \\
+\midrule
+\multirow{5}{*}{Classical / Repr.}
+ & GRX~\cite{reed1990adaptive} (IEEE TASSP 1990) & 0.9608 & 0.3352 & 0.6091 & 0.4258 & 0.3557 & 0.0232 \\
+ & IRW-GRX~\cite{taitano2010adaptive} (EURASIP 2010) & \textbf{0.9635} & 0.3192 & 0.5932 & 0.3937 & 0.3664 & 0.0126$^\dagger$ \\
+ & CRD~\cite{li2015collaborative} (IEEE TGRS 2015) & 0.9590 & 0.4111 & 0.6573 & \textbf{0.5292} & 0.4371 & 0.0245 \\
+ & LSMAD~\cite{zhang2016lsmad} (IEEE TGRS 2016) & 0.9148 & 0.1757 & 0.3717 & 0.2441 & 0.1883 & 0.0175 \\
+ & KIFD~\cite{li2020kifd} (IEEE TGRS 2020) & 0.9514 & 0.0715 & 0.4413 & 0.1741 & 0.1541 & 0.2022 \\
+\midrule
+\multirow{6}{*}{Recent Deep SOTA}
+ & Auto-AD~\cite{wang2022auto} (IEEE TGRS 2022) & 0.9360 & 0.3116 & 0.5072 & 0.3939 & 0.3208 & 0.0196 \\
+ & RGAE~\cite{fan2022robust} (IEEE TGRS 2022) & 0.8855 & 0.2357 & 0.4370 & 0.3145 & 0.2646 & 0.0863 \\
+ & GAED~\cite{xiang2022gaed} (IEEE TGRS 2022) & 0.9286 & 0.3144 & 0.4991 & 0.3971 & 0.3345 & 0.0207 \\
+ & LRR-Net~\cite{li2023lrrnet} (IEEE TGRS 2023) & 0.9334 & 0.2960 & 0.4936 & 0.3860 & 0.3223 & 0.0762 \\
+ & PDBSNet~\cite{wang2023pdbsnet} (IEEE TGRS 2023) & 0.9377 & 0.3194 & 0.5253 & 0.4030 & 0.3328 & 0.0138 \\
+ & GT-HAD~\cite{lian2024gthad} (IEEE TNNLS 2025) & 0.9421 & 0.3171 & 0.5225 & 0.3905 & 0.3379 & 0.0135 \\
+\midrule
+\multirow{6}{*}{\ours{\textbf{PSR-Agent (Ours)}}}
+ & \ours{PSR-Agent-E on GRX (Engine E, $T_{\max}=3$)} & \ours{0.9613} & \ours{0.3416} & \ours{0.6107} & \ours{0.4280} & \ours{0.3640} & \ours{0.0214} \\
+ & \ours{\textbf{PSR-CRD (Engine D, $T_{\max}=2$)}} & \ours{0.9594} & \ours{\textbf{0.4135}} & \ours{\textbf{0.6590}} & \ours{0.5279} & \ours{\textbf{0.4421}} & \ours{0.0245} \\
+ & \ours{PSR-AutoAD (Engine D, $T_{\max}=2$)} & \ours{0.9358} & \ours{0.3173$^*$} & \ours{0.5157} & \ours{0.3996} & \ours{0.3257} & \ours{0.0194} \\
+ & \ours{PSR-PDBSNet (Engine D, $T_{\max}=2$)} & \ours{0.9419} & \ours{0.3338$^\ddagger$} & \ours{0.5523} & \ours{0.4236} & \ours{0.3414} & \ours{0.0138} \\
+ & \ours{PSR-GT-HAD (Engine D, $T_{\max}=2$)} & \ours{0.9429} & \ours{0.3207} & \ours{0.5270} & \ours{0.3890} & \ours{0.3442} & \ours{0.0130} \\
+ & \ours{PSR-RGAE (Engine D, Dynamic Graph)} & \ours{0.8856} & \ours{0.2354} & \ours{0.4370} & \ours{0.3122} & \ours{0.2645} & \ours{0.0863} \\
+\bottomrule
+\multicolumn{8}{@{}l@{}}{\footnotesize \textcolor{oursred}{Red rows} denote proposed PSR integrations (uncertified \texttt{Raw}; deep $w=\text{None}\equiv\mathbf{1}$ to $<10^{-6}$). $\mathrm{AUC}_{(F,\tau)}$ unbolded ($^\dagger$Prop.~1 inflation).} \\
+\multicolumn{8}{@{}l@{}}{\footnotesize $^*$Auto-AD: $+0.0057$, CI $[+0.0011,+0.0112]$, $p=0.0391$ ($p_{\mathrm{Holm}}=0.3516$); 3-seed $\mathrm{pAUC}_{0.01}$: $0.3087\!\pm\!.013 \to 0.3173\!\pm\!.015$.} \\
+\multicolumn{8}{@{}l@{}}{\footnotesize $^\ddagger$PDBSNet: $+0.0144$, CI $[+0.0003,+0.0374]$, $p=0.1953$; 3-seed: $0.3150\!\pm\!.004 \to 0.3330\!\pm\!.001$ ($5\times$ lower std).}
+\end{tabular}}
+\end{table*}
+
+\subsection{Exp 6: Robustness to Random Decision Corruption and Offline Replay}
+Table~\ref{tab:rq4} and Fig.~\ref{fig:rq4_safety} stress-test PSR-Agent on GRX by randomly inverting 10\%, 20\%, and 40\% of \texttt{TARGET}/\texttt{BACKGROUND} candidate actions prior to validation gating (shared random seed $2026$ across variants). Under the evaluated 40\% random corruption setting, \texttt{Gated-CertStrict} exhibited a worst observed scene-level $\mathrm{pAUC}_{0.01}$ drop of only $-0.0036$ while retaining positive mean gain ($+0.0012$), and maintained mean whitened drift $\delta_A \le 0.1494$ well below the $0.25$ safety cap. Across all 15 GRX scenes, offline \texttt{replay\_strict} reproduced identical evaluation metrics with \textbf{0 API calls} in $40.6$~s total ($2.7$~s/scene).
+
+\begin{table}[t]
+\centering
+\caption{Robustness to Random Decision Corruption Across 15 Scenes (GRX Backbone)}
+\label{tab:rq4}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}clcccc@{}}
+\toprule
+Flip \% & Variant & Mean $\mathrm{pAUC}_{0.01}$ & Mean $\Delta$ & Worst Drop & Mean $\delta_A$ \\
+\midrule
+\multirow{3}{*}{10\%} & Ungated-PSR & 0.3417 & $+0.0064$ & $-0.0311$ & 0.2023 \\
+                      & Gated-CertExp & 0.3372 & $+0.0020$ & $-0.0131$ & 0.1353 \\
+                      & Gated-CertStrict & 0.3361 & $+0.0009$ & $\mathbf{-0.0103}$ & \textbf{0.1353} \\
+\midrule
+\multirow{3}{*}{20\%} & Ungated-PSR & 0.3388 & $+0.0036$ & $-0.0185$ & 0.1875 \\
+                      & Gated-CertExp & 0.3363 & $+0.0010$ & $-0.0131$ & 0.1121 \\
+                      & Gated-CertStrict & 0.3355 & $+0.0003$ & $\mathbf{-0.0103}$ & \textbf{0.1121} \\
+\midrule
+\multirow{3}{*}{40\%} & Ungated-PSR & 0.3406 & $+0.0054$ & $-0.0116$ & 0.1888 \\
+                      & Gated-CertExp & 0.3381 & $+0.0029$ & $-0.0065$ & 0.1494 \\
+                      & Gated-CertStrict & 0.3364 & $+0.0012$ & $\mathbf{-0.0036}$ & \textbf{0.1494} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.68\textwidth]{figures/fig4_rq4_safety_stress.pdf}
+  \caption{Robustness to random decision corruption (10\%--40\% randomly flipped \texttt{TARGET}/\texttt{BACKGROUND} actions, single-seed realization across 15 scenes): (a) worst observed $\Delta\mathrm{pAUC}_{0.01}$ is tightly contained by \texttt{Gated-CertStrict} and \texttt{Gated-CertExp}; (b) mean whitened covariance drift $\delta_A$ remains strictly below the $0.25$ safety threshold.}
+  \label{fig:rq4_safety}
+\end{figure*}
+
+% ============================================================================
+\section{Discussion and Limitations}
+\label{sec:discussion}
+
+Four methodological boundaries merit transparent discussion:
+\begin{enumerate}
+  \item \textbf{Statistical significance, single-scene leverage, and reliability framing}: Across our nine exploratory paired comparisons at $n=15$, only Auto-AD reached nominal $p=0.0391$ and no test survived Holm multiplicity correction ($p_{\mathrm{Holm}} \ge 0.3516$); furthermore, aggregate gains were sensitive to individual scenes (e.g., ABU-Urban-1 accounted for $76.5\%$ of Agent-E's GRX gain and $110.6\%$ of GT-HAD's net gain, while ABU-Airport-4 contributed $73.3\%$ of PDBSNet's gain, and the incremental margin of Engine~E over deterministic Engine~D was $+0.0015$, $p=0.4887$). Consequently, PSR-Agent's strongest defensible contribution is \emph{safeguarded risk control with certified rank retention}---reducing worst observed low-FPR degradation $60\times$ relative to blind iteration---rather than universal per-scene superiority.
+  \item \textbf{Graph autoencoder boundaries}: Both frozen and edge-reweighted RGAE graphs exhibit minimal movement under tight global budgets ($M_- \le 0.015$). Future work should investigate joint graph-topology adaptation (e.g., anomaly-aware superpixel splitting) alongside budget sweeps.
+  \item \textbf{External generalization and calibrated spectra}: While frozen-hyperparameter tests on external AVIRIS-2 and Nuance Cri confirmed collapse immunity and zero degradation, evaluating calibrated spaceborne imagery (EnMAP/PRISMA, where wavelength-aware continuum features activate) and large-scale benchmarks (HAD100~\cite{li2023aetnet}) remains valuable future work.
+  \item \textbf{Scope of offline replay and unified re-implementations}: Identical metric reproduction holds under the frozen SHA-256 \texttt{replay\_strict} configuration in the tested environment, whereas live re-querying of hosted LLM services remains subject to upstream provider updates. Similarly, baseline scores reflect our unified PyTorch/NumPy implementations under common preprocessing rather than individual vendor codebases.
+\end{enumerate}
+
+% ============================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+We investigated the self-feedback mechanism of weighted shrinkage RX detection and the scale sensitivity of threshold-integrated 3D-ROC metrics, and introduced \textbf{PSR-Agent}---combining metadata-aware spectral--spatial evidence, active counterfactual probing, four-layer validation gating with rollback, a whitened covariance drift bound for GRX, and a detector-independent $O(K\log K)$ certified rank projection guaranteeing worst-case $\mathrm{pAUC}_\beta$ retention. Across 15 real benchmark scenes and 11 classical and recent (2022--2025) detectors, strict certification cuts the largest observed low-FPR degradation relative to GRX from $0.3431$ under blind iterative reweighting to $0.0057$ ($60\times$ reduction), delivers heterogeneous macro-mean gains across GRX, CRD, Auto-AD, PDBSNet, and GT-HAD with tight worst-scene containment under random decision corruption, and enables zero-API offline replay.
+
+% ============================================================================
+\section*{Data, Code, and Reproducibility}
+All experiments rely on the publicly available ABU, HYDICE Urban, San Diego, Nuance Cri, and AVIRIS benchmarks. Ground-truth masks were strictly isolated for offline evaluation and excluded from all refinement controllers and LLM evidence packets. The complete PSR-Agent codebase, unified detector implementations, dataset SHA-256 manifest, frozen prompts/schemas, and offline replay caches are publicly available at \url{https://github.com/huxing256/PSR-Agent}.
+
+% ============================================================================
+\renewcommand{\IEEEbibitemsep}{-1.2pt plus 0.1pt}
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

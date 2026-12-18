@@ -1,0 +1,28 @@
+﻿# Python & virtual environments
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Raw third-party datasets (users download from original public sources via manifest.yaml)
+data/raw/
+data/external/
+*.mat
+
+# LaTeX build artifacts & temporary previews
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+paper/preview/
+paper/compile_*.log
+
+# Internal working logs & OS files
+docs/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,192 @@
+{
+  "packet_sha256": "3a2bedde79200214df9e3156edd0e17c8d10ba52a7bd637eb684c302cabbdf56",
+  "stage": "REVIEW",
+  "validation_errors": [],
+  "decisions": [
+    {
+      "region_id": "R001",
+      "action": "BACKGROUND",
+      "reason_codes": [
+        "GAIN_EXPLAINED"
+      ],
+      "evidence_refs": [
+        "R001.E04",
+        "R001.E05",
+        "R001.E07"
+      ],
+      "queries": [],
+      "rejected_reason": null
+    },
+    {
+      "region_id": "R002",
+      "action": "BACKGROUND",
+      "reason_codes": [
+        "GAIN_EXPLAINED"
+      ],
+      "evidence_refs": [
+        "R002.E04",
+        "R002.E05",
+        "R002.E07"
+      ],
+      "queries": [],
+      "rejected_reason": null
+    },
+    {
+      "region_id": "R003",
+      "action": "ABSTAIN",
+      "reason_codes": [
+        "CONFLICTING_EVIDENCE"
+      ],
+      "evidence_refs": [
+        "R003.E02",
+        "R003.E03",
+        "R003.E04",
+        "R003.E05",
+        "R003.E08",
+        "R003.E10",
+        "R003.E11",
+        "R003.E14"
+      ],
+      "queries": [],
+      "rejected_reason": null
+    },
+    {
+      "region_id": "R004",
+      "action": "TARGET",
+      "reason_codes": [
+        "MATERIAL_DIFFERENCE",
+        "SPATIAL_COHERENCE",
+        "DETECTOR_AGREEMENT"
+      ],
+      "evidence_refs": [
+        "R004.E02",
+        "R004.E03",
+        "R004.E04",
+        "R004.E05",
+        "R004.E10"
+      ],
+      "queries": [],
+      "rejected_reason": null
+    },
+    {
+      "region_id": "R005",
+      "action": "ARTIFACT",
+      "reason_codes": [
+        "IMPULSE_SIGNATURE"
+      ],
+      "evidence_refs": [
+        "R005.E08",
+        "R005.E09"
+      ],
+      "queries": [],
+      "rejected_reason": null
+    },
+    {
+      "region_id": "R006",
+      "action": "BACKGROUND",
+      "reason_codes": [
+        "GAIN_EXPLAINED"
+      ],
+      "evidence_refs": [
+        "R006.E05",
+        "R006.E06"
+      ],
+      "queries": [],
+      "rejected_reason": null
+    },
+    {
+      "region_id": "R007",
+      "action": "BACKGROUND",
+      "reason_codes": [
+        "GAIN_EXPLAINED"
+      ],
+      "evidence_refs": [
+        "R007.E05",
+        "R007.E06"
+      ],
+      "queries": [],
+      "rejected_reason": null
+    },
+    {
+      "region_id": "R008",
+      "action": "TARGET",
+      "reason_codes": [
+        "MATERIAL_DIFFERENCE",
+        "SPATIAL_COHERENCE",
+        "DETECTOR_AGREEMENT"
+      ],
+      "evidence_refs": [
+        "R008.E02",
+        "R008.E03",
+        "R008.E04",
+        "R008.E05",
+        "R008.E08",
+        "R008.E10"
+      ],
+      "queries": [],
+      "rejected_reason": null
+    },
+    {
+      "region_id": "R009",
+      "action": "BACKGROUND",
+      "reason_codes": [
+        "GAIN_EXPLAINED",
+        "BACKGROUND_REPEAT"
+      ],
+      "evidence_refs": [
+        "R009.E05",
+        "R009.E06",
+        "R009.E11"
+      ],
+      "queries": [],
+      "rejected_reason": null
+    },
+    {
+      "region_id": "R010",
+      "action": "BACKGROUND",
+      "reason_codes": [
+        "EDGE_EXPLAINED"
+      ],
+      "evidence_refs": [
+        "R010.E04",
+        "R010.E08",
+        "R010.E11"
+      ],
+      "queries": [],
+      "rejected_reason": null
+    },
+    {
+      "region_id": "R011",
+      "action": "BACKGROUND",
+      "reason_codes": [
+        "GAIN_EXPLAINED",
+        "BACKGROUND_REPEAT"
+      ],
+      "evidence_refs": [
+        "R011.E05",
+        "R011.E06",
+        "R011.E11"
+      ],
+      "queries": [],
+      "rejected_reason": null
+    },
+    {
+      "region_id": "R012",
+      "action": "ABSTAIN",
+      "reason_codes": [
+        "CONFLICTING_EVIDENCE"
+      ],
+      "evidence_refs": [
+        "R012.E02",
+        "R012.E03",
+        "R012.E04",
+        "R012.E05",
+        "R012.E08",
+        "R012.E10",
+        "R012.E11"
+      ],
+      "queries": [],
+      "rejected_reason": null
+    }
+  ]
+}

@@ -1,0 +1,269 @@
+{
+  "returncode": 0,
+  "raw_text": "{\n  \"packet_sha256\": \"f1d1c2cec10b129a3791684b787c12483f3fa27fdc6e5e0eaca9a2ac625b5f43\",\n  \"stage\": \"REVIEW\",\n  \"decisions\": [\n    {\n      \"region_id\": \"R001\",\n      \"action\": \"TARGET\",\n      \"reason_codes\": [\"MATERIAL_DIFFERENCE\", \"SPATIAL_COHERENCE\", \"DETECTOR_AGREEMENT\"],\n      \"evidence_refs\": [\"R001.E02\", \"R001.E03\", \"R001.E04\", \"R001.E05\", \"R001.E08\", \"R001.E10\"],\n      \"queries\": []\n    },\n    {\n      \"region_id\": \"R002\",\n      \"action\": \"TARGET\",\n      \"reason_codes\": [\"MATERIAL_DIFFERENCE\", \"SPATIAL_COHERENCE\", \"DETECTOR_AGREEMENT\"],\n      \"evidence_refs\": [\"R002.E02\", \"R002.E03\", \"R002.E04\", \"R002.E05\", \"R002.E08\", \"R002.E10\"],\n      \"queries\": []\n    },\n    {\n      \"region_id\": \"R003\",\n      \"action\": \"ABSTAIN\",\n      \"reason_codes\": [\"CONFLICTING_EVIDENCE\"],\n      \"evidence_refs\": [\"R003.E02\", \"R003.E03\", \"R003.E04\", \"R003.E05\", \"R003.E08\", \"R003.E10\", \"R003.E11\", \"R003.E14\"],\n      \"queries\": []\n    },\n    {\n      \"region_id\": \"R004\",\n      \"action\": \"TARGET\",\n      \"reason_codes\": [\"MATERIAL_DIFFERENCE\", \"SPATIAL_COHERENCE\", \"DETECTOR_AGREEMENT\"],\n      \"evidence_refs\": [\"R004.E02\", \"R004.E03\", \"R004.E04\", \"R004.E05\", \"R004.E08\", \"R004.E10\", \"R004.E11\"],\n      \"queries\": []\n    },\n    {\n      \"region_id\": \"R005\",\n      \"action\": \"POINT_TARGET\",\n      \"reason_codes\": [\"MATERIAL_DIFFERENCE\", \"SPATIAL_COHERENCE\", \"DETECTOR_AGREEMENT\"],\n      \"evidence_refs\": [\"R005.E02\", \"R005.E03\", \"R005.E04\", \"R005.E05\", \"R005.E08\", \"R005.E09\", \"R005.E10\"],\n      \"queries\": []\n    },\n    {\n      \"region_id\": \"R006\",\n      \"action\": \"BACKGROUND\",\n      \"reason_codes\": [\"EDGE_EXPLAINED\"],\n      \"evidence_refs\": [\"R006.E02\", \"R006.E03\", \"R006.E08\", \"R006.E11\"],\n      \"queries\": []\n    },\n    {\n      \"region_id\": \"R007\",\n      \"action\": \"BACKGROUND\",\n      \"reason_codes\": [\"EDGE_EXPLAINED\"],\n      \"evidence_refs\": [\"R007.E02\", \"R007.E03\", \"R007.E08\", \"R007.E11\"],\n      \"queries\": []\n    },\n    {\n      \"region_id\": \"R008\",\n      \"action\": \"ABSTAIN\",\n      \"reason_codes\": [\"CONFLICTING_EVIDENCE\"],\n      \"evidence_refs\": [\"R008.E02\", \"R008.E03\", \"R008.E04\", \"R008.E05\", \"R008.E08\", \"R008.E10\", \"R008.E12\", \"R008.E14\"],\n      \"queries\": []\n    },\n    {\n      \"region_id\": \"R009\",\n      \"action\": \"ABSTAIN\",\n      \"reason_codes\": [\"CONFLICTING_EVIDENCE\"],\n      \"evidence_refs\": [\"R009.E02\", \"R009.E03\", \"R009.E04\", \"R009.E05\", \"R009.E08\", \"R009.E11\", \"R009.E14\"],\n      \"queries\": []\n    },\n    {\n      \"region_id\": \"R010\",\n      \"action\": \"BACKGROUND\",\n      \"reason_codes\": [\"EDGE_EXPLAINED\"],\n      \"evidence_refs\": [\"R010.E02\", \"R010.E03\", \"R010.E08\", \"R010.E11\"],\n      \"queries\": []\n    },\n    {\n      \"region_id\": \"R011\",\n      \"action\": \"BACKGROUND\",\n      \"reason_codes\": [\"GAIN_EXPLAINED\"],\n      \"evidence_refs\": [\"R011.E04\", \"R011.E05\", \"R011.E07\", \"R011.E08\"],\n      \"queries\": []\n    },\n    {\n      \"region_id\": \"R012\",\n      \"action\": \"BACKGROUND\",\n      \"reason_codes\": [\"EDGE_EXPLAINED\"],\n      \"evidence_refs\": [\"R012.E04\", \"R012.E08\", \"R012.E11\"],\n      \"queries\": []\n    },\n    {\n      \"region_id\": \"R013\",\n      \"action\": \"ABSTAIN\",\n      \"reason_codes\": [\"CONFLICTING_EVIDENCE\"],\n      \"evidence_refs\": [\"R013.E02\", \"R013.E03\", \"R013.E04\", \"R013.E05\", \"R013.E08\", \"R013.E11\"],\n      \"queries\": []\n    },\n    {\n      \"region_id\": \"R014\",\n      \"action\": \"BACKGROUND\",\n      \"reason_codes\": [\"GAIN_EXPLAINED\"],\n      \"evidence_refs\": [\"R014.E04\", \"R014.E05\", \"R014.E07\", \"R014.E08\"],\n      \"queries\": []\n    },\n    {\n      \"region_id\": \"R015\",\n      \"action\": \"ABSTAIN\",\n      \"reason_codes\": [\"CONFLICTING_EVIDENCE\"],\n      \"evidence_refs\": [\"R015.E03\", \"R015.E04\", \"R015.E05\", \"R015.E08\", \"R015.E10\", \"R015.E12\"],\n      \"queries\": []\n    },\n    {\n      \"region_id\": \"R016\",\n      \"action\": \"POINT_TARGET\",\n      \"reason_codes\": [\"MATERIAL_DIFFERENCE\"],\n      \"evidence_refs\": [\"R016.E03\", \"R016.E04\", \"R016.E05\", \"R016.E08\", \"R016.E09\", \"R016.E10\", \"R016.E11\"],\n      \"queries\": []\n    }\n  ]\n}",
+  "parsed": {
+    "packet_sha256": "f1d1c2cec10b129a3791684b787c12483f3fa27fdc6e5e0eaca9a2ac625b5f43",
+    "stage": "REVIEW",
+    "decisions": [
+      {
+        "region_id": "R001",
+        "action": "TARGET",
+        "reason_codes": [
+          "MATERIAL_DIFFERENCE",
+          "SPATIAL_COHERENCE",
+          "DETECTOR_AGREEMENT"
+        ],
+        "evidence_refs": [
+          "R001.E02",
+          "R001.E03",
+          "R001.E04",
+          "R001.E05",
+          "R001.E08",
+          "R001.E10"
+        ],
+        "queries": []
+      },
+      {
+        "region_id": "R002",
+        "action": "TARGET",
+        "reason_codes": [
+          "MATERIAL_DIFFERENCE",
+          "SPATIAL_COHERENCE",
+          "DETECTOR_AGREEMENT"
+        ],
+        "evidence_refs": [
+          "R002.E02",
+          "R002.E03",
+          "R002.E04",
+          "R002.E05",
+          "R002.E08",
+          "R002.E10"
+        ],
+        "queries": []
+      },
+      {
+        "region_id": "R003",
+        "action": "ABSTAIN",
+        "reason_codes": [
+          "CONFLICTING_EVIDENCE"
+        ],
+        "evidence_refs": [
+          "R003.E02",
+          "R003.E03",
+          "R003.E04",
+          "R003.E05",
+          "R003.E08",
+          "R003.E10",
+          "R003.E11",
+          "R003.E14"
+        ],
+        "queries": []
+      },
+      {
+        "region_id": "R004",
+        "action": "TARGET",
+        "reason_codes": [
+          "MATERIAL_DIFFERENCE",
+          "SPATIAL_COHERENCE",
+          "DETECTOR_AGREEMENT"
+        ],
+        "evidence_refs": [
+          "R004.E02",
+          "R004.E03",
+          "R004.E04",
+          "R004.E05",
+          "R004.E08",
+          "R004.E10",
+          "R004.E11"
+        ],
+        "queries": []
+      },
+      {
+        "region_id": "R005",
+        "action": "POINT_TARGET",
+        "reason_codes": [
+          "MATERIAL_DIFFERENCE",
+          "SPATIAL_COHERENCE",
+          "DETECTOR_AGREEMENT"
+        ],
+        "evidence_refs": [
+          "R005.E02",
+          "R005.E03",
+          "R005.E04",
+          "R005.E05",
+          "R005.E08",
+          "R005.E09",
+          "R005.E10"
+        ],
+        "queries": []
+      },
+      {
+        "region_id": "R006",
+        "action": "BACKGROUND",
+        "reason_codes": [
+          "EDGE_EXPLAINED"
+        ],
+        "evidence_refs": [
+          "R006.E02",
+          "R006.E03",
+          "R006.E08",
+          "R006.E11"
+        ],
+        "queries": []
+      },
+      {
+        "region_id": "R007",
+        "action": "BACKGROUND",
+        "reason_codes": [
+          "EDGE_EXPLAINED"
+        ],
+        "evidence_refs": [
+          "R007.E02",
+          "R007.E03",
+          "R007.E08",
+          "R007.E11"
+        ],
+        "queries": []
+      },
+      {
+        "region_id": "R008",
+        "action": "ABSTAIN",
+        "reason_codes": [
+          "CONFLICTING_EVIDENCE"
+        ],
+        "evidence_refs": [
+          "R008.E02",
+          "R008.E03",
+          "R008.E04",
+          "R008.E05",
+          "R008.E08",
+          "R008.E10",
+          "R008.E12",
+          "R008.E14"
+        ],
+        "queries": []
+      },
+      {
+        "region_id": "R009",
+        "action": "ABSTAIN",
+        "reason_codes": [
+          "CONFLICTING_EVIDENCE"
+        ],
+        "evidence_refs": [
+          "R009.E02",
+          "R009.E03",
+          "R009.E04",
+          "R009.E05",
+          "R009.E08",
+          "R009.E11",
+          "R009.E14"
+        ],
+        "queries": []
+      },
+      {
+        "region_id": "R010",
+        "action": "BACKGROUND",
+        "reason_codes": [
+          "EDGE_EXPLAINED"
+        ],
+        "evidence_refs": [
+          "R010.E02",
+          "R010.E03",
+          "R010.E08",
+          "R010.E11"
+        ],
+        "queries": []
+      },
+      {
+        "region_id": "R011",
+        "action": "BACKGROUND",
+        "reason_codes": [
+          "GAIN_EXPLAINED"
+        ],
+        "evidence_refs": [
+          "R011.E04",
+          "R011.E05",
+          "R011.E07",
+          "R011.E08"
+        ],
+        "queries": []
+      },
+      {
+        "region_id": "R012",
+        "action": "BACKGROUND",
+        "reason_codes": [
+          "EDGE_EXPLAINED"
+        ],
+        "evidence_refs": [
+          "R012.E04",
+          "R012.E08",
+          "R012.E11"
+        ],
+        "queries": []
+      },
+      {
+        "region_id": "R013",
+        "action": "ABSTAIN",
+        "reason_codes": [
+          "CONFLICTING_EVIDENCE"
+        ],
+        "evidence_refs": [
+          "R013.E02",
+          "R013.E03",
+          "R013.E04",
+          "R013.E05",
+          "R013.E08",
+          "R013.E11"
+        ],
+        "queries": []
+      },
+      {
+        "region_id": "R014",
+        "action": "BACKGROUND",
+        "reason_codes": [
+          "GAIN_EXPLAINED"
+        ],
+        "evidence_refs": [
+          "R014.E04",
+          "R014.E05",
+          "R014.E07",
+          "R014.E08"
+        ],
+        "queries": []
+      },
+      {
+        "region_id": "R015",
+        "action": "ABSTAIN",
+        "reason_codes": [
+          "CONFLICTING_EVIDENCE"
+        ],
+        "evidence_refs": [
+          "R015.E03",
+          "R015.E04",
+          "R015.E05",
+          "R015.E08",
+          "R015.E10",
+          "R015.E12"
+        ],
+        "queries": []
+      },
+      {
+        "region_id": "R016",
+        "action": "POINT_TARGET",
+        "reason_codes": [
+          "MATERIAL_DIFFERENCE"
+        ],
+        "evidence_refs": [
+          "R016.E03",
+          "R016.E04",
+          "R016.E05",
+          "R016.E08",
+          "R016.E09",
+          "R016.E10",
+          "R016.E11"
+        ],
+        "queries": []
+      }
+    ]
+  }
+}

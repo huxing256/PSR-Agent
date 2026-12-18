@@ -1,0 +1,3530 @@
+{
+  "abu-airport-1": {
+    "mode_c": [
+      {
+        "iter": 0,
+        "actions": {
+          "R001": "ABSTAIN",
+          "R002": "BACKGROUND",
+          "R003": "ABSTAIN",
+          "R004": "ABSTAIN",
+          "R005": "ABSTAIN",
+          "R006": "ABSTAIN",
+          "R007": "ABSTAIN",
+          "R008": "ABSTAIN",
+          "R009": "ABSTAIN",
+          "R010": "ABSTAIN",
+          "R011": "ABSTAIN",
+          "R012": "ABSTAIN"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": -0.7832,
+            "j_c": -0.7832,
+            "j_b": -0.7832,
+            "gate1_c": true,
+            "gate2_c": false,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          },
+          {
+            "gamma": 0.25,
+            "j_curr": -0.7832,
+            "j_c": -0.7832,
+            "j_b": -0.7832,
+            "gate1_c": true,
+            "gate2_c": false,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          },
+          {
+            "gamma": 0.125,
+            "j_curr": -0.7832,
+            "j_c": -0.7832,
+            "j_b": -0.7832,
+            "gate1_c": true,
+            "gate2_c": false,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          }
+        ],
+        "status": "ROLLBACK_STOP"
+      }
+    ],
+    "mode_b": [
+      {
+        "iter": 0,
+        "actions": {
+          "R001": "ABSTAIN",
+          "R002": "BACKGROUND",
+          "R003": "ABSTAIN",
+          "R004": "ABSTAIN",
+          "R005": "ABSTAIN",
+          "R006": "ABSTAIN",
+          "R007": "ABSTAIN",
+          "R008": "ABSTAIN",
+          "R009": "ABSTAIN",
+          "R010": "ABSTAIN",
+          "R011": "ABSTAIN",
+          "R012": "ABSTAIN"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": -0.7832,
+            "j_c": -0.7832,
+            "j_b": -0.7832,
+            "gate1_c": true,
+            "gate2_c": false,
+            "gate1_b": true,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          },
+          {
+            "gamma": 0.25,
+            "j_curr": -0.7832,
+            "j_c": -0.7832,
+            "j_b": -0.7832,
+            "gate1_c": true,
+            "gate2_c": false,
+            "gate1_b": true,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          },
+          {
+            "gamma": 0.125,
+            "j_curr": -0.7832,
+            "j_c": -0.7832,
+            "j_b": -0.7832,
+            "gate1_c": true,
+            "gate2_c": false,
+            "gate1_b": true,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          }
+        ],
+        "status": "ROLLBACK_STOP"
+      }
+    ]
+  },
+  "abu-airport-2": {
+    "mode_c": [
+      {
+        "iter": 0,
+        "actions": {
+          "R001": "TARGET",
+          "R002": "ABSTAIN",
+          "R003": "TARGET",
+          "R004": "ABSTAIN",
+          "R005": "ABSTAIN",
+          "R006": "ABSTAIN",
+          "R007": "BACKGROUND",
+          "R008": "ABSTAIN",
+          "R009": "ABSTAIN",
+          "R010": "ABSTAIN",
+          "R011": "ABSTAIN",
+          "R012": "BACKGROUND"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": 0.3945,
+            "j_c": 0.4316,
+            "j_b": 0.4316,
+            "gate1_c": true,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": "C_CONSERVATIVE"
+          }
+        ],
+        "status": "ACCEPTED_C_CONSERVATIVE",
+        "drift": {
+          "h_t": 0.010942981169286494,
+          "delta_t": 0.11796189837596849,
+          "certificate_valid": true
+        }
+      },
+      {
+        "iter": 1,
+        "actions": {
+          "R001": "TARGET",
+          "R002": "TARGET",
+          "R003": "ABSTAIN",
+          "R004": "ABSTAIN",
+          "R005": "ABSTAIN",
+          "R006": "ABSTAIN",
+          "R007": "BACKGROUND",
+          "R008": "ABSTAIN",
+          "R009": "ABSTAIN",
+          "R010": "ABSTAIN",
+          "R011": "ABSTAIN",
+          "R012": "BACKGROUND"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": 0.5712,
+            "j_c": 0.6036,
+            "j_b": 0.6036,
+            "gate1_c": true,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": "C_CONSERVATIVE"
+          }
+        ],
+        "status": "ACCEPTED_C_CONSERVATIVE",
+        "drift": {
+          "h_t": 0.01760350707777918,
+          "delta_t": 0.18944155726811152,
+          "certificate_valid": true
+        }
+      },
+      {
+        "iter": 2,
+        "actions": {
+          "R001": "TARGET",
+          "R002": "TARGET",
+          "R003": "ABSTAIN",
+          "R004": "ABSTAIN",
+          "R005": "ABSTAIN",
+          "R006": "ABSTAIN",
+          "R007": "BACKGROUND",
+          "R008": "ABSTAIN",
+          "R009": "ABSTAIN",
+          "R010": "ABSTAIN",
+          "R011": "ABSTAIN",
+          "R012": "BACKGROUND"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": 0.5819,
+            "j_c": 0.5932,
+            "j_b": 0.5932,
+            "gate1_c": true,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": "C_CONSERVATIVE"
+          }
+        ],
+        "status": "ACCEPTED_C_CONSERVATIVE",
+        "drift": {
+          "h_t": 0.021205505016594083,
+          "delta_t": 0.22673362203006642,
+          "certificate_valid": true
+        }
+      }
+    ],
+    "mode_b": [
+      {
+        "iter": 0,
+        "actions": {
+          "R001": "TARGET",
+          "R002": "ABSTAIN",
+          "R003": "TARGET",
+          "R004": "ABSTAIN",
+          "R005": "ABSTAIN",
+          "R006": "ABSTAIN",
+          "R007": "BACKGROUND",
+          "R008": "ABSTAIN",
+          "R009": "ABSTAIN",
+          "R010": "ABSTAIN",
+          "R011": "ABSTAIN",
+          "R012": "BACKGROUND"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": 0.3945,
+            "j_c": 0.4316,
+            "j_b": 0.4509,
+            "gate1_c": true,
+            "gate2_c": true,
+            "gate1_b": true,
+            "gate2_b": true,
+            "gate3_b": true,
+            "chosen": "B_ENHANCED"
+          }
+        ],
+        "status": "ACCEPTED_B_ENHANCED",
+        "drift": {
+          "h_t": 0.011953205946957599,
+          "delta_t": 0.11806232063246691,
+          "certificate_valid": true
+        }
+      },
+      {
+        "iter": 1,
+        "actions": {
+          "R001": "TARGET",
+          "R002": "ABSTAIN",
+          "R003": "TARGET",
+          "R004": "ABSTAIN",
+          "R005": "ABSTAIN",
+          "R006": "ABSTAIN",
+          "R007": "BACKGROUND",
+          "R008": "ABSTAIN",
+          "R009": "ABSTAIN",
+          "R010": "ABSTAIN",
+          "R011": "ABSTAIN",
+          "R012": "BACKGROUND"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": 0.5747,
+            "j_c": 0.6049,
+            "j_b": 0.6074,
+            "gate1_c": true,
+            "gate2_c": true,
+            "gate1_b": true,
+            "gate2_b": true,
+            "gate3_b": false,
+            "chosen": "C_CONSERVATIVE"
+          }
+        ],
+        "status": "ACCEPTED_C_CONSERVATIVE",
+        "drift": {
+          "h_t": 0.017637881160877,
+          "delta_t": 0.1895103102336524,
+          "certificate_valid": true
+        }
+      },
+      {
+        "iter": 2,
+        "actions": {
+          "R001": "TARGET",
+          "R002": "TARGET",
+          "R003": "ABSTAIN",
+          "R004": "ABSTAIN",
+          "R005": "ABSTAIN",
+          "R006": "ABSTAIN",
+          "R007": "BACKGROUND",
+          "R008": "ABSTAIN",
+          "R009": "ABSTAIN",
+          "R010": "ABSTAIN",
+          "R011": "ABSTAIN",
+          "R012": "BACKGROUND"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": 0.5819,
+            "j_c": 0.5932,
+            "j_b": 0.5964,
+            "gate1_c": true,
+            "gate2_c": true,
+            "gate1_b": true,
+            "gate2_b": true,
+            "gate3_b": false,
+            "chosen": "C_CONSERVATIVE"
+          }
+        ],
+        "status": "ACCEPTED_C_CONSERVATIVE",
+        "drift": {
+          "h_t": 0.021222737280739035,
+          "delta_t": 0.2267684895020159,
+          "certificate_valid": true
+        }
+      }
+    ]
+  },
+  "abu-airport-3": {
+    "mode_c": [
+      {
+        "iter": 0,
+        "actions": {
+          "R001": "ABSTAIN",
+          "R002": "ABSTAIN",
+          "R003": "ABSTAIN",
+          "R004": "ABSTAIN",
+          "R005": "ABSTAIN",
+          "R006": "ABSTAIN",
+          "R007": "ABSTAIN",
+          "R008": "ABSTAIN",
+          "R009": "POINT_TARGET",
+          "R010": "ABSTAIN",
+          "R011": "POINT_TARGET",
+          "R012": "POINT_TARGET"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": 0.5954,
+            "j_c": 0.6024,
+            "j_b": 0.6024,
+            "gate1_c": true,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": "C_CONSERVATIVE"
+          }
+        ],
+        "status": "ACCEPTED_C_CONSERVATIVE",
+        "drift": {
+          "h_t": 0.003823188796531258,
+          "delta_t": 0.0285264398931121,
+          "certificate_valid": true
+        }
+      },
+      {
+        "iter": 1,
+        "actions": {
+          "R001": "ABSTAIN",
+          "R002": "ABSTAIN",
+          "R003": "ABSTAIN",
+          "R004": "ABSTAIN",
+          "R005": "ABSTAIN",
+          "R006": "ABSTAIN",
+          "R007": "ABSTAIN",
+          "R008": "POINT_TARGET",
+          "R009": "ABSTAIN",
+          "R010": "ABSTAIN",
+          "R011": "POINT_TARGET",
+          "R012": "POINT_TARGET"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": 0.6024,
+            "j_c": 0.6136,
+            "j_b": 0.6136,
+            "gate1_c": true,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": "C_CONSERVATIVE"
+          }
+        ],
+        "status": "ACCEPTED_C_CONSERVATIVE",
+        "drift": {
+          "h_t": 0.005780881942373762,
+          "delta_t": 0.043088118314862256,
+          "certificate_valid": true
+        }
+      },
+      {
+        "iter": 2,
+        "actions": {
+          "R001": "ABSTAIN",
+          "R002": "ABSTAIN",
+          "R003": "ABSTAIN",
+          "R004": "ABSTAIN",
+          "R005": "ABSTAIN",
+          "R006": "ABSTAIN",
+          "R007": "ABSTAIN",
+          "R008": "POINT_TARGET",
+          "R009": "ABSTAIN",
+          "R010": "ABSTAIN",
+          "R011": "POINT_TARGET",
+          "R012": "POINT_TARGET"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": 0.6136,
+            "j_c": 0.6136,
+            "j_b": 0.6136,
+            "gate1_c": true,
+            "gate2_c": false,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          },
+          {
+            "gamma": 0.25,
+            "j_curr": 0.6136,
+            "j_c": 0.6136,
+            "j_b": 0.6136,
+            "gate1_c": true,
+            "gate2_c": false,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          },
+          {
+            "gamma": 0.125,
+            "j_curr": 0.6136,
+            "j_c": 0.6136,
+            "j_b": 0.6136,
+            "gate1_c": true,
+            "gate2_c": false,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          }
+        ],
+        "status": "ROLLBACK_STOP"
+      }
+    ],
+    "mode_b": [
+      {
+        "iter": 0,
+        "actions": {
+          "R001": "ABSTAIN",
+          "R002": "ABSTAIN",
+          "R003": "ABSTAIN",
+          "R004": "ABSTAIN",
+          "R005": "ABSTAIN",
+          "R006": "ABSTAIN",
+          "R007": "ABSTAIN",
+          "R008": "ABSTAIN",
+          "R009": "POINT_TARGET",
+          "R010": "ABSTAIN",
+          "R011": "POINT_TARGET",
+          "R012": "POINT_TARGET"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": 0.5954,
+            "j_c": 0.6024,
+            "j_b": 0.6024,
+            "gate1_c": true,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": "C_CONSERVATIVE"
+          }
+        ],
+        "status": "ACCEPTED_C_CONSERVATIVE",
+        "drift": {
+          "h_t": 0.003823188796531258,
+          "delta_t": 0.0285264398931121,
+          "certificate_valid": true
+        }
+      },
+      {
+        "iter": 1,
+        "actions": {
+          "R001": "ABSTAIN",
+          "R002": "ABSTAIN",
+          "R003": "ABSTAIN",
+          "R004": "ABSTAIN",
+          "R005": "ABSTAIN",
+          "R006": "ABSTAIN",
+          "R007": "ABSTAIN",
+          "R008": "POINT_TARGET",
+          "R009": "ABSTAIN",
+          "R010": "ABSTAIN",
+          "R011": "POINT_TARGET",
+          "R012": "POINT_TARGET"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": 0.6024,
+            "j_c": 0.6136,
+            "j_b": 0.6136,
+            "gate1_c": true,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": "C_CONSERVATIVE"
+          }
+        ],
+        "status": "ACCEPTED_C_CONSERVATIVE",
+        "drift": {
+          "h_t": 0.005780881942373762,
+          "delta_t": 0.043088118314862256,
+          "certificate_valid": true
+        }
+      },
+      {
+        "iter": 2,
+        "actions": {
+          "R001": "ABSTAIN",
+          "R002": "ABSTAIN",
+          "R003": "ABSTAIN",
+          "R004": "ABSTAIN",
+          "R005": "ABSTAIN",
+          "R006": "ABSTAIN",
+          "R007": "ABSTAIN",
+          "R008": "POINT_TARGET",
+          "R009": "ABSTAIN",
+          "R010": "ABSTAIN",
+          "R011": "POINT_TARGET",
+          "R012": "POINT_TARGET"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": 0.6136,
+            "j_c": 0.6136,
+            "j_b": 0.6136,
+            "gate1_c": true,
+            "gate2_c": false,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          },
+          {
+            "gamma": 0.25,
+            "j_curr": 0.6136,
+            "j_c": 0.6136,
+            "j_b": 0.6136,
+            "gate1_c": true,
+            "gate2_c": false,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          },
+          {
+            "gamma": 0.125,
+            "j_curr": 0.6136,
+            "j_c": 0.6136,
+            "j_b": 0.6136,
+            "gate1_c": true,
+            "gate2_c": false,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          }
+        ],
+        "status": "ROLLBACK_STOP"
+      }
+    ]
+  },
+  "abu-airport-4": {
+    "mode_c": [
+      {
+        "iter": 0,
+        "actions": {
+          "R001": "BACKGROUND",
+          "R002": "BACKGROUND",
+          "R003": "ABSTAIN",
+          "R004": "ABSTAIN",
+          "R005": "ABSTAIN",
+          "R006": "TARGET",
+          "R007": "TARGET",
+          "R008": "ABSTAIN",
+          "R009": "ABSTAIN",
+          "R010": "ABSTAIN",
+          "R011": "ABSTAIN",
+          "R012": "ABSTAIN"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": 0.061,
+            "j_c": 0.0964,
+            "j_b": 0.0964,
+            "gate1_c": true,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": "C_CONSERVATIVE"
+          }
+        ],
+        "status": "ACCEPTED_C_CONSERVATIVE",
+        "drift": {
+          "h_t": 0.008883604247311104,
+          "delta_t": 0.06127141190476548,
+          "certificate_valid": true
+        }
+      },
+      {
+        "iter": 1,
+        "actions": {
+          "R001": "BACKGROUND",
+          "R002": "BACKGROUND",
+          "R003": "ABSTAIN",
+          "R004": "ABSTAIN",
+          "R005": "ABSTAIN",
+          "R006": "TARGET",
+          "R007": "ABSTAIN",
+          "R008": "ABSTAIN",
+          "R009": "ABSTAIN",
+          "R010": "TARGET",
+          "R011": "ABSTAIN",
+          "R012": "ABSTAIN"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": 0.0964,
+            "j_c": 0.1174,
+            "j_b": 0.1174,
+            "gate1_c": true,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": "C_CONSERVATIVE"
+          }
+        ],
+        "status": "ACCEPTED_C_CONSERVATIVE",
+        "drift": {
+          "h_t": 0.013371643737786272,
+          "delta_t": 0.09207414292262117,
+          "certificate_valid": true
+        }
+      },
+      {
+        "iter": 2,
+        "actions": {
+          "R001": "BACKGROUND",
+          "R002": "BACKGROUND",
+          "R003": "ABSTAIN",
+          "R004": "ABSTAIN",
+          "R005": "ABSTAIN",
+          "R006": "TARGET",
+          "R007": "ABSTAIN",
+          "R008": "ABSTAIN",
+          "R009": "ABSTAIN",
+          "R010": "TARGET",
+          "R011": "ABSTAIN",
+          "R012": "ABSTAIN"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": 0.1174,
+            "j_c": 0.1376,
+            "j_b": 0.1376,
+            "gate1_c": true,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": "C_CONSERVATIVE"
+          }
+        ],
+        "status": "ACCEPTED_C_CONSERVATIVE",
+        "drift": {
+          "h_t": 0.01563722995228578,
+          "delta_t": 0.10750570053769926,
+          "certificate_valid": true
+        }
+      }
+    ],
+    "mode_b": [
+      {
+        "iter": 0,
+        "actions": {
+          "R001": "BACKGROUND",
+          "R002": "BACKGROUND",
+          "R003": "ABSTAIN",
+          "R004": "ABSTAIN",
+          "R005": "ABSTAIN",
+          "R006": "TARGET",
+          "R007": "TARGET",
+          "R008": "ABSTAIN",
+          "R009": "ABSTAIN",
+          "R010": "ABSTAIN",
+          "R011": "ABSTAIN",
+          "R012": "ABSTAIN"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": 0.061,
+            "j_c": 0.0964,
+            "j_b": 0.1012,
+            "gate1_c": true,
+            "gate2_c": true,
+            "gate1_b": true,
+            "gate2_b": true,
+            "gate3_b": true,
+            "chosen": "B_ENHANCED"
+          }
+        ],
+        "status": "ACCEPTED_B_ENHANCED",
+        "drift": {
+          "h_t": 0.00867076398883904,
+          "delta_t": 0.06094037660795826,
+          "certificate_valid": true
+        }
+      },
+      {
+        "iter": 1,
+        "actions": {
+          "R001": "BACKGROUND",
+          "R002": "BACKGROUND",
+          "R003": "ABSTAIN",
+          "R004": "ABSTAIN",
+          "R005": "ABSTAIN",
+          "R006": "TARGET",
+          "R007": "TARGET",
+          "R008": "ABSTAIN",
+          "R009": "ABSTAIN",
+          "R010": "ABSTAIN",
+          "R011": "ABSTAIN",
+          "R012": "ABSTAIN"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": 0.1012,
+            "j_c": 0.1174,
+            "j_b": 0.1326,
+            "gate1_c": true,
+            "gate2_c": true,
+            "gate1_b": true,
+            "gate2_b": true,
+            "gate3_b": true,
+            "chosen": "B_ENHANCED"
+          }
+        ],
+        "status": "ACCEPTED_B_ENHANCED",
+        "drift": {
+          "h_t": 0.013050705583176067,
+          "delta_t": 0.09155717583846534,
+          "certificate_valid": true
+        }
+      },
+      {
+        "iter": 2,
+        "actions": {
+          "R001": "BACKGROUND",
+          "R002": "BACKGROUND",
+          "R003": "ABSTAIN",
+          "R004": "ABSTAIN",
+          "R005": "TARGET",
+          "R006": "ABSTAIN",
+          "R007": "ABSTAIN",
+          "R008": "TARGET",
+          "R009": "ABSTAIN",
+          "R010": "ABSTAIN",
+          "R011": "ABSTAIN",
+          "R012": "ABSTAIN"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": 0.1326,
+            "j_c": 0.1376,
+            "j_b": 0.1424,
+            "gate1_c": true,
+            "gate2_c": true,
+            "gate1_b": true,
+            "gate2_b": true,
+            "gate3_b": true,
+            "chosen": "B_ENHANCED"
+          }
+        ],
+        "status": "ACCEPTED_B_ENHANCED",
+        "drift": {
+          "h_t": 0.015255743186254169,
+          "delta_t": 0.10688205174118703,
+          "certificate_valid": true
+        }
+      }
+    ]
+  },
+  "abu-beach-1": {
+    "mode_c": [
+      {
+        "iter": 0,
+        "actions": {
+          "R001": "TARGET",
+          "R002": "TARGET",
+          "R003": "ABSTAIN",
+          "R004": "ABSTAIN",
+          "R005": "POINT_TARGET",
+          "R006": "ABSTAIN",
+          "R007": "ABSTAIN",
+          "R008": "ABSTAIN",
+          "R009": "ABSTAIN",
+          "R010": "POINT_TARGET",
+          "R011": "ABSTAIN",
+          "R012": "ABSTAIN",
+          "R013": "POINT_TARGET",
+          "R014": "ABSTAIN",
+          "R015": "POINT_TARGET",
+          "R016": "ABSTAIN"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": 0.5769,
+            "j_c": 0.581,
+            "j_b": 0.581,
+            "gate1_c": true,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": "C_CONSERVATIVE"
+          }
+        ],
+        "status": "ACCEPTED_C_CONSERVATIVE",
+        "drift": {
+          "h_t": 0.017297000991603383,
+          "delta_t": 0.1704587378643312,
+          "certificate_valid": true
+        }
+      },
+      {
+        "iter": 1,
+        "actions": {
+          "R001": "TARGET",
+          "R002": "TARGET",
+          "R003": "ABSTAIN",
+          "R004": "POINT_TARGET",
+          "R005": "ABSTAIN",
+          "R006": "ABSTAIN",
+          "R007": "ABSTAIN",
+          "R008": "ABSTAIN",
+          "R009": "ABSTAIN",
+          "R010": "POINT_TARGET",
+          "R011": "ABSTAIN",
+          "R012": "ABSTAIN",
+          "R013": "ABSTAIN",
+          "R014": "ABSTAIN",
+          "R015": "ABSTAIN",
+          "R016": "POINT_TARGET"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": 0.6671,
+            "j_c": 0.671,
+            "j_b": 0.671,
+            "gate1_c": false,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          },
+          {
+            "gamma": 0.25,
+            "j_curr": 0.6671,
+            "j_c": 0.6687,
+            "j_b": 0.6687,
+            "gate1_c": true,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": "C_CONSERVATIVE"
+          }
+        ],
+        "status": "ACCEPTED_C_CONSERVATIVE",
+        "drift": {
+          "h_t": 0.02158485852327142,
+          "delta_t": 0.21352126756902723,
+          "certificate_valid": true
+        }
+      },
+      {
+        "iter": 2,
+        "actions": {
+          "R001": "TARGET",
+          "R002": "TARGET",
+          "R003": "ABSTAIN",
+          "R004": "POINT_TARGET",
+          "R005": "ABSTAIN",
+          "R006": "ABSTAIN",
+          "R007": "ABSTAIN",
+          "R008": "ABSTAIN",
+          "R009": "ABSTAIN",
+          "R010": "ABSTAIN",
+          "R011": "ABSTAIN",
+          "R012": "ABSTAIN",
+          "R013": "ABSTAIN",
+          "R014": "ABSTAIN",
+          "R015": "ABSTAIN",
+          "R016": "POINT_TARGET"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": 0.6507,
+            "j_c": 0.6524,
+            "j_b": 0.6524,
+            "gate1_c": false,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          },
+          {
+            "gamma": 0.25,
+            "j_curr": 0.6507,
+            "j_c": 0.6509,
+            "j_b": 0.6509,
+            "gate1_c": true,
+            "gate2_c": false,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          },
+          {
+            "gamma": 0.125,
+            "j_curr": 0.6507,
+            "j_c": 0.6508,
+            "j_b": 0.6508,
+            "gate1_c": true,
+            "gate2_c": false,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          }
+        ],
+        "status": "ROLLBACK_STOP"
+      }
+    ],
+    "mode_b": [
+      {
+        "iter": 0,
+        "actions": {
+          "R001": "TARGET",
+          "R002": "TARGET",
+          "R003": "ABSTAIN",
+          "R004": "ABSTAIN",
+          "R005": "POINT_TARGET",
+          "R006": "ABSTAIN",
+          "R007": "ABSTAIN",
+          "R008": "ABSTAIN",
+          "R009": "ABSTAIN",
+          "R010": "POINT_TARGET",
+          "R011": "ABSTAIN",
+          "R012": "ABSTAIN",
+          "R013": "POINT_TARGET",
+          "R014": "ABSTAIN",
+          "R015": "POINT_TARGET",
+          "R016": "ABSTAIN"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": 0.5769,
+            "j_c": 0.581,
+            "j_b": 0.581,
+            "gate1_c": true,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": "C_CONSERVATIVE"
+          }
+        ],
+        "status": "ACCEPTED_C_CONSERVATIVE",
+        "drift": {
+          "h_t": 0.017297000991603383,
+          "delta_t": 0.1704587378643312,
+          "certificate_valid": true
+        }
+      },
+      {
+        "iter": 1,
+        "actions": {
+          "R001": "TARGET",
+          "R002": "TARGET",
+          "R003": "ABSTAIN",
+          "R004": "POINT_TARGET",
+          "R005": "ABSTAIN",
+          "R006": "ABSTAIN",
+          "R007": "ABSTAIN",
+          "R008": "ABSTAIN",
+          "R009": "ABSTAIN",
+          "R010": "POINT_TARGET",
+          "R011": "ABSTAIN",
+          "R012": "ABSTAIN",
+          "R013": "ABSTAIN",
+          "R014": "ABSTAIN",
+          "R015": "ABSTAIN",
+          "R016": "POINT_TARGET"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": 0.6671,
+            "j_c": 0.671,
+            "j_b": 0.671,
+            "gate1_c": false,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          },
+          {
+            "gamma": 0.25,
+            "j_curr": 0.6671,
+            "j_c": 0.6687,
+            "j_b": 0.6687,
+            "gate1_c": true,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": "C_CONSERVATIVE"
+          }
+        ],
+        "status": "ACCEPTED_C_CONSERVATIVE",
+        "drift": {
+          "h_t": 0.02158485852327142,
+          "delta_t": 0.21352126756902723,
+          "certificate_valid": true
+        }
+      },
+      {
+        "iter": 2,
+        "actions": {
+          "R001": "TARGET",
+          "R002": "TARGET",
+          "R003": "ABSTAIN",
+          "R004": "POINT_TARGET",
+          "R005": "ABSTAIN",
+          "R006": "ABSTAIN",
+          "R007": "ABSTAIN",
+          "R008": "ABSTAIN",
+          "R009": "ABSTAIN",
+          "R010": "ABSTAIN",
+          "R011": "ABSTAIN",
+          "R012": "ABSTAIN",
+          "R013": "ABSTAIN",
+          "R014": "ABSTAIN",
+          "R015": "ABSTAIN",
+          "R016": "POINT_TARGET"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": 0.6507,
+            "j_c": 0.6524,
+            "j_b": 0.6524,
+            "gate1_c": false,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          },
+          {
+            "gamma": 0.25,
+            "j_curr": 0.6507,
+            "j_c": 0.6509,
+            "j_b": 0.6509,
+            "gate1_c": true,
+            "gate2_c": false,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          },
+          {
+            "gamma": 0.125,
+            "j_curr": 0.6507,
+            "j_c": 0.6508,
+            "j_b": 0.6508,
+            "gate1_c": true,
+            "gate2_c": false,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          }
+        ],
+        "status": "ROLLBACK_STOP"
+      }
+    ]
+  },
+  "abu-beach-2": {
+    "mode_c": [
+      {
+        "iter": 0,
+        "actions": {
+          "R001": "TARGET",
+          "R002": "TARGET",
+          "R003": "ARTIFACT",
+          "R004": "TARGET",
+          "R005": "ABSTAIN",
+          "R006": "POINT_TARGET",
+          "R007": "ABSTAIN",
+          "R008": "ABSTAIN",
+          "R009": "ARTIFACT",
+          "R010": "ABSTAIN",
+          "R011": "POINT_TARGET",
+          "R012": "TARGET"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": 0.1793,
+            "j_c": 0.2111,
+            "j_b": 0.2111,
+            "gate1_c": true,
+            "gate2_c": false,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          },
+          {
+            "gamma": 0.25,
+            "j_curr": 0.1793,
+            "j_c": 0.1985,
+            "j_b": 0.1985,
+            "gate1_c": true,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": "C_CONSERVATIVE"
+          }
+        ],
+        "status": "ACCEPTED_C_CONSERVATIVE",
+        "drift": {
+          "h_t": 0.007895203912559986,
+          "delta_t": 0.09764967971161143,
+          "certificate_valid": true
+        }
+      },
+      {
+        "iter": 1,
+        "actions": {
+          "R001": "TARGET",
+          "R002": "TARGET",
+          "R003": "TARGET",
+          "R004": "POINT_TARGET",
+          "R005": "ABSTAIN",
+          "R006": "ARTIFACT",
+          "R007": "ABSTAIN",
+          "R008": "TARGET",
+          "R009": "ABSTAIN",
+          "R010": "POINT_TARGET",
+          "R011": "ARTIFACT",
+          "R012": "ARTIFACT"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": 0.2304,
+            "j_c": 0.2474,
+            "j_b": 0.2474,
+            "gate1_c": false,
+            "gate2_c": false,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          },
+          {
+            "gamma": 0.25,
+            "j_curr": 0.2304,
+            "j_c": 0.2346,
+            "j_b": 0.2346,
+            "gate1_c": true,
+            "gate2_c": false,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          },
+          {
+            "gamma": 0.125,
+            "j_curr": 0.2304,
+            "j_c": 0.2342,
+            "j_b": 0.2342,
+            "gate1_c": true,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": "C_CONSERVATIVE"
+          }
+        ],
+        "status": "ACCEPTED_C_CONSERVATIVE",
+        "drift": {
+          "h_t": 0.011049918797540257,
+          "delta_t": 0.13561274238933863,
+          "certificate_valid": true
+        }
+      },
+      {
+        "iter": 2,
+        "actions": {
+          "R001": "TARGET",
+          "R002": "TARGET",
+          "R003": "TARGET",
+          "R004": "POINT_TARGET",
+          "R005": "ABSTAIN",
+          "R006": "ARTIFACT",
+          "R007": "ABSTAIN",
+          "R008": "TARGET",
+          "R009": "ABSTAIN",
+          "R010": "POINT_TARGET",
+          "R011": "ARTIFACT",
+          "R012": "ARTIFACT"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": 0.2342,
+            "j_c": 0.2528,
+            "j_b": 0.2528,
+            "gate1_c": false,
+            "gate2_c": false,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          },
+          {
+            "gamma": 0.25,
+            "j_curr": 0.2342,
+            "j_c": 0.2416,
+            "j_b": 0.2416,
+            "gate1_c": true,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": "C_CONSERVATIVE"
+          }
+        ],
+        "status": "ACCEPTED_C_CONSERVATIVE",
+        "drift": {
+          "h_t": 0.016672782937792653,
+          "delta_t": 0.20297081516270377,
+          "certificate_valid": true
+        }
+      }
+    ],
+    "mode_b": [
+      {
+        "iter": 0,
+        "actions": {
+          "R001": "TARGET",
+          "R002": "TARGET",
+          "R003": "ARTIFACT",
+          "R004": "TARGET",
+          "R005": "ABSTAIN",
+          "R006": "POINT_TARGET",
+          "R007": "ABSTAIN",
+          "R008": "ABSTAIN",
+          "R009": "ARTIFACT",
+          "R010": "ABSTAIN",
+          "R011": "POINT_TARGET",
+          "R012": "TARGET"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": 0.1793,
+            "j_c": 0.2111,
+            "j_b": 0.2111,
+            "gate1_c": true,
+            "gate2_c": false,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          },
+          {
+            "gamma": 0.25,
+            "j_curr": 0.1793,
+            "j_c": 0.1985,
+            "j_b": 0.1985,
+            "gate1_c": true,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": "C_CONSERVATIVE"
+          }
+        ],
+        "status": "ACCEPTED_C_CONSERVATIVE",
+        "drift": {
+          "h_t": 0.007895203912559986,
+          "delta_t": 0.09764967971161143,
+          "certificate_valid": true
+        }
+      },
+      {
+        "iter": 1,
+        "actions": {
+          "R001": "TARGET",
+          "R002": "TARGET",
+          "R003": "TARGET",
+          "R004": "POINT_TARGET",
+          "R005": "ABSTAIN",
+          "R006": "ARTIFACT",
+          "R007": "ABSTAIN",
+          "R008": "TARGET",
+          "R009": "ABSTAIN",
+          "R010": "POINT_TARGET",
+          "R011": "ARTIFACT",
+          "R012": "ARTIFACT"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": 0.2304,
+            "j_c": 0.2474,
+            "j_b": 0.2474,
+            "gate1_c": false,
+            "gate2_c": false,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          },
+          {
+            "gamma": 0.25,
+            "j_curr": 0.2304,
+            "j_c": 0.2346,
+            "j_b": 0.2346,
+            "gate1_c": true,
+            "gate2_c": false,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          },
+          {
+            "gamma": 0.125,
+            "j_curr": 0.2304,
+            "j_c": 0.2342,
+            "j_b": 0.2342,
+            "gate1_c": true,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": "C_CONSERVATIVE"
+          }
+        ],
+        "status": "ACCEPTED_C_CONSERVATIVE",
+        "drift": {
+          "h_t": 0.011049918797540257,
+          "delta_t": 0.13561274238933863,
+          "certificate_valid": true
+        }
+      },
+      {
+        "iter": 2,
+        "actions": {
+          "R001": "TARGET",
+          "R002": "TARGET",
+          "R003": "TARGET",
+          "R004": "POINT_TARGET",
+          "R005": "ABSTAIN",
+          "R006": "ARTIFACT",
+          "R007": "ABSTAIN",
+          "R008": "TARGET",
+          "R009": "ABSTAIN",
+          "R010": "POINT_TARGET",
+          "R011": "ARTIFACT",
+          "R012": "ARTIFACT"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": 0.2342,
+            "j_c": 0.2528,
+            "j_b": 0.2528,
+            "gate1_c": false,
+            "gate2_c": false,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          },
+          {
+            "gamma": 0.25,
+            "j_curr": 0.2342,
+            "j_c": 0.2416,
+            "j_b": 0.2416,
+            "gate1_c": true,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": "C_CONSERVATIVE"
+          }
+        ],
+        "status": "ACCEPTED_C_CONSERVATIVE",
+        "drift": {
+          "h_t": 0.016672782937792653,
+          "delta_t": 0.20297081516270377,
+          "certificate_valid": true
+        }
+      }
+    ]
+  },
+  "abu-beach-3": {
+    "mode_c": [
+      {
+        "iter": 0,
+        "actions": {
+          "R001": "ABSTAIN",
+          "R002": "ABSTAIN",
+          "R003": "ARTIFACT",
+          "R004": "ABSTAIN",
+          "R005": "ABSTAIN",
+          "R006": "BACKGROUND",
+          "R007": "ABSTAIN",
+          "R008": "ABSTAIN",
+          "R009": "ABSTAIN",
+          "R010": "ABSTAIN",
+          "R011": "ABSTAIN",
+          "R012": "ARTIFACT"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": -0.4515,
+            "j_c": -0.4515,
+            "j_b": -0.4515,
+            "gate1_c": true,
+            "gate2_c": false,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          },
+          {
+            "gamma": 0.25,
+            "j_curr": -0.4515,
+            "j_c": -0.4515,
+            "j_b": -0.4515,
+            "gate1_c": true,
+            "gate2_c": false,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          },
+          {
+            "gamma": 0.125,
+            "j_curr": -0.4515,
+            "j_c": -0.4515,
+            "j_b": -0.4515,
+            "gate1_c": true,
+            "gate2_c": false,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          }
+        ],
+        "status": "ROLLBACK_STOP"
+      }
+    ],
+    "mode_b": [
+      {
+        "iter": 0,
+        "actions": {
+          "R001": "ABSTAIN",
+          "R002": "ABSTAIN",
+          "R003": "ARTIFACT",
+          "R004": "ABSTAIN",
+          "R005": "ABSTAIN",
+          "R006": "BACKGROUND",
+          "R007": "ABSTAIN",
+          "R008": "ABSTAIN",
+          "R009": "ABSTAIN",
+          "R010": "ABSTAIN",
+          "R011": "ABSTAIN",
+          "R012": "ARTIFACT"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": -0.4515,
+            "j_c": -0.4515,
+            "j_b": -0.4313,
+            "gate1_c": true,
+            "gate2_c": false,
+            "gate1_b": true,
+            "gate2_b": true,
+            "gate3_b": true,
+            "chosen": "B_ENHANCED"
+          }
+        ],
+        "status": "ACCEPTED_B_ENHANCED",
+        "drift": {
+          "h_t": 0.007671798234771265,
+          "delta_t": 0.060099199641544754,
+          "certificate_valid": true
+        }
+      },
+      {
+        "iter": 1,
+        "actions": {
+          "R001": "ABSTAIN",
+          "R002": "ABSTAIN",
+          "R003": "ARTIFACT",
+          "R004": "ABSTAIN",
+          "R005": "ABSTAIN",
+          "R006": "ABSTAIN",
+          "R007": "ABSTAIN",
+          "R008": "ABSTAIN",
+          "R009": "ABSTAIN",
+          "R010": "BACKGROUND",
+          "R011": "ABSTAIN",
+          "R012": "ARTIFACT"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": -0.4353,
+            "j_c": -0.4558,
+            "j_b": -0.4277,
+            "gate1_c": true,
+            "gate2_c": false,
+            "gate1_b": true,
+            "gate2_b": true,
+            "gate3_b": true,
+            "chosen": "B_ENHANCED"
+          }
+        ],
+        "status": "ACCEPTED_B_ENHANCED",
+        "drift": {
+          "h_t": 0.010909879918283433,
+          "delta_t": 0.08612528632451943,
+          "certificate_valid": true
+        }
+      },
+      {
+        "iter": 2,
+        "actions": {
+          "R001": "ABSTAIN",
+          "R002": "ABSTAIN",
+          "R003": "ARTIFACT",
+          "R004": "ABSTAIN",
+          "R005": "ABSTAIN",
+          "R006": "ABSTAIN",
+          "R007": "ABSTAIN",
+          "R008": "ABSTAIN",
+          "R009": "ABSTAIN",
+          "R010": "BACKGROUND",
+          "R011": "ABSTAIN",
+          "R012": "ARTIFACT"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": -0.4277,
+            "j_c": -0.4558,
+            "j_b": -0.4234,
+            "gate1_c": true,
+            "gate2_c": false,
+            "gate1_b": true,
+            "gate2_b": true,
+            "gate3_b": true,
+            "chosen": "B_ENHANCED"
+          }
+        ],
+        "status": "ACCEPTED_B_ENHANCED",
+        "drift": {
+          "h_t": 0.012474060236060264,
+          "delta_t": 0.0987819210962868,
+          "certificate_valid": true
+        }
+      }
+    ]
+  },
+  "abu-beach-4": {
+    "mode_c": [
+      {
+        "iter": 0,
+        "actions": {
+          "R001": "ABSTAIN",
+          "R002": "ARTIFACT",
+          "R003": "ARTIFACT",
+          "R004": "ABSTAIN",
+          "R005": "ABSTAIN",
+          "R006": "ABSTAIN",
+          "R007": "ABSTAIN",
+          "R008": "ARTIFACT",
+          "R009": "ABSTAIN",
+          "R010": "ARTIFACT",
+          "R011": "ARTIFACT",
+          "R012": "ARTIFACT",
+          "R013": "ABSTAIN",
+          "R014": "ABSTAIN",
+          "R015": "TARGET",
+          "R016": "ABSTAIN"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": -0.2909,
+            "j_c": -0.2902,
+            "j_b": -0.2902,
+            "gate1_c": true,
+            "gate2_c": false,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          },
+          {
+            "gamma": 0.25,
+            "j_curr": -0.2909,
+            "j_c": -0.2907,
+            "j_b": -0.2907,
+            "gate1_c": true,
+            "gate2_c": false,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          },
+          {
+            "gamma": 0.125,
+            "j_curr": -0.2909,
+            "j_c": -0.2908,
+            "j_b": -0.2908,
+            "gate1_c": true,
+            "gate2_c": false,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          }
+        ],
+        "status": "ROLLBACK_STOP"
+      }
+    ],
+    "mode_b": [
+      {
+        "iter": 0,
+        "actions": {
+          "R001": "ABSTAIN",
+          "R002": "ARTIFACT",
+          "R003": "ARTIFACT",
+          "R004": "ABSTAIN",
+          "R005": "ABSTAIN",
+          "R006": "ABSTAIN",
+          "R007": "ABSTAIN",
+          "R008": "ARTIFACT",
+          "R009": "ABSTAIN",
+          "R010": "ARTIFACT",
+          "R011": "ARTIFACT",
+          "R012": "ARTIFACT",
+          "R013": "ABSTAIN",
+          "R014": "ABSTAIN",
+          "R015": "TARGET",
+          "R016": "ABSTAIN"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": -0.2909,
+            "j_c": -0.2902,
+            "j_b": -0.2902,
+            "gate1_c": true,
+            "gate2_c": false,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          },
+          {
+            "gamma": 0.25,
+            "j_curr": -0.2909,
+            "j_c": -0.2907,
+            "j_b": -0.2907,
+            "gate1_c": true,
+            "gate2_c": false,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          },
+          {
+            "gamma": 0.125,
+            "j_curr": -0.2909,
+            "j_c": -0.2908,
+            "j_b": -0.2908,
+            "gate1_c": true,
+            "gate2_c": false,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          }
+        ],
+        "status": "ROLLBACK_STOP"
+      }
+    ]
+  },
+  "abu-urban-1": {
+    "mode_c": [
+      {
+        "iter": 0,
+        "actions": {
+          "R001": "TARGET",
+          "R002": "TARGET",
+          "R003": "TARGET",
+          "R004": "TARGET",
+          "R005": "TARGET",
+          "R006": "ABSTAIN",
+          "R007": "ABSTAIN",
+          "R008": "TARGET",
+          "R009": "TARGET",
+          "R010": "POINT_TARGET",
+          "R011": "ABSTAIN",
+          "R012": "POINT_TARGET"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": 0.6187,
+            "j_c": 0.6636,
+            "j_b": 0.6636,
+            "gate1_c": false,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          },
+          {
+            "gamma": 0.25,
+            "j_curr": 0.6187,
+            "j_c": 0.6404,
+            "j_b": 0.6404,
+            "gate1_c": true,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": "C_CONSERVATIVE"
+          }
+        ],
+        "status": "ACCEPTED_C_CONSERVATIVE",
+        "drift": {
+          "h_t": 0.012236120645452778,
+          "delta_t": 0.13077554336337416,
+          "certificate_valid": true
+        }
+      },
+      {
+        "iter": 1,
+        "actions": {
+          "R001": "TARGET",
+          "R002": "TARGET",
+          "R003": "TARGET",
+          "R004": "TARGET",
+          "R005": "TARGET",
+          "R006": "TARGET",
+          "R007": "ABSTAIN",
+          "R008": "ABSTAIN",
+          "R009": "TARGET",
+          "R010": "POINT_TARGET",
+          "R011": "ABSTAIN",
+          "R012": "POINT_TARGET"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": 0.6031,
+            "j_c": 0.644,
+            "j_b": 0.644,
+            "gate1_c": false,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          },
+          {
+            "gamma": 0.25,
+            "j_curr": 0.6031,
+            "j_c": 0.6234,
+            "j_b": 0.6234,
+            "gate1_c": true,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": "C_CONSERVATIVE"
+          }
+        ],
+        "status": "ACCEPTED_C_CONSERVATIVE",
+        "drift": {
+          "h_t": 0.021676011648290916,
+          "delta_t": 0.2298970242348819,
+          "certificate_valid": true
+        }
+      },
+      {
+        "iter": 2,
+        "actions": {
+          "R001": "TARGET",
+          "R002": "TARGET",
+          "R003": "TARGET",
+          "R004": "TARGET",
+          "R005": "TARGET",
+          "R006": "TARGET",
+          "R007": "TARGET",
+          "R008": "ABSTAIN",
+          "R009": "ABSTAIN",
+          "R010": "POINT_TARGET",
+          "R011": "ABSTAIN",
+          "R012": "BACKGROUND"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": 0.2364,
+            "j_c": 0.2913,
+            "j_b": 0.2913,
+            "gate1_c": false,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          },
+          {
+            "gamma": 0.25,
+            "j_curr": 0.2364,
+            "j_c": 0.2684,
+            "j_b": 0.2684,
+            "gate1_c": false,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          },
+          {
+            "gamma": 0.125,
+            "j_curr": 0.2364,
+            "j_c": 0.2525,
+            "j_b": 0.2525,
+            "gate1_c": false,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          }
+        ],
+        "status": "ROLLBACK_STOP"
+      }
+    ],
+    "mode_b": [
+      {
+        "iter": 0,
+        "actions": {
+          "R001": "TARGET",
+          "R002": "TARGET",
+          "R003": "TARGET",
+          "R004": "TARGET",
+          "R005": "TARGET",
+          "R006": "ABSTAIN",
+          "R007": "ABSTAIN",
+          "R008": "TARGET",
+          "R009": "TARGET",
+          "R010": "POINT_TARGET",
+          "R011": "ABSTAIN",
+          "R012": "POINT_TARGET"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": 0.6187,
+            "j_c": 0.6636,
+            "j_b": 0.6636,
+            "gate1_c": false,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          },
+          {
+            "gamma": 0.25,
+            "j_curr": 0.6187,
+            "j_c": 0.6404,
+            "j_b": 0.6404,
+            "gate1_c": true,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": "C_CONSERVATIVE"
+          }
+        ],
+        "status": "ACCEPTED_C_CONSERVATIVE",
+        "drift": {
+          "h_t": 0.012236120645452778,
+          "delta_t": 0.13077554336337416,
+          "certificate_valid": true
+        }
+      },
+      {
+        "iter": 1,
+        "actions": {
+          "R001": "TARGET",
+          "R002": "TARGET",
+          "R003": "TARGET",
+          "R004": "TARGET",
+          "R005": "TARGET",
+          "R006": "TARGET",
+          "R007": "ABSTAIN",
+          "R008": "ABSTAIN",
+          "R009": "TARGET",
+          "R010": "POINT_TARGET",
+          "R011": "ABSTAIN",
+          "R012": "POINT_TARGET"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": 0.6031,
+            "j_c": 0.644,
+            "j_b": 0.644,
+            "gate1_c": false,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          },
+          {
+            "gamma": 0.25,
+            "j_curr": 0.6031,
+            "j_c": 0.6234,
+            "j_b": 0.6234,
+            "gate1_c": true,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": "C_CONSERVATIVE"
+          }
+        ],
+        "status": "ACCEPTED_C_CONSERVATIVE",
+        "drift": {
+          "h_t": 0.021676011648290916,
+          "delta_t": 0.2298970242348819,
+          "certificate_valid": true
+        }
+      },
+      {
+        "iter": 2,
+        "actions": {
+          "R001": "TARGET",
+          "R002": "TARGET",
+          "R003": "TARGET",
+          "R004": "TARGET",
+          "R005": "TARGET",
+          "R006": "TARGET",
+          "R007": "TARGET",
+          "R008": "ABSTAIN",
+          "R009": "ABSTAIN",
+          "R010": "POINT_TARGET",
+          "R011": "ABSTAIN",
+          "R012": "BACKGROUND"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": 0.2364,
+            "j_c": 0.2913,
+            "j_b": 0.322,
+            "gate1_c": false,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": true,
+            "gate3_b": true,
+            "chosen": null
+          },
+          {
+            "gamma": 0.25,
+            "j_curr": 0.2364,
+            "j_c": 0.2684,
+            "j_b": 0.2822,
+            "gate1_c": false,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": true,
+            "gate3_b": true,
+            "chosen": null
+          },
+          {
+            "gamma": 0.125,
+            "j_curr": 0.2364,
+            "j_c": 0.2525,
+            "j_b": 0.2619,
+            "gate1_c": false,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": true,
+            "gate3_b": true,
+            "chosen": null
+          }
+        ],
+        "status": "ROLLBACK_STOP"
+      }
+    ]
+  },
+  "abu-urban-2": {
+    "mode_c": [
+      {
+        "iter": 0,
+        "actions": {
+          "R001": "TARGET",
+          "R002": "TARGET",
+          "R003": "TARGET",
+          "R004": "ABSTAIN",
+          "R005": "TARGET",
+          "R006": "TARGET",
+          "R007": "TARGET",
+          "R008": "TARGET",
+          "R009": "TARGET",
+          "R010": "TARGET",
+          "R011": "POINT_TARGET",
+          "R012": "ABSTAIN"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": 0.7108,
+            "j_c": 0.7228,
+            "j_b": 0.7228,
+            "gate1_c": false,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          },
+          {
+            "gamma": 0.25,
+            "j_curr": 0.7108,
+            "j_c": 0.7174,
+            "j_b": 0.7174,
+            "gate1_c": true,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": "C_CONSERVATIVE"
+          }
+        ],
+        "status": "ACCEPTED_C_CONSERVATIVE",
+        "drift": {
+          "h_t": 0.010563491677374411,
+          "delta_t": 0.1467549038414121,
+          "certificate_valid": true
+        }
+      },
+      {
+        "iter": 1,
+        "actions": {
+          "R001": "TARGET",
+          "R002": "TARGET",
+          "R003": "TARGET",
+          "R004": "ABSTAIN",
+          "R005": "TARGET",
+          "R006": "TARGET",
+          "R007": "TARGET",
+          "R008": "TARGET",
+          "R009": "TARGET",
+          "R010": "TARGET",
+          "R011": "POINT_TARGET",
+          "R012": "ABSTAIN"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": 0.7052,
+            "j_c": 0.7141,
+            "j_b": 0.7141,
+            "gate1_c": false,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          },
+          {
+            "gamma": 0.25,
+            "j_curr": 0.7052,
+            "j_c": 0.7097,
+            "j_b": 0.7097,
+            "gate1_c": false,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          },
+          {
+            "gamma": 0.125,
+            "j_curr": 0.7052,
+            "j_c": 0.7079,
+            "j_b": 0.7079,
+            "gate1_c": true,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": "C_CONSERVATIVE"
+          }
+        ],
+        "status": "ACCEPTED_C_CONSERVATIVE",
+        "drift": {
+          "h_t": 0.01456629581949092,
+          "delta_t": 0.20196501337740191,
+          "certificate_valid": true
+        }
+      },
+      {
+        "iter": 2,
+        "actions": {
+          "R001": "TARGET",
+          "R002": "TARGET",
+          "R003": "TARGET",
+          "R004": "ABSTAIN",
+          "R005": "TARGET",
+          "R006": "TARGET",
+          "R007": "TARGET",
+          "R008": "TARGET",
+          "R009": "TARGET",
+          "R010": "TARGET",
+          "R011": "POINT_TARGET",
+          "R012": "ABSTAIN"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": 0.7079,
+            "j_c": 0.7153,
+            "j_b": 0.7153,
+            "gate1_c": false,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          },
+          {
+            "gamma": 0.25,
+            "j_curr": 0.7079,
+            "j_c": 0.7116,
+            "j_b": 0.7116,
+            "gate1_c": false,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          },
+          {
+            "gamma": 0.125,
+            "j_curr": 0.7079,
+            "j_c": 0.7096,
+            "j_b": 0.7096,
+            "gate1_c": false,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          }
+        ],
+        "status": "ROLLBACK_STOP"
+      }
+    ],
+    "mode_b": [
+      {
+        "iter": 0,
+        "actions": {
+          "R001": "TARGET",
+          "R002": "TARGET",
+          "R003": "TARGET",
+          "R004": "ABSTAIN",
+          "R005": "TARGET",
+          "R006": "TARGET",
+          "R007": "TARGET",
+          "R008": "TARGET",
+          "R009": "TARGET",
+          "R010": "TARGET",
+          "R011": "POINT_TARGET",
+          "R012": "ABSTAIN"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": 0.7108,
+            "j_c": 0.7228,
+            "j_b": 0.7228,
+            "gate1_c": false,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          },
+          {
+            "gamma": 0.25,
+            "j_curr": 0.7108,
+            "j_c": 0.7174,
+            "j_b": 0.7174,
+            "gate1_c": true,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": "C_CONSERVATIVE"
+          }
+        ],
+        "status": "ACCEPTED_C_CONSERVATIVE",
+        "drift": {
+          "h_t": 0.010563491677374411,
+          "delta_t": 0.1467549038414121,
+          "certificate_valid": true
+        }
+      },
+      {
+        "iter": 1,
+        "actions": {
+          "R001": "TARGET",
+          "R002": "TARGET",
+          "R003": "TARGET",
+          "R004": "ABSTAIN",
+          "R005": "TARGET",
+          "R006": "TARGET",
+          "R007": "TARGET",
+          "R008": "TARGET",
+          "R009": "TARGET",
+          "R010": "TARGET",
+          "R011": "POINT_TARGET",
+          "R012": "ABSTAIN"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": 0.7052,
+            "j_c": 0.7141,
+            "j_b": 0.7141,
+            "gate1_c": false,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          },
+          {
+            "gamma": 0.25,
+            "j_curr": 0.7052,
+            "j_c": 0.7097,
+            "j_b": 0.7097,
+            "gate1_c": false,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          },
+          {
+            "gamma": 0.125,
+            "j_curr": 0.7052,
+            "j_c": 0.7079,
+            "j_b": 0.7079,
+            "gate1_c": true,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": "C_CONSERVATIVE"
+          }
+        ],
+        "status": "ACCEPTED_C_CONSERVATIVE",
+        "drift": {
+          "h_t": 0.01456629581949092,
+          "delta_t": 0.20196501337740191,
+          "certificate_valid": true
+        }
+      },
+      {
+        "iter": 2,
+        "actions": {
+          "R001": "TARGET",
+          "R002": "TARGET",
+          "R003": "TARGET",
+          "R004": "ABSTAIN",
+          "R005": "TARGET",
+          "R006": "TARGET",
+          "R007": "TARGET",
+          "R008": "TARGET",
+          "R009": "TARGET",
+          "R010": "TARGET",
+          "R011": "POINT_TARGET",
+          "R012": "ABSTAIN"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": 0.7079,
+            "j_c": 0.7153,
+            "j_b": 0.7153,
+            "gate1_c": false,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          },
+          {
+            "gamma": 0.25,
+            "j_curr": 0.7079,
+            "j_c": 0.7116,
+            "j_b": 0.7116,
+            "gate1_c": false,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          },
+          {
+            "gamma": 0.125,
+            "j_curr": 0.7079,
+            "j_c": 0.7096,
+            "j_b": 0.7096,
+            "gate1_c": false,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          }
+        ],
+        "status": "ROLLBACK_STOP"
+      }
+    ]
+  },
+  "abu-urban-3": {
+    "mode_c": [
+      {
+        "iter": 0,
+        "actions": {
+          "R001": "TARGET",
+          "R002": "ABSTAIN",
+          "R003": "TARGET",
+          "R004": "ABSTAIN",
+          "R005": "TARGET",
+          "R006": "TARGET",
+          "R007": "ABSTAIN",
+          "R008": "ABSTAIN",
+          "R009": "ABSTAIN",
+          "R010": "ABSTAIN",
+          "R011": "ABSTAIN",
+          "R012": "ABSTAIN"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": 0.6312,
+            "j_c": 0.6478,
+            "j_b": 0.6478,
+            "gate1_c": true,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": "C_CONSERVATIVE"
+          }
+        ],
+        "status": "ACCEPTED_C_CONSERVATIVE",
+        "drift": {
+          "h_t": 0.017120424051908133,
+          "delta_t": 0.126892151408579,
+          "certificate_valid": true
+        }
+      },
+      {
+        "iter": 1,
+        "actions": {
+          "R001": "TARGET",
+          "R002": "ABSTAIN",
+          "R003": "TARGET",
+          "R004": "TARGET",
+          "R005": "TARGET",
+          "R006": "ABSTAIN",
+          "R007": "ABSTAIN",
+          "R008": "ABSTAIN",
+          "R009": "ABSTAIN",
+          "R010": "ABSTAIN",
+          "R011": "ABSTAIN",
+          "R012": "ABSTAIN"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": 0.6478,
+            "j_c": 0.6498,
+            "j_b": 0.6498,
+            "gate1_c": true,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": "C_CONSERVATIVE"
+          }
+        ],
+        "status": "ACCEPTED_C_CONSERVATIVE",
+        "drift": {
+          "h_t": 0.026089633351496784,
+          "delta_t": 0.19230864314849383,
+          "certificate_valid": true
+        }
+      },
+      {
+        "iter": 2,
+        "actions": {
+          "R001": "ABSTAIN",
+          "R002": "ABSTAIN",
+          "R003": "TARGET",
+          "R004": "ABSTAIN",
+          "R005": "TARGET",
+          "R006": "TARGET",
+          "R007": "ABSTAIN",
+          "R008": "ABSTAIN",
+          "R009": "ABSTAIN",
+          "R010": "ABSTAIN",
+          "R011": "ABSTAIN",
+          "R012": "ABSTAIN"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": 0.5977,
+            "j_c": 0.6062,
+            "j_b": 0.6062,
+            "gate1_c": true,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": "C_CONSERVATIVE"
+          }
+        ],
+        "status": "ACCEPTED_C_CONSERVATIVE",
+        "drift": {
+          "h_t": 0.027218277281458,
+          "delta_t": 0.19666697973631564,
+          "certificate_valid": true
+        }
+      }
+    ],
+    "mode_b": [
+      {
+        "iter": 0,
+        "actions": {
+          "R001": "TARGET",
+          "R002": "ABSTAIN",
+          "R003": "TARGET",
+          "R004": "ABSTAIN",
+          "R005": "TARGET",
+          "R006": "TARGET",
+          "R007": "ABSTAIN",
+          "R008": "ABSTAIN",
+          "R009": "ABSTAIN",
+          "R010": "ABSTAIN",
+          "R011": "ABSTAIN",
+          "R012": "ABSTAIN"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": 0.6312,
+            "j_c": 0.6478,
+            "j_b": 0.6478,
+            "gate1_c": true,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": "C_CONSERVATIVE"
+          }
+        ],
+        "status": "ACCEPTED_C_CONSERVATIVE",
+        "drift": {
+          "h_t": 0.017120424051908133,
+          "delta_t": 0.126892151408579,
+          "certificate_valid": true
+        }
+      },
+      {
+        "iter": 1,
+        "actions": {
+          "R001": "TARGET",
+          "R002": "ABSTAIN",
+          "R003": "TARGET",
+          "R004": "TARGET",
+          "R005": "TARGET",
+          "R006": "ABSTAIN",
+          "R007": "ABSTAIN",
+          "R008": "ABSTAIN",
+          "R009": "ABSTAIN",
+          "R010": "ABSTAIN",
+          "R011": "ABSTAIN",
+          "R012": "ABSTAIN"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": 0.6478,
+            "j_c": 0.6498,
+            "j_b": 0.6498,
+            "gate1_c": true,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": "C_CONSERVATIVE"
+          }
+        ],
+        "status": "ACCEPTED_C_CONSERVATIVE",
+        "drift": {
+          "h_t": 0.026089633351496784,
+          "delta_t": 0.19230864314849383,
+          "certificate_valid": true
+        }
+      },
+      {
+        "iter": 2,
+        "actions": {
+          "R001": "ABSTAIN",
+          "R002": "ABSTAIN",
+          "R003": "TARGET",
+          "R004": "ABSTAIN",
+          "R005": "TARGET",
+          "R006": "TARGET",
+          "R007": "ABSTAIN",
+          "R008": "ABSTAIN",
+          "R009": "ABSTAIN",
+          "R010": "ABSTAIN",
+          "R011": "ABSTAIN",
+          "R012": "ABSTAIN"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": 0.5977,
+            "j_c": 0.6062,
+            "j_b": 0.6062,
+            "gate1_c": true,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": "C_CONSERVATIVE"
+          }
+        ],
+        "status": "ACCEPTED_C_CONSERVATIVE",
+        "drift": {
+          "h_t": 0.027218277281458,
+          "delta_t": 0.19666697973631564,
+          "certificate_valid": true
+        }
+      }
+    ]
+  },
+  "abu-urban-4": {
+    "mode_c": [
+      {
+        "iter": 0,
+        "actions": {
+          "R001": "ABSTAIN",
+          "R002": "ABSTAIN",
+          "R003": "ABSTAIN",
+          "R004": "ABSTAIN",
+          "R005": "TARGET",
+          "R006": "TARGET",
+          "R007": "POINT_TARGET",
+          "R008": "TARGET",
+          "R009": "ABSTAIN",
+          "R010": "TARGET",
+          "R011": "TARGET",
+          "R012": "ABSTAIN"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": 0.4412,
+            "j_c": 0.4641,
+            "j_b": 0.4641,
+            "gate1_c": true,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": "C_CONSERVATIVE"
+          }
+        ],
+        "status": "ACCEPTED_C_CONSERVATIVE",
+        "drift": {
+          "h_t": 0.01826547733948882,
+          "delta_t": 0.15316388284814608,
+          "certificate_valid": true
+        }
+      },
+      {
+        "iter": 1,
+        "actions": {
+          "R001": "ABSTAIN",
+          "R002": "ABSTAIN",
+          "R003": "ABSTAIN",
+          "R004": "TARGET",
+          "R005": "ABSTAIN",
+          "R006": "TARGET",
+          "R007": "TARGET",
+          "R008": "POINT_TARGET",
+          "R009": "TARGET",
+          "R010": "ABSTAIN",
+          "R011": "TARGET",
+          "R012": "ABSTAIN"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": 0.4465,
+            "j_c": 0.4512,
+            "j_b": 0.4512,
+            "gate1_c": true,
+            "gate2_c": false,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          },
+          {
+            "gamma": 0.25,
+            "j_curr": 0.4465,
+            "j_c": 0.4475,
+            "j_b": 0.4475,
+            "gate1_c": true,
+            "gate2_c": false,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          },
+          {
+            "gamma": 0.125,
+            "j_curr": 0.4465,
+            "j_c": 0.4496,
+            "j_b": 0.4496,
+            "gate1_c": true,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": "C_CONSERVATIVE"
+          }
+        ],
+        "status": "ACCEPTED_C_CONSERVATIVE",
+        "drift": {
+          "h_t": 0.02086668775510715,
+          "delta_t": 0.17578356476606094,
+          "certificate_valid": true
+        }
+      },
+      {
+        "iter": 2,
+        "actions": {
+          "R001": "ABSTAIN",
+          "R002": "ABSTAIN",
+          "R003": "ABSTAIN",
+          "R004": "TARGET",
+          "R005": "ABSTAIN",
+          "R006": "TARGET",
+          "R007": "TARGET",
+          "R008": "POINT_TARGET",
+          "R009": "TARGET",
+          "R010": "TARGET",
+          "R011": "ABSTAIN",
+          "R012": "ABSTAIN"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": 0.4496,
+            "j_c": 0.449,
+            "j_b": 0.449,
+            "gate1_c": false,
+            "gate2_c": false,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          },
+          {
+            "gamma": 0.25,
+            "j_curr": 0.4496,
+            "j_c": 0.4506,
+            "j_b": 0.4506,
+            "gate1_c": true,
+            "gate2_c": false,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          },
+          {
+            "gamma": 0.125,
+            "j_curr": 0.4496,
+            "j_c": 0.4484,
+            "j_b": 0.4484,
+            "gate1_c": true,
+            "gate2_c": false,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          }
+        ],
+        "status": "ROLLBACK_STOP"
+      }
+    ],
+    "mode_b": [
+      {
+        "iter": 0,
+        "actions": {
+          "R001": "ABSTAIN",
+          "R002": "ABSTAIN",
+          "R003": "ABSTAIN",
+          "R004": "ABSTAIN",
+          "R005": "TARGET",
+          "R006": "TARGET",
+          "R007": "POINT_TARGET",
+          "R008": "TARGET",
+          "R009": "ABSTAIN",
+          "R010": "TARGET",
+          "R011": "TARGET",
+          "R012": "ABSTAIN"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": 0.4412,
+            "j_c": 0.4641,
+            "j_b": 0.4641,
+            "gate1_c": true,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": "C_CONSERVATIVE"
+          }
+        ],
+        "status": "ACCEPTED_C_CONSERVATIVE",
+        "drift": {
+          "h_t": 0.01826547733948882,
+          "delta_t": 0.15316388284814608,
+          "certificate_valid": true
+        }
+      },
+      {
+        "iter": 1,
+        "actions": {
+          "R001": "ABSTAIN",
+          "R002": "ABSTAIN",
+          "R003": "ABSTAIN",
+          "R004": "TARGET",
+          "R005": "ABSTAIN",
+          "R006": "TARGET",
+          "R007": "TARGET",
+          "R008": "POINT_TARGET",
+          "R009": "TARGET",
+          "R010": "ABSTAIN",
+          "R011": "TARGET",
+          "R012": "ABSTAIN"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": 0.4465,
+            "j_c": 0.4512,
+            "j_b": 0.4512,
+            "gate1_c": true,
+            "gate2_c": false,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          },
+          {
+            "gamma": 0.25,
+            "j_curr": 0.4465,
+            "j_c": 0.4475,
+            "j_b": 0.4475,
+            "gate1_c": true,
+            "gate2_c": false,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          },
+          {
+            "gamma": 0.125,
+            "j_curr": 0.4465,
+            "j_c": 0.4496,
+            "j_b": 0.4496,
+            "gate1_c": true,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": "C_CONSERVATIVE"
+          }
+        ],
+        "status": "ACCEPTED_C_CONSERVATIVE",
+        "drift": {
+          "h_t": 0.02086668775510715,
+          "delta_t": 0.17578356476606094,
+          "certificate_valid": true
+        }
+      },
+      {
+        "iter": 2,
+        "actions": {
+          "R001": "ABSTAIN",
+          "R002": "ABSTAIN",
+          "R003": "ABSTAIN",
+          "R004": "TARGET",
+          "R005": "ABSTAIN",
+          "R006": "TARGET",
+          "R007": "TARGET",
+          "R008": "POINT_TARGET",
+          "R009": "TARGET",
+          "R010": "TARGET",
+          "R011": "ABSTAIN",
+          "R012": "ABSTAIN"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": 0.4496,
+            "j_c": 0.449,
+            "j_b": 0.449,
+            "gate1_c": false,
+            "gate2_c": false,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          },
+          {
+            "gamma": 0.25,
+            "j_curr": 0.4496,
+            "j_c": 0.4506,
+            "j_b": 0.4506,
+            "gate1_c": true,
+            "gate2_c": false,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          },
+          {
+            "gamma": 0.125,
+            "j_curr": 0.4496,
+            "j_c": 0.4484,
+            "j_b": 0.4484,
+            "gate1_c": true,
+            "gate2_c": false,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          }
+        ],
+        "status": "ROLLBACK_STOP"
+      }
+    ]
+  },
+  "abu-urban-5": {
+    "mode_c": [
+      {
+        "iter": 0,
+        "actions": {
+          "R001": "ABSTAIN",
+          "R002": "ABSTAIN",
+          "R003": "ABSTAIN",
+          "R004": "ABSTAIN",
+          "R005": "ABSTAIN",
+          "R006": "ABSTAIN",
+          "R007": "ABSTAIN",
+          "R008": "ABSTAIN",
+          "R009": "ABSTAIN",
+          "R010": "TARGET",
+          "R011": "ABSTAIN",
+          "R012": "BACKGROUND"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": -0.1689,
+            "j_c": 0.0159,
+            "j_b": 0.0159,
+            "gate1_c": true,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": "C_CONSERVATIVE"
+          }
+        ],
+        "status": "ACCEPTED_C_CONSERVATIVE",
+        "drift": {
+          "h_t": 0.012985823733258467,
+          "delta_t": 0.12389235356582695,
+          "certificate_valid": true
+        }
+      },
+      {
+        "iter": 1,
+        "actions": {
+          "R001": "ABSTAIN",
+          "R002": "ABSTAIN",
+          "R003": "ABSTAIN",
+          "R004": "ABSTAIN",
+          "R005": "ABSTAIN",
+          "R006": "ABSTAIN",
+          "R007": "ABSTAIN",
+          "R008": "ABSTAIN",
+          "R009": "ABSTAIN",
+          "R010": "ABSTAIN",
+          "R011": "BACKGROUND",
+          "R012": "ABSTAIN"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": -0.5245,
+            "j_c": -0.5547,
+            "j_b": -0.5547,
+            "gate1_c": true,
+            "gate2_c": false,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          },
+          {
+            "gamma": 0.25,
+            "j_curr": -0.5245,
+            "j_c": -0.5379,
+            "j_b": -0.5379,
+            "gate1_c": true,
+            "gate2_c": false,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          },
+          {
+            "gamma": 0.125,
+            "j_curr": -0.5245,
+            "j_c": -0.5346,
+            "j_b": -0.5346,
+            "gate1_c": true,
+            "gate2_c": false,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          }
+        ],
+        "status": "ROLLBACK_STOP"
+      }
+    ],
+    "mode_b": [
+      {
+        "iter": 0,
+        "actions": {
+          "R001": "ABSTAIN",
+          "R002": "ABSTAIN",
+          "R003": "ABSTAIN",
+          "R004": "ABSTAIN",
+          "R005": "ABSTAIN",
+          "R006": "ABSTAIN",
+          "R007": "ABSTAIN",
+          "R008": "ABSTAIN",
+          "R009": "ABSTAIN",
+          "R010": "TARGET",
+          "R011": "ABSTAIN",
+          "R012": "BACKGROUND"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": -0.1689,
+            "j_c": 0.0159,
+            "j_b": 0.0255,
+            "gate1_c": true,
+            "gate2_c": true,
+            "gate1_b": true,
+            "gate2_b": true,
+            "gate3_b": true,
+            "chosen": "B_ENHANCED"
+          }
+        ],
+        "status": "ACCEPTED_B_ENHANCED",
+        "drift": {
+          "h_t": 0.012840999878801138,
+          "delta_t": 0.12352370936341861,
+          "certificate_valid": true
+        }
+      },
+      {
+        "iter": 1,
+        "actions": {
+          "R001": "ABSTAIN",
+          "R002": "ABSTAIN",
+          "R003": "ABSTAIN",
+          "R004": "ABSTAIN",
+          "R005": "ABSTAIN",
+          "R006": "ABSTAIN",
+          "R007": "ABSTAIN",
+          "R008": "ABSTAIN",
+          "R009": "ABSTAIN",
+          "R010": "ABSTAIN",
+          "R011": "BACKGROUND",
+          "R012": "ABSTAIN"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": -0.5144,
+            "j_c": -0.5547,
+            "j_b": -0.5346,
+            "gate1_c": true,
+            "gate2_c": false,
+            "gate1_b": true,
+            "gate2_b": false,
+            "gate3_b": true,
+            "chosen": null
+          },
+          {
+            "gamma": 0.25,
+            "j_curr": -0.5144,
+            "j_c": -0.5379,
+            "j_b": -0.5178,
+            "gate1_c": true,
+            "gate2_c": false,
+            "gate1_b": true,
+            "gate2_b": false,
+            "gate3_b": true,
+            "chosen": null
+          },
+          {
+            "gamma": 0.125,
+            "j_curr": -0.5144,
+            "j_c": -0.5346,
+            "j_b": -0.5178,
+            "gate1_c": true,
+            "gate2_c": false,
+            "gate1_b": true,
+            "gate2_b": false,
+            "gate3_b": true,
+            "chosen": null
+          }
+        ],
+        "status": "ROLLBACK_STOP"
+      }
+    ]
+  },
+  "hydice-urban": {
+    "mode_c": [
+      {
+        "iter": 0,
+        "actions": {
+          "R001": "ABSTAIN",
+          "R002": "ABSTAIN",
+          "R003": "ABSTAIN",
+          "R004": "BACKGROUND",
+          "R005": "ABSTAIN",
+          "R006": "ABSTAIN",
+          "R007": "ABSTAIN",
+          "R008": "ABSTAIN",
+          "R009": "ABSTAIN",
+          "R010": "BACKGROUND",
+          "R011": "ABSTAIN",
+          "R012": "ABSTAIN"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": -0.5055,
+            "j_c": -0.5055,
+            "j_b": -0.5055,
+            "gate1_c": true,
+            "gate2_c": false,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          },
+          {
+            "gamma": 0.25,
+            "j_curr": -0.5055,
+            "j_c": -0.5055,
+            "j_b": -0.5055,
+            "gate1_c": true,
+            "gate2_c": false,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          },
+          {
+            "gamma": 0.125,
+            "j_curr": -0.5055,
+            "j_c": -0.5055,
+            "j_b": -0.5055,
+            "gate1_c": true,
+            "gate2_c": false,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          }
+        ],
+        "status": "ROLLBACK_STOP"
+      }
+    ],
+    "mode_b": [
+      {
+        "iter": 0,
+        "actions": {
+          "R001": "ABSTAIN",
+          "R002": "ABSTAIN",
+          "R003": "ABSTAIN",
+          "R004": "BACKGROUND",
+          "R005": "ABSTAIN",
+          "R006": "ABSTAIN",
+          "R007": "ABSTAIN",
+          "R008": "ABSTAIN",
+          "R009": "ABSTAIN",
+          "R010": "BACKGROUND",
+          "R011": "ABSTAIN",
+          "R012": "ABSTAIN"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": -0.5055,
+            "j_c": -0.5055,
+            "j_b": -0.5004,
+            "gate1_c": true,
+            "gate2_c": false,
+            "gate1_b": true,
+            "gate2_b": true,
+            "gate3_b": true,
+            "chosen": "B_ENHANCED"
+          }
+        ],
+        "status": "ACCEPTED_B_ENHANCED",
+        "drift": {
+          "h_t": 0.005440534662353451,
+          "delta_t": 0.045859086296477836,
+          "certificate_valid": true
+        }
+      },
+      {
+        "iter": 1,
+        "actions": {
+          "R001": "ABSTAIN",
+          "R002": "ABSTAIN",
+          "R003": "ABSTAIN",
+          "R004": "BACKGROUND",
+          "R005": "ABSTAIN",
+          "R006": "ABSTAIN",
+          "R007": "ABSTAIN",
+          "R008": "ABSTAIN",
+          "R009": "ABSTAIN",
+          "R010": "BACKGROUND",
+          "R011": "ABSTAIN",
+          "R012": "ABSTAIN"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": -0.5237,
+            "j_c": -0.5294,
+            "j_b": -0.5219,
+            "gate1_c": true,
+            "gate2_c": false,
+            "gate1_b": true,
+            "gate2_b": true,
+            "gate3_b": true,
+            "chosen": "B_ENHANCED"
+          }
+        ],
+        "status": "ACCEPTED_B_ENHANCED",
+        "drift": {
+          "h_t": 0.007995036656385263,
+          "delta_t": 0.06740065474143009,
+          "certificate_valid": true
+        }
+      },
+      {
+        "iter": 2,
+        "actions": {
+          "R001": "ABSTAIN",
+          "R002": "ABSTAIN",
+          "R003": "ABSTAIN",
+          "R004": "BACKGROUND",
+          "R005": "ABSTAIN",
+          "R006": "ABSTAIN",
+          "R007": "ABSTAIN",
+          "R008": "ABSTAIN",
+          "R009": "ABSTAIN",
+          "R010": "BACKGROUND",
+          "R011": "ABSTAIN",
+          "R012": "ABSTAIN"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": -0.5219,
+            "j_c": -0.5294,
+            "j_b": -0.5174,
+            "gate1_c": true,
+            "gate2_c": false,
+            "gate1_b": true,
+            "gate2_b": true,
+            "gate3_b": true,
+            "chosen": "B_ENHANCED"
+          }
+        ],
+        "status": "ACCEPTED_B_ENHANCED",
+        "drift": {
+          "h_t": 0.00923527055239562,
+          "delta_t": 0.07813593338872327,
+          "certificate_valid": true
+        }
+      }
+    ]
+  },
+  "sandiego-100": {
+    "mode_c": [
+      {
+        "iter": 0,
+        "actions": {
+          "R001": "TARGET",
+          "R002": "TARGET",
+          "R003": "ABSTAIN",
+          "R004": "BACKGROUND",
+          "R005": "ABSTAIN",
+          "R006": "ABSTAIN",
+          "R007": "ABSTAIN",
+          "R008": "BACKGROUND",
+          "R009": "ABSTAIN",
+          "R010": "ABSTAIN",
+          "R011": "ABSTAIN",
+          "R012": "ABSTAIN"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": 0.1479,
+            "j_c": 0.2119,
+            "j_b": 0.2119,
+            "gate1_c": true,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": "C_CONSERVATIVE"
+          }
+        ],
+        "status": "ACCEPTED_C_CONSERVATIVE",
+        "drift": {
+          "h_t": 0.015813385071483395,
+          "delta_t": 0.21971211774632748,
+          "certificate_valid": true
+        }
+      },
+      {
+        "iter": 1,
+        "actions": {
+          "R001": "TARGET",
+          "R002": "TARGET",
+          "R003": "ABSTAIN",
+          "R004": "BACKGROUND",
+          "R005": "ABSTAIN",
+          "R006": "ABSTAIN",
+          "R007": "ABSTAIN",
+          "R008": "BACKGROUND",
+          "R009": "ABSTAIN",
+          "R010": "ABSTAIN",
+          "R011": "ABSTAIN",
+          "R012": "ABSTAIN"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": 0.1808,
+            "j_c": 0.2173,
+            "j_b": 0.2173,
+            "gate1_c": false,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          },
+          {
+            "gamma": 0.25,
+            "j_curr": 0.1808,
+            "j_c": 0.197,
+            "j_b": 0.197,
+            "gate1_c": false,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          },
+          {
+            "gamma": 0.125,
+            "j_curr": 0.1808,
+            "j_c": 0.1869,
+            "j_b": 0.1869,
+            "gate1_c": false,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": false,
+            "gate3_b": false,
+            "chosen": null
+          }
+        ],
+        "status": "ROLLBACK_STOP"
+      }
+    ],
+    "mode_b": [
+      {
+        "iter": 0,
+        "actions": {
+          "R001": "TARGET",
+          "R002": "TARGET",
+          "R003": "ABSTAIN",
+          "R004": "BACKGROUND",
+          "R005": "ABSTAIN",
+          "R006": "ABSTAIN",
+          "R007": "ABSTAIN",
+          "R008": "BACKGROUND",
+          "R009": "ABSTAIN",
+          "R010": "ABSTAIN",
+          "R011": "ABSTAIN",
+          "R012": "ABSTAIN"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": 0.1479,
+            "j_c": 0.2119,
+            "j_b": 0.2353,
+            "gate1_c": true,
+            "gate2_c": true,
+            "gate1_b": true,
+            "gate2_b": true,
+            "gate3_b": true,
+            "chosen": "B_ENHANCED"
+          }
+        ],
+        "status": "ACCEPTED_B_ENHANCED",
+        "drift": {
+          "h_t": 0.018952546105617845,
+          "delta_t": 0.22055411135066993,
+          "certificate_valid": true
+        }
+      },
+      {
+        "iter": 1,
+        "actions": {
+          "R001": "TARGET",
+          "R002": "TARGET",
+          "R003": "ABSTAIN",
+          "R004": "ABSTAIN",
+          "R005": "ABSTAIN",
+          "R006": "ABSTAIN",
+          "R007": "ABSTAIN",
+          "R008": "BACKGROUND",
+          "R009": "ABSTAIN",
+          "R010": "ABSTAIN",
+          "R011": "ABSTAIN",
+          "R012": "ABSTAIN"
+        },
+        "attempts": [
+          {
+            "gamma": 0.5,
+            "j_curr": 0.2557,
+            "j_c": 0.2851,
+            "j_b": 0.3002,
+            "gate1_c": false,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": true,
+            "gate3_b": true,
+            "chosen": null
+          },
+          {
+            "gamma": 0.25,
+            "j_curr": 0.2557,
+            "j_c": 0.2623,
+            "j_b": 0.27,
+            "gate1_c": false,
+            "gate2_c": true,
+            "gate1_b": false,
+            "gate2_b": true,
+            "gate3_b": false,
+            "chosen": null
+          },
+          {
+            "gamma": 0.125,
+            "j_curr": 0.2557,
+            "j_c": 0.2559,
+            "j_b": 0.2602,
+            "gate1_c": false,
+            "gate2_c": false,
+            "gate1_b": false,
+            "gate2_b": true,
+            "gate3_b": false,
+            "chosen": null
+          }
+        ],
+        "status": "ROLLBACK_STOP"
+      }
+    ]
+  }
+}

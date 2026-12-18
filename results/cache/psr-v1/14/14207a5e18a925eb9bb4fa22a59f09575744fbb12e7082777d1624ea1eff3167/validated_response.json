@@ -1,0 +1,208 @@
+{
+  "packet_sha256": "6c1fc89039cb3cf1ed416a594bad85eb35c4567141bd7cd5da51fa5cfb40b80c",
+  "stage": "REVIEW",
+  "validation_errors": [],
+  "decisions": [
+    {
+      "region_id": "R001",
+      "action": "TARGET",
+      "reason_codes": [
+        "MATERIAL_DIFFERENCE",
+        "SPATIAL_COHERENCE",
+        "DETECTOR_AGREEMENT"
+      ],
+      "evidence_refs": [
+        "R001.E02",
+        "R001.E03",
+        "R001.E04",
+        "R001.E05",
+        "R001.E08",
+        "R001.E10"
+      ],
+      "queries": [],
+      "rejected_reason": null
+    },
+    {
+      "region_id": "R002",
+      "action": "TARGET",
+      "reason_codes": [
+        "MATERIAL_DIFFERENCE",
+        "SPATIAL_COHERENCE",
+        "DETECTOR_AGREEMENT"
+      ],
+      "evidence_refs": [
+        "R002.E02",
+        "R002.E03",
+        "R002.E04",
+        "R002.E05",
+        "R002.E08",
+        "R002.E10"
+      ],
+      "queries": [],
+      "rejected_reason": null
+    },
+    {
+      "region_id": "R003",
+      "action": "TARGET",
+      "reason_codes": [
+        "MATERIAL_DIFFERENCE",
+        "SPATIAL_COHERENCE",
+        "DETECTOR_AGREEMENT"
+      ],
+      "evidence_refs": [
+        "R003.E02",
+        "R003.E03",
+        "R003.E04",
+        "R003.E05",
+        "R003.E08",
+        "R003.E10"
+      ],
+      "queries": [],
+      "rejected_reason": null
+    },
+    {
+      "region_id": "R004",
+      "action": "TARGET",
+      "reason_codes": [
+        "MATERIAL_DIFFERENCE",
+        "SPATIAL_COHERENCE",
+        "DETECTOR_AGREEMENT"
+      ],
+      "evidence_refs": [
+        "R004.E02",
+        "R004.E03",
+        "R004.E04",
+        "R004.E05",
+        "R004.E08",
+        "R004.E10"
+      ],
+      "queries": [],
+      "rejected_reason": null
+    },
+    {
+      "region_id": "R005",
+      "action": "BACKGROUND",
+      "reason_codes": [
+        "BACKGROUND_REPEAT",
+        "EDGE_EXPLAINED"
+      ],
+      "evidence_refs": [
+        "R005.E11"
+      ],
+      "queries": [],
+      "rejected_reason": null
+    },
+    {
+      "region_id": "R006",
+      "action": "BACKGROUND",
+      "reason_codes": [
+        "BACKGROUND_REPEAT",
+        "PROBE_CONFIRMED"
+      ],
+      "evidence_refs": [
+        "R006.E11",
+        "R006.E14"
+      ],
+      "queries": [],
+      "rejected_reason": null
+    },
+    {
+      "region_id": "R007",
+      "action": "TARGET",
+      "reason_codes": [
+        "MATERIAL_DIFFERENCE",
+        "SPATIAL_COHERENCE"
+      ],
+      "evidence_refs": [
+        "R007.E04",
+        "R007.E05",
+        "R007.E08",
+        "R007.E10",
+        "R007.E11",
+        "R007.E12"
+      ],
+      "queries": [],
+      "rejected_reason": null
+    },
+    {
+      "region_id": "R008",
+      "action": "TARGET",
+      "reason_codes": [
+        "MATERIAL_DIFFERENCE",
+        "SPATIAL_COHERENCE",
+        "DETECTOR_AGREEMENT"
+      ],
+      "evidence_refs": [
+        "R008.E02",
+        "R008.E03",
+        "R008.E04",
+        "R008.E05",
+        "R008.E08",
+        "R008.E10"
+      ],
+      "queries": [],
+      "rejected_reason": null
+    },
+    {
+      "region_id": "R009",
+      "action": "BACKGROUND",
+      "reason_codes": [
+        "BACKGROUND_REPEAT",
+        "PROBE_CONFIRMED"
+      ],
+      "evidence_refs": [
+        "R009.E11",
+        "R009.E14"
+      ],
+      "queries": [],
+      "rejected_reason": null
+    },
+    {
+      "region_id": "R010",
+      "action": "BACKGROUND",
+      "reason_codes": [
+        "BACKGROUND_REPEAT",
+        "PROBE_CONFIRMED"
+      ],
+      "evidence_refs": [
+        "R010.E11",
+        "R010.E14"
+      ],
+      "queries": [],
+      "rejected_reason": null
+    },
+    {
+      "region_id": "R011",
+      "action": "TARGET",
+      "reason_codes": [
+        "MATERIAL_DIFFERENCE",
+        "SPATIAL_COHERENCE",
+        "DETECTOR_AGREEMENT"
+      ],
+      "evidence_refs": [
+        "R011.E02",
+        "R011.E03",
+        "R011.E04",
+        "R011.E05",
+        "R011.E08",
+        "R011.E10"
+      ],
+      "queries": [],
+      "rejected_reason": null
+    },
+    {
+      "region_id": "R012",
+      "action": "BACKGROUND",
+      "reason_codes": [
+        "BACKGROUND_REPEAT",
+        "PROBE_CONFIRMED"
+      ],
+      "evidence_refs": [
+        "R012.E11",
+        "R012.E14"
+      ],
+      "queries": [],
+      "rejected_reason": null
+    }
+  ]
+}

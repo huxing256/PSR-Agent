@@ -1,0 +1,205 @@
+{
+  "packet_sha256": "3c27b0e2078f3f2b08a12727f9bcd847c49e5b778d02db6e2b2a7733e4b569ad",
+  "stage": "REVIEW",
+  "validation_errors": [],
+  "decisions": [
+    {
+      "region_id": "R001",
+      "action": "ARTIFACT",
+      "reason_codes": [
+        "STRIPE_SIGNATURE"
+      ],
+      "evidence_refs": [
+        "R001.E12",
+        "R001.E08",
+        "R001.E03"
+      ],
+      "queries": [],
+      "rejected_reason": null
+    },
+    {
+      "region_id": "R002",
+      "action": "TARGET",
+      "reason_codes": [
+        "MATERIAL_DIFFERENCE",
+        "SPATIAL_COHERENCE",
+        "DETECTOR_AGREEMENT"
+      ],
+      "evidence_refs": [
+        "R002.E02",
+        "R002.E03",
+        "R002.E04",
+        "R002.E05",
+        "R002.E08",
+        "R002.E09",
+        "R002.E10"
+      ],
+      "queries": [],
+      "rejected_reason": null
+    },
+    {
+      "region_id": "R003",
+      "action": "ABSTAIN",
+      "reason_codes": [
+        "CONFLICTING_EVIDENCE",
+        "MATERIAL_DIFFERENCE",
+        "DETECTOR_AGREEMENT",
+        "STRIPE_SIGNATURE"
+      ],
+      "evidence_refs": [
+        "R003.E02",
+        "R003.E03",
+        "R003.E04",
+        "R003.E05",
+        "R003.E08",
+        "R003.E10",
+        "R003.E12"
+      ],
+      "queries": [],
+      "rejected_reason": null
+    },
+    {
+      "region_id": "R004",
+      "action": "ABSTAIN",
+      "reason_codes": [
+        "CONFLICTING_EVIDENCE",
+        "MATERIAL_DIFFERENCE",
+        "STRIPE_SIGNATURE"
+      ],
+      "evidence_refs": [
+        "R004.E02",
+        "R004.E03",
+        "R004.E04",
+        "R004.E05",
+        "R004.E08",
+        "R004.E10",
+        "R004.E12"
+      ],
+      "queries": [],
+      "rejected_reason": null
+    },
+    {
+      "region_id": "R005",
+      "action": "POINT_TARGET",
+      "reason_codes": [
+        "MATERIAL_DIFFERENCE",
+        "SPATIAL_COHERENCE",
+        "DETECTOR_AGREEMENT"
+      ],
+      "evidence_refs": [
+        "R005.E02",
+        "R005.E03",
+        "R005.E04",
+        "R005.E05",
+        "R005.E08",
+        "R005.E09",
+        "R005.E10"
+      ],
+      "queries": [],
+      "rejected_reason": null
+    },
+    {
+      "region_id": "R006",
+      "action": "ARTIFACT",
+      "reason_codes": [
+        "STRIPE_SIGNATURE"
+      ],
+      "evidence_refs": [
+        "R006.E12",
+        "R006.E04",
+        "R006.E08"
+      ],
+      "queries": [],
+      "rejected_reason": null
+    },
+    {
+      "region_id": "R007",
+      "action": "ARTIFACT",
+      "reason_codes": [
+        "STRIPE_SIGNATURE"
+      ],
+      "evidence_refs": [
+        "R007.E12",
+        "R007.E04",
+        "R007.E08"
+      ],
+      "queries": [],
+      "rejected_reason": null
+    },
+    {
+      "region_id": "R008",
+      "action": "ARTIFACT",
+      "reason_codes": [
+        "STRIPE_SIGNATURE",
+        "EDGE_EXPLAINED"
+      ],
+      "evidence_refs": [
+        "R008.E12",
+        "R008.E11"
+      ],
+      "queries": [],
+      "rejected_reason": null
+    },
+    {
+      "region_id": "R009",
+      "action": "ABSTAIN",
+      "reason_codes": [
+        "CONFLICTING_EVIDENCE",
+        "MATERIAL_DIFFERENCE",
+        "IMPULSE_SIGNATURE"
+      ],
+      "evidence_refs": [
+        "R009.E03",
+        "R009.E04",
+        "R009.E05",
+        "R009.E08",
+        "R009.E09",
+        "R009.E10"
+      ],
+      "queries": [],
+      "rejected_reason": null
+    },
+    {
+      "region_id": "R010",
+      "action": "ARTIFACT",
+      "reason_codes": [
+        "STRIPE_SIGNATURE"
+      ],
+      "evidence_refs": [
+        "R010.E12",
+        "R010.E04",
+        "R010.E08"
+      ],
+      "queries": [],
+      "rejected_reason": null
+    },
+    {
+      "region_id": "R011",
+      "action": "ARTIFACT",
+      "reason_codes": [
+        "STRIPE_SIGNATURE"
+      ],
+      "evidence_refs": [
+        "R011.E12",
+        "R011.E04",
+        "R011.E08"
+      ],
+      "queries": [],
+      "rejected_reason": null
+    },
+    {
+      "region_id": "R012",
+      "action": "ARTIFACT",
+      "reason_codes": [
+        "IMPULSE_SIGNATURE",
+        "STRIPE_SIGNATURE"
+      ],
+      "evidence_refs": [
+        "R012.E09",
+        "R012.E12"
+      ],
+      "queries": [],
+      "rejected_reason": null
+    }
+  ]
+}

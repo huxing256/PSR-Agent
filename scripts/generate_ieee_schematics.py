@@ -859,153 +859,389 @@ def build_fig_principle(assets: Dict[str, np.ndarray]) -> None:
 
 
 # =============================================================================
-# FIGURE 2: End-to-End IEEE TIP Technical System Architecture Blueprint
+# FIGURE 2: Refined Nature / IEEE TIP Technical System Architecture Blueprint
 # =============================================================================
+def _ortho_arrow(
+    ax, pts: list[Tuple[float, float]], lw: float = 0.80, ls: str = "-",
+    color: str = BLK, head: Tuple[float, float] = (4.2, 2.4), zorder: float = 5.5,
+) -> None:
+    """Draw a crisp orthogonal polyline ending in a refined filled arrowhead."""
+    xs = [p[0] for p in pts[:-1]]
+    ys = [p[1] for p in pts[:-1]]
+    if len(pts) >= 2:
+        ax.plot([p[0] for p in pts[:-1]], [p[1] for p in pts[:-1]],
+                color=color, lw=lw, ls=ls, solid_joinstyle="round", solid_capstyle="round", zorder=zorder)
+        a = FancyArrowPatch(
+            pts[-2], pts[-1],
+            arrowstyle=f"-|>,head_length={head[0]},head_width={head[1]}",
+            color=color, linewidth=lw, linestyle=ls, zorder=zorder,
+        )
+        ax.add_patch(a)
+
+
+def _draw_fine_hsi_cube(
+    ax, x: float, y: float, w: float, h: float, rgb_img: np.ndarray,
+    fs: float = 8.4, zorder: float = 4.2,
+) -> None:
+    """Delicate 16-slice isometric HSI cube with harmonious muted mineral-spectral gradient."""
+    fw, fh = w * 0.60, h * 0.68
+    dx, dy = w * 0.36, h * 0.28
+    asp = _fig_aspect(ax)
+
+    # Soft ground shadow
+    sh = [(x + 0.004, y - 0.005), (x + fw + 0.004, y - 0.005),
+          (x + fw + dx + 0.004, y + dy - 0.005), (x + dx + 0.004, y + dy - 0.005)]
+    ax.add_patch(Polygon(sh, closed=True, facecolor=SHADOW_COL, edgecolor="none", alpha=0.07, zorder=zorder - 0.3))
+
+    # Smooth 16-band refined spectral gradient (muted steel-blue -> sage -> pale ochre -> dusty rose)
+    spec_cmap = LinearSegmentedColormap.from_list(
+        "refined_spec",
+        ["#89AACB", "#8EB8C9", "#94C3BE", "#A3CBB3", "#C5D4A8", "#DFCE9E", "#DEB298", "#D29B96"],
+    )
+    n_sl = 16
+    for k in range(n_sl):
+        f0, f1 = k / n_sl, (k + 1) / n_sl
+        col = spec_cmap((k + 0.5) / n_sl)
+        ox0, oy0, ox1, oy1 = dx * f0, dy * f0, dx * f1, dy * f1
+        top_sl = [(x + ox0, y + fh + oy0), (x + fw + ox0, y + fh + oy0),
+                  (x + fw + ox1, y + fh + oy1), (x + ox1, y + fh + oy1)]
+        side_sl = [(x + fw + ox0, y + oy0), (x + fw + ox1, y + oy1),
+                   (x + fw + ox1, y + fh + oy1), (x + fw + ox0, y + fh + oy0)]
+        ax.add_patch(Polygon(top_sl, closed=True, facecolor=col, edgecolor="none", alpha=0.62, zorder=zorder))
+        ax.add_patch(Polygon(side_sl, closed=True, facecolor=col, edgecolor="none", alpha=0.86, zorder=zorder))
+        if k in (4, 8, 12):
+            ax.plot([x + ox0, x + fw + ox0], [y + fh + oy0, y + fh + oy0], color="#334155", lw=0.28, alpha=0.40, zorder=zorder + 0.15)
+            ax.plot([x + fw + ox0, x + fw + ox0], [y + oy0, y + fh + oy0], color="#334155", lw=0.28, alpha=0.40, zorder=zorder + 0.15)
+
+    top_all = [(x, y + fh), (x + fw, y + fh), (x + fw + dx, y + fh + dy), (x + dx, y + fh + dy)]
+    side_all = [(x + fw, y), (x + fw + dx, y + dy), (x + fw + dx, y + fh + dy), (x + fw, y + fh)]
+    ax.add_patch(Polygon(top_all, closed=True, facecolor="none", edgecolor=BLK, lw=0.62, zorder=zorder + 0.25))
+    ax.add_patch(Polygon(side_all, closed=True, facecolor="none", edgecolor=BLK, lw=0.62, zorder=zorder + 0.25))
+    ax.imshow(rgb_img, extent=(x, x + fw, y, y + fh), aspect="auto", interpolation="bilinear", zorder=zorder + 0.2)
+    ax.add_patch(Rectangle((x, y), fw, fh, facecolor="none", edgecolor=BLK, lw=0.68, zorder=zorder + 0.35))
+
+    # Crisp thin target reticle
+    tx, ty = x + fw * 0.45, y + fh * 0.49
+    ry_c = fh * 0.14
+    rx_c = ry_c / asp
+    ax.add_patch(Ellipse((tx, ty), rx_c * 2, ry_c * 2, facecolor="none", edgecolor="#FFFFFF", lw=0.95, zorder=zorder + 0.4))
+    ax.add_patch(Ellipse((tx, ty), rx_c * 2, ry_c * 2, facecolor="none", edgecolor="#A64444", lw=0.58, ls="--", zorder=zorder + 0.45))
+
+    ax.text(x + fw * 0.5, y - h * 0.08, "$W$", ha="center", va="top", fontsize=fs, color=BLK, zorder=zorder + 1)
+    ax.text(x - w * 0.06, y + fh * 0.5, "$H$", ha="right", va="center", fontsize=fs, color=BLK, zorder=zorder + 1)
+    ax.text(x + fw + dx * 0.65, y + dy * 0.18, "$B$", ha="left", va="top", fontsize=fs, color=BLK, zorder=zorder + 1)
+
+
+def _draw_fine_pyramid(ax, x: float, y: float, w: float, h: float, zorder: float = 4.2) -> None:
+    """Delicate 4-layer isometric multi-scale rank-tail pyramid in unified steel-blue tones."""
+    fills = ["#E8F0F8", "#D4E3F2", "#BBD3E9", "#9BBEE0"]
+    cx = x + w * 0.50
+    peaks = []
+    for k in range(4):
+        sc = 1.0 - 0.15 * k
+        pw, sk, ph = w * 0.72 * sc, w * 0.25 * sc, h * 0.21 * sc
+        by = y + k * (h * 0.235)
+        sh = [(cx - pw / 2 - sk * 0.4 + 0.003, by - 0.004), (cx + pw / 2 - sk * 0.4 + 0.003, by - 0.004),
+              (cx + pw / 2 + sk * 0.6 + 0.003, by + ph - 0.004), (cx - pw / 2 + sk * 0.6 + 0.003, by + ph - 0.004)]
+        ax.add_patch(Polygon(sh, closed=True, facecolor=SHADOW_COL, edgecolor="none", alpha=0.06, zorder=zorder + k * 0.3 - 0.1))
+        poly = [(cx - pw / 2 - sk * 0.4, by), (cx + pw / 2 - sk * 0.4, by),
+                (cx + pw / 2 + sk * 0.6, by + ph), (cx - pw / 2 + sk * 0.6, by + ph)]
+        ax.add_patch(Polygon(poly, closed=True, facecolor=fills[k], edgecolor=BLK, lw=0.58, alpha=0.95, zorder=zorder + k * 0.3))
+        px, py = cx + sk * 0.08, by + ph * 0.50
+        peaks.append((px, py))
+        ax.add_patch(Ellipse((px, py), pw * 0.36, ph * 0.48, facecolor="#E6C9C9", edgecolor="#7F3939", lw=0.38, alpha=0.75, zorder=zorder + k * 0.3 + 0.08))
+        ax.add_patch(Ellipse((px, py), pw * 0.15, ph * 0.21, facecolor="#B86B6B", edgecolor=BLK, lw=0.40, zorder=zorder + k * 0.3 + 0.12))
+    ax.plot([p[0] for p in peaks], [p[1] for p in peaks], color="#334155", lw=0.52, ls=":", zorder=zorder + 1.8)
+
+
+def _draw_fine_json_doc(ax, x: float, y: float, w: float, h: float, zorder: float = 4.5) -> None:
+    """Crisp folded-corner document icon with fine padlock badge for Anonymous JSON Packet."""
+    fold = min(w, h) * 0.24
+    sh = [(x + 0.003, y - 0.004), (x + w + 0.003, y - 0.004),
+          (x + w + 0.003, y + h - fold - 0.004), (x + w - fold + 0.003, y + h - 0.004), (x + 0.003, y + h - 0.004)]
+    ax.add_patch(Polygon(sh, closed=True, facecolor=SHADOW_COL, edgecolor="none", alpha=0.07, zorder=zorder - 0.2))
+    doc = [(x, y), (x + w, y), (x + w, y + h - fold), (x + w - fold, y + h), (x, y + h)]
+    ax.add_patch(Polygon(doc, closed=True, facecolor="#F8F9FC", edgecolor=BLK, lw=0.62, zorder=zorder))
+    ear = [(x + w - fold, y + h), (x + w - fold, y + h - fold), (x + w, y + h - fold)]
+    ax.add_patch(Polygon(ear, closed=True, facecolor="#E2E5F3", edgecolor=BLK, lw=0.52, zorder=zorder + 0.1))
+    # Subtle JSON braces & lines
+    ax.text(x + w * 0.44, y + h * 0.64, "{ }", ha="center", va="center", fontsize=8.8, fontweight="bold", color="#4A548A", zorder=zorder + 0.2)
+    for k, frac in enumerate([0.40, 0.26, 0.14]):
+        lw_line = 0.68 if k != 1 else 0.50
+        ax.plot([x + w * 0.16, x + w * (0.16 + lw_line)], [y + h * frac, y + h * frac],
+                color="#64748B", lw=0.65, solid_capstyle="round", zorder=zorder + 0.2)
+    # Mini padlock at bottom-right corner
+    _draw_padlock(ax, x + w * 0.88, y + h * 0.18, ry=h * 0.22, zorder=zorder + 0.5)
+
+
+def _draw_fine_detector_suite(ax, x: float, y: float, w: float, h: float, zorder: float = 4.2) -> None:
+    """Harmonious sage-teal & steel-blue 3D encoder-decoder prism suite with smooth skip arc."""
+    specs = [
+        (0.00, 0.14, 0.92, "#D8EBE4", "#EFF7F4", "#7FB4A1"),
+        (0.20, 0.12, 0.70, "#DDE9F4", "#F2F7FB", "#8BB0D0"),
+        (0.39, 0.12, 0.46, "#E2E5F3", "#F4F5FA", "#959EC9"),
+        (0.58, 0.12, 0.70, "#DDE9F4", "#F2F7FB", "#8BB0D0"),
+        (0.77, 0.14, 0.92, "#D8EBE4", "#EFF7F4", "#7FB4A1"),
+    ]
+    dx, dy = w * 0.085, h * 0.14
+    for xf, wf, hf, c1, c2, c3 in specs:
+        fh = h * 0.76 * hf
+        sy = y + (h * 0.76 - fh) / 2
+        _draw_3d_prism(ax, x + w * xf, sy, w * wf, fh, dx, dy, c1, c2, c3, lw=0.56, shadow=True, zorder=zorder + xf)
+    a = FancyArrowPatch((x + w * 0.09, y + h * 0.92), (x + w * 0.87, y + h * 0.92),
+                        connectionstyle="arc3,rad=-0.20", arrowstyle="-|>,head_length=3.0,head_width=1.8",
+                        color="#334155", lw=0.58, ls="--", zorder=zorder + 1.2)
+    ax.add_patch(a)
+
+
+def _draw_fine_vault(
+    ax, x: float, y: float, w: float, h: float, label: str = "SHA-256", fs: float = 7.9, zorder: float = 4.4,
+) -> None:
+    """Ultra-smooth 24-strip metallic slate-indigo cylinder matching Module II palette."""
+    eh = h * 0.24
+    cx, yb, yt = x + w / 2, y + eh / 2, y + h - eh / 2
+    ax.add_patch(Ellipse((cx + 0.0028, yb - 0.004), w * 1.04, eh * 1.06,
+                         facecolor=SHADOW_COL, edgecolor="none", alpha=0.08, zorder=zorder - 0.2))
+    th_bot = np.linspace(np.pi, 2 * np.pi, 48)
+    bot_pts = [(cx + (w / 2) * np.cos(t), yb + (eh / 2) * np.sin(t)) for t in th_bot]
+    body_poly = Polygon([(x, yt)] + bot_pts + [(x + w, yt)], closed=True, facecolor="none", edgecolor="none")
+    ax.add_patch(body_poly)
+
+    cyl_cmap = LinearSegmentedColormap.from_list(
+        "indigo_cyl", ["#8C95BE", "#B7BEE0", "#E7EAF7", "#FAFBFD", "#DCE0F3", "#A9B2D6", "#7E88B4"],
+    )
+    n_s = 24
+    sw = w / n_s
+    for i in range(n_s):
+        sc = cyl_cmap(i / (n_s - 1))
+        r_s = Rectangle((x + i * sw, y), sw + 0.0005, h, facecolor=sc, edgecolor="none", zorder=zorder + 0.1)
+        r_s.set_clip_path(body_poly)
+        ax.add_patch(r_s)
+
+    for frac in [0.36, 0.68]:
+        ay = yb + (yt - yb) * frac
+        ax.add_patch(Arc((cx, ay), w, eh * 0.68, theta1=180, theta2=360, edgecolor="#334155", lw=0.34, alpha=0.45, zorder=zorder + 0.25))
+    ax.add_patch(Arc((cx, yb), w, eh, theta1=180, theta2=360, edgecolor=BLK, lw=0.66, zorder=zorder + 0.35))
+    ax.plot([x, x], [yb, yt], color=BLK, lw=0.66, zorder=zorder + 0.35)
+    ax.plot([x + w, x + w], [yb, yt], color=BLK, lw=0.66, zorder=zorder + 0.35)
+    ax.add_patch(Ellipse((cx, yt), w, eh, facecolor="#EEF0FA", edgecolor=BLK, lw=0.66, zorder=zorder + 0.40))
+    ax.add_patch(Ellipse((cx, yt), w * 0.60, eh * 0.50, facecolor="none", edgecolor="#4A548A", lw=0.38, alpha=0.45, zorder=zorder + 0.45))
+    ax.text(cx, y + h * 0.40, label, ha="center", va="center", fontsize=fs, fontweight="bold", color=BLK, zorder=zorder + 0.8)
+
+
 def build_fig_architecture(assets: Dict[str, np.ndarray]) -> None:
-    fig, ax = plt.subplots(figsize=(11.4, 5.45))
+    """Spacious, aligned 3x3 IEEE TIP architecture with harmonious cool mineral palette & fine vector art."""
+    fig, ax = plt.subplots(figsize=(12.4, 6.20))
     ax.set_xlim(0, 1)
     ax.set_ylim(0, 1)
     ax.axis("off")
 
-    _shadow_card(ax, 0.008, 0.232, 0.306, 0.742, fc="none", lw=0.88, ls="--", r=0.012, shadow=False, zorder=1.0)
-    _floating_badge(ax, 0.161, 0.974, "Module I: Proposal & Evidence Bridge", fc=PAL["blue_xl"], fs=10.8, pad=0.18, ha="center")
+    # Harmonious 3-column architectural palette (Steel-Blue -> Slate-Indigo -> Sage-Teal)
+    C1_HDR, C1_LT, C1_MID, C1_DK = "#EEF4FA", "#DCE8F4", "#8DB1D2", "#345E86"
+    C2_HDR, C2_LT, C2_MID, C2_DK = "#F1F2FA", "#E1E4F4", "#98A0CC", "#485186"
+    C3_HDR, C3_LT, C3_MID, C3_DK = "#EDF6F3", "#D7EBE4", "#7BB3A0", "#266855"
+    C_OFF_HDR, C_FIRE = "#F5F7FA", "#A84A46"
 
-    _shadow_card(ax, 0.336, 0.232, 0.320, 0.742, fc="none", lw=0.88, ls="--", r=0.012, shadow=False, zorder=1.0)
-    _floating_badge(ax, 0.496, 0.974, "Module II: Adaptive Policy & Reasoning", fc=PAL["lav_xl"], fs=10.8, pad=0.18, ha="center")
+    # Strict 3-column geometry with generous breathing gaps (0.044 between modules!)
+    # Col 1: [0.008 .. 0.304] (w=0.296, cx=0.156)
+    # Col 2: [0.352 .. 0.648] (w=0.296, cx=0.500)
+    # Col 3: [0.696 .. 0.992] (w=0.296, cx=0.844)
+    col_x = [0.008, 0.352, 0.696]
+    col_w = 0.296
+    card_pad = 0.015
+    cw = col_w - 2 * card_pad  # 0.266
+    cx_list = [x + col_w / 2 for x in col_x]
 
-    _shadow_card(ax, 0.678, 0.232, 0.314, 0.742, fc="none", lw=0.88, ls="--", r=0.012, shadow=False, zorder=1.0)
-    _floating_badge(ax, 0.835, 0.974, "Module III: Safeguarded Update", fc=PAL["teal_xl"], fs=10.8, pad=0.18, ha="center")
+    # Outer transparent module frames (pure white interior, delicate thin dashed border)
+    mod_meta = [
+        (col_x[0], cx_list[0], "Module I: Proposal & Evidence Bridge", C1_HDR),
+        (col_x[1], cx_list[1], "Module II: Adaptive Policy & Reasoning", C2_HDR),
+        (col_x[2], cx_list[2], "Module III: Safeguarded Update", C3_HDR),
+    ]
+    for mx, mcx, mtitle, mfc in mod_meta:
+        _shadow_card(ax, mx, 0.242, col_w, 0.728, fc="none", lw=0.72, ls="--", r=0.013, shadow=False, zorder=1.0)
+        _floating_badge(ax, mcx, 0.970, mtitle, fc=mfc, fs=10.6, pad=0.20, lw=0.68, ha="center", zorder=7.0)
 
-    # --- MODULE I ---
-    _shadow_card(ax, 0.022, 0.730, 0.278, 0.200, fc="#FFFFFF", lw=0.80, r=0.010)
-    _draw_real_3d_hsi_cube(ax, 0.038, 0.766, 0.088, 0.132, assets["rgb"], label_dims=True, fs=8.5, zorder=4.2)
-    ax.text(0.214, 0.892, "Hyperspectral Cube $X$", ha="center", va="center", fontsize=10.4, fontweight="bold", color=BLK, zorder=5)
-    for k, (vc, vt) in enumerate([(PAL["blue_xl"], "Native (neg-safe)"), (PAL["teal_xl"], "Robust (Med/MAD)"), (PAL["sand_xl"], "Net $[0,1]$")]):
-        vy = 0.836 - k * 0.040
-        ax.add_patch(FancyBboxPatch((0.146, vy), 0.138, 0.032, boxstyle="round,pad=0.0,rounding_size=0.004",
-                                    facecolor=vc, edgecolor=BLK, lw=0.55, zorder=4.4))
-        ax.text(0.215, vy + 0.016, vt, ha="center", va="center", fontsize=8.4, color=BLK, zorder=5)
+    # Strict 3-row horizontal alignment across ALL three columns!
+    # Row 1: y=0.736..0.922 (h=0.186)
+    # Row 2: y=0.504..0.690 (h=0.186)
+    # Row 3: y=0.268..0.458 (h=0.190)
+    r1_y, r1_h = 0.736, 0.186
+    r2_y, r2_h = 0.504, 0.186
+    r3_y, r3_h = 0.268, 0.190
 
-    _shadow_card(ax, 0.022, 0.498, 0.278, 0.186, fc="#FFFFFF", lw=0.80, r=0.010)
-    _draw_3d_feature_pyramid(ax, 0.032, 0.514, 0.098, 0.150, zorder=4.2)
-    ax.text(0.214, 0.642, "Multi-Scale Proposer", ha="center", va="center", fontsize=10.4, fontweight="bold", color=BLK, zorder=5)
-    ax.text(0.214, 0.562, "Rank-tail $\\sigma\\in\\{0,0.8,1.6,3.2\\}$\nHysteresis + Watershed\n+ 25% Secondary Tail",
-            ha="center", va="center", fontsize=8.9, color=BLK, linespacing=1.22, zorder=5)
+    # =========================================================================
+    # MODULE I (Steel-Blue family)
+    # =========================================================================
+    x1 = col_x[0] + card_pad
 
-    _shadow_card(ax, 0.022, 0.258, 0.278, 0.198, title="Metadata-Aware Descriptor", accent=PAL["blue_xl"], title_fs=10.2, hdr_h=0.042)
-    _draw_3d_radar_rings(ax, 0.068, 0.344, ry=0.046, tilt=0.72, zorder=4.2)
-    _draw_mini_spectrum(ax, 0.112, 0.300, 0.072, 0.092, is_target=True, zorder=4.2)
-    _draw_real_map_card(ax, 0.198, 0.300, 0.048, 0.092, assets["fft"], CMAP_SCORE, zorder=4.2)
-    ax.text(0.068, 0.278, "3 Rings", ha="center", va="center", fontsize=8.1, fontweight="bold", color=BLK, zorder=5)
-    ax.text(0.148, 0.278, "Mat/Gain", ha="center", va="center", fontsize=8.1, fontweight="bold", color=BLK, zorder=5)
-    ax.text(0.222, 0.278, "2D FFT", ha="center", va="center", fontsize=8.1, fontweight="bold", color=BLK, zorder=5)
-    ax.text(0.274, 0.346, "Aux.\nCRD\nEdge", ha="center", va="center", fontsize=8.4, fontweight="bold", color=BLK, linespacing=1.18, zorder=5)
+    # M1-R1: Hyperspectral Input & Separated Views
+    _shadow_card(ax, x1, r1_y, cw, r1_h, title="Hyperspectral Input & Views", accent=C1_HDR, lw=0.68, r=0.010, title_fs=10.0, hdr_h=0.038)
+    _draw_fine_hsi_cube(ax, x1 + 0.018, r1_y + 0.024, 0.088, 0.112, assets["rgb"], fs=8.2, zorder=4.2)
+    view_items = [
+        (r1_y + 0.106, C1_LT, "$X_{\\mathrm{native}}$ (signed)"),
+        (r1_y + 0.064, C1_HDR, "$X_{\\mathrm{robust}}$ (Med/MAD)"),
+        (r1_y + 0.022, "#F7F9FC", "$X_{\\mathrm{net}}$ ($[0,1]$ deep)"),
+    ]
+    for vy, vfc, vtxt in view_items:
+        ax.add_patch(FancyBboxPatch((x1 + 0.122, vy), 0.130, 0.030, boxstyle="round,pad=0.0,rounding_size=0.005",
+                                    facecolor=vfc, edgecolor="#64748B", lw=0.45, zorder=4.3))
+        ax.text(x1 + 0.187, vy + 0.015, vtxt, ha="center", va="center", fontsize=8.4, color=BLK, zorder=5)
 
-    _arr(ax, (0.161, 0.730), (0.161, 0.684))
-    _arr(ax, (0.161, 0.498), (0.161, 0.456))
+    # M1-R2: Multi-Scale Rank-Tail Proposer
+    _shadow_card(ax, x1, r2_y, cw, r2_h, title="Multi-Scale Rank-Tail Proposer", accent=C1_HDR, lw=0.68, r=0.010, title_fs=10.0, hdr_h=0.038)
+    _draw_fine_pyramid(ax, x1 + 0.010, r2_y + 0.014, 0.098, 0.122, zorder=4.2)
+    ax.text(x1 + 0.184, r2_y + 0.076,
+            "4 scales $\\sigma\\in\\{0,0.8,1.6,3.2\\}$\nHysteresis + Watershed\n25% secondary exploration",
+            ha="center", va="center", fontsize=8.7, color=BLK, linespacing=1.36, zorder=5)
 
-    # --- MODULE II ---
-    _shadow_card(ax, 0.352, 0.785, 0.288, 0.145, title="Anonymous JSON Evidence Packet", accent=PAL["lav_xl"], title_fs=10.2, hdr_h=0.042)
-    _draw_padlock(ax, 0.378, 0.834, ry=0.024, zorder=5.0)
-    ax.text(0.514, 0.834, "GT-free · No scene names · SHA-256\nRegions $[\\mathrm{R001}\\dots\\mathrm{R016}]$, Evidence $[\\mathrm{E01}\\dots\\mathrm{E14}]$",
-            ha="center", va="center", fontsize=8.8, color=BLK, linespacing=1.22, zorder=5)
+    # M1-R3: Metadata-Aware Spectral-Spatial Evidence
+    _shadow_card(ax, x1, r3_y, cw, r3_h, title="Metadata-Aware Evidence", accent=C1_HDR, lw=0.68, r=0.010, title_fs=10.0, hdr_h=0.038)
+    _draw_3d_radar_rings(ax, x1 + 0.048, r3_y + 0.098, ry=0.038, tilt=0.72, zorder=4.2)
+    _draw_mini_spectrum(ax, x1 + 0.098, r3_y + 0.060, 0.072, 0.076, is_target=True, zorder=4.2)
+    _draw_real_map_card(ax, x1 + 0.188, r3_y + 0.060, 0.058, 0.076, assets["fft"], CMAP_SCORE, zorder=4.2)
+    ax.text(x1 + 0.048, r3_y + 0.041, "3 Rings", ha="center", va="center", fontsize=8.1, fontweight="bold", color=BLK, zorder=5)
+    ax.text(x1 + 0.134, r3_y + 0.041, "Mat / Gain", ha="center", va="center", fontsize=8.1, fontweight="bold", color=BLK, zorder=5)
+    ax.text(x1 + 0.217, r3_y + 0.041, "2D FFT", ha="center", va="center", fontsize=8.1, fontweight="bold", color=BLK, zorder=5)
+    ax.text(x1 + cw / 2, r3_y + 0.016, "Core-excluded rings · 8-sector edge · Aux. CRD",
+            ha="center", va="center", fontsize=8.0, color="#334155", zorder=5)
 
-    # Dual 3D Engines with titles cleanly ABOVE prisms -> zero overlap with Probe arrows below!
-    _shadow_card(ax, 0.352, 0.498, 0.288, 0.244, fc="#FFFFFF", lw=0.80, r=0.010)
-    _draw_3d_physics_block(ax, 0.370, 0.600, 0.098, 0.112, title="Engine D (Physics)", title_pos="top", fs=8.8, zorder=4.3)
-    _draw_3d_llm_prism(ax, 0.510, 0.602, 0.112, 0.112, title="Engine E (LLM)", title_pos="top", fs=8.8, zorder=4.3)
+    _arr(ax, (cx_list[0], r1_y), (cx_list[0], r2_y + r2_h), lw=0.78, head=(4.0, 2.3))
+    _arr(ax, (cx_list[0], r2_y), (cx_list[0], r3_y + r3_h), lw=0.78, head=(4.0, 2.3))
 
-    ax.add_patch(FancyBboxPatch((0.366, 0.512), 0.260, 0.056, boxstyle="round,pad=0.0,rounding_size=0.006",
-                                facecolor=PAL["lav_xl"], edgecolor=BLK, lw=0.68, zorder=4.2))
-    _draw_probe_pulse(ax, 0.376, 0.520, 0.052, 0.040, zorder=4.5)
-    ax.text(0.528, 0.540, "PROBE_BG $\\to$ OMD $(\\theta_t, \\lambda_t)$", ha="center", va="center", fontsize=8.6, fontweight="bold", color=BLK, zorder=5)
-    # Clean bidirectional QUERY/REVIEW arrows in the clear gap between LLM prism and Probe bar
-    _arr(ax, (0.548, 0.598), (0.548, 0.569), lw=0.80, color=PAL["lav_dd"], head=(3.4, 2.0))
-    _arr(ax, (0.578, 0.569), (0.578, 0.598), lw=0.80, color=PAL["lav_dd"], head=(3.4, 2.0))
+    # =========================================================================
+    # MODULE II (Slate-Indigo family)
+    # =========================================================================
+    x2 = col_x[1] + card_pad
 
-    _shadow_card(ax, 0.352, 0.258, 0.288, 0.198, title="Anti-Hallucination Guard & Cache", accent=PAL["lav_xl"], title_fs=10.2, hdr_h=0.042)
-    _draw_3d_shield(ax, 0.386, 0.352, ry=0.040, fc_l=PAL["rose_l"], fc_r=PAL["rose_m"], check=True, zorder=4.6)
-    ax.text(0.386, 0.286, "Schema\nCheck", ha="center", va="center", fontsize=8.0, fontweight="bold", color=BLK, linespacing=1.06, zorder=5)
-    _arr(ax, (0.414, 0.344), (0.440, 0.344), lw=0.78, head=(3.4, 2.0))
-    _draw_3d_vault_cylinder(ax, 0.446, 0.278, 0.068, 0.118, label="SHA-256", fs=8.0, zorder=4.4)
-    ax.text(0.576, 0.336, "Verify packet hash\nInvalid $\\to$ ABSTAIN\n0-API replay_strict",
-            ha="center", va="center", fontsize=8.7, color=BLK, linespacing=1.22, zorder=5)
+    # M2-R1: Anonymous JSON Evidence Packet
+    _shadow_card(ax, x2, r1_y, cw, r1_h, title="Anonymous JSON Packet", accent=C2_HDR, lw=0.68, r=0.010, title_fs=10.0, hdr_h=0.038)
+    _draw_fine_json_doc(ax, x2 + 0.020, r1_y + 0.028, 0.056, 0.094, zorder=4.4)
+    ax.text(x2 + 0.168, r1_y + 0.076,
+            "GT-free · Zero scene names\nRegions $[\\mathrm{R001}\\dots\\mathrm{R016}]$\nContent hash SHA-256",
+            ha="center", va="center", fontsize=8.7, color=BLK, linespacing=1.36, zorder=5)
 
-    _arr(ax, (0.300, 0.355), (0.352, 0.855), rad=-0.07)
-    _arr(ax, (0.420, 0.785), (0.420, 0.742))
-    _arr(ax, (0.566, 0.785), (0.566, 0.742))
-    _arr(ax, (0.496, 0.498), (0.496, 0.456))
+    # M2-R2: Dual Engines & Online Policy Adaptation
+    _shadow_card(ax, x2, r2_y, cw, r2_h, title="Engines & Online Policy $\\pi_{\\theta,\\lambda}$", accent=C2_HDR, lw=0.68, r=0.010, title_fs=9.8, hdr_h=0.038)
+    _draw_3d_physics_block(ax, x2 + 0.018, r2_y + 0.075, 0.086, 0.056, title="Engine D (Phys.)", title_pos="top", fs=8.1, zorder=4.3)
+    _draw_3d_llm_prism(ax, x2 + 0.142, r2_y + 0.075, 0.096, 0.056, title="Engine E (LLM)", title_pos="top", fs=8.1, zorder=4.3)
+    # Clean probe/OMD strip at bottom of M2-R2
+    ax.add_patch(FancyBboxPatch((x2 + 0.014, r2_y + 0.010), cw - 0.028, 0.036, boxstyle="round,pad=0.0,rounding_size=0.005",
+                                facecolor=C2_HDR, edgecolor="#64748B", lw=0.48, zorder=4.2))
+    _draw_probe_pulse(ax, x2 + 0.022, r2_y + 0.015, 0.044, 0.026, zorder=4.5)
+    ax.text(x2 + 0.158, r2_y + 0.028, "PROBE_BG $\\to$ OMD $(\\theta_t,\\lambda_t)$",
+            ha="center", va="center", fontsize=8.3, fontweight="bold", color=BLK, zorder=5)
+    # Crisp bidirectional micro-arrows with visible stems between Engine E and Probe bar
+    _arr(ax, (x2 + 0.178, r2_y + 0.072), (x2 + 0.178, r2_y + 0.047), lw=0.72, color=C2_DK, head=(3.0, 1.8))
+    _arr(ax, (x2 + 0.204, r2_y + 0.047), (x2 + 0.204, r2_y + 0.072), lw=0.72, color=C2_DK, head=(3.0, 1.8))
 
-    # --- MODULE III ---
-    _shadow_card(ax, 0.694, 0.740, 0.282, 0.190, title="Budgeted Weight Controller", accent=PAL["teal_xl"], title_fs=10.2, hdr_h=0.042)
-    # Raised slightly so w^(T) sits comfortably inside card bottom margin
-    _draw_real_map_card(ax, 0.708, 0.774, 0.062, 0.106, assets["w_map"], CMAP_WEIGHT, vmin=0.5, vmax=1.5, caption="$w^{(T)}$", fs=8.2, cap_dy=0.007, zorder=4.3)
+    # M2-R3: Anti-Hallucination Guard & Cache
+    _shadow_card(ax, x2, r3_y, cw, r3_h, title="Validator & Replay Cache", accent=C2_HDR, lw=0.68, r=0.010, title_fs=10.0, hdr_h=0.038)
+    _draw_3d_shield(ax, x2 + 0.032, r3_y + 0.088, ry=0.033, fc_l=C2_LT, fc_r=C2_MID, check=True, zorder=4.6)
+    ax.text(x2 + 0.032, r3_y + 0.036, "Schema\nGuard", ha="center", va="center", fontsize=7.9, fontweight="bold", color=BLK, linespacing=1.08, zorder=5)
+    _arr(ax, (x2 + 0.056, r3_y + 0.082), (x2 + 0.079, r3_y + 0.082), lw=0.68, head=(3.2, 1.9))
+    _draw_fine_vault(ax, x2 + 0.084, r3_y + 0.026, 0.062, 0.104, label="SHA-256", fs=7.8, zorder=4.4)
+    ax.text(x2 + 0.204, r3_y + 0.076,
+            "Verify packet hash\nBad ref $\\to$ ABSTAIN\n0-API replay_strict",
+            ha="center", va="center", fontsize=8.4, color=BLK, linespacing=1.34, zorder=5)
+
+    _arr(ax, (cx_list[1], r1_y), (cx_list[1], r2_y + r2_h), lw=0.78, head=(4.0, 2.3))
+    _arr(ax, (cx_list[1], r2_y), (cx_list[1], r3_y + r3_h), lw=0.78, head=(4.0, 2.3))
+
+    # =========================================================================
+    # MODULE III (Sage-Teal family)
+    # =========================================================================
+    x3 = col_x[2] + card_pad
+
+    # M3-R1: Budgeted Weight Controller
+    _shadow_card(ax, x3, r1_y, cw, r1_h, title="Budgeted Weight Controller", accent=C3_HDR, lw=0.68, r=0.010, title_fs=10.0, hdr_h=0.038)
+    _draw_real_map_card(ax, x3 + 0.016, r1_y + 0.034, 0.058, 0.096, assets["w_map"], CMAP_WEIGHT, vmin=0.5, vmax=1.5, caption="$w^{(T)}$", fs=8.2, cap_dy=0.008, zorder=4.3)
+    # Sleek minimal budget bars in harmonious cool mineral tones
     bars_spec = [
-        (0.856, 0.38, PAL["blue_d"], "$M_- \\leq 0.015$"),
-        (0.816, 0.26, PAL["teal_d"], "$M_+ \\leq 0.008$"),
-        (0.776, 0.92, PAL["sand_d"], "$N_{\\mathrm{eff}} \\geq 0.96N$"),
+        (r1_y + 0.106, 0.36, C1_MID, "$M_- \\leq 0.015$"),
+        (r1_y + 0.066, 0.25, C3_MID, "$M_+ \\leq 0.008$"),
+        (r1_y + 0.026, 0.90, C2_MID, "$N_{\\mathrm{eff}} \\geq 0.96N$"),
     ]
     for by_b, frac_b, col_b, txt_b in bars_spec:
-        ax.text(0.784, by_b + 0.010, txt_b, ha="left", va="center", fontsize=8.4, color=BLK, zorder=5)
-        bx_bar, bw_bar = 0.892, 0.072
-        ax.add_patch(Rectangle((bx_bar, by_b + 0.002), bw_bar, 0.016, facecolor=PAL["slate_l"], edgecolor=BLK, lw=0.50, zorder=4.2))
-        ax.add_patch(Rectangle((bx_bar, by_b + 0.002), bw_bar * frac_b, 0.016, facecolor=col_b, edgecolor="none", zorder=4.3))
+        ax.text(x3 + 0.088, by_b + 0.010, txt_b, ha="left", va="center", fontsize=8.4, color=BLK, zorder=5)
+        bx_b, bw_b = x3 + 0.184, 0.068
+        ax.add_patch(FancyBboxPatch((bx_b, by_b + 0.003), bw_b, 0.014, boxstyle="round,pad=0.0,rounding_size=0.003",
+                                    facecolor="#F1F5F9", edgecolor="#64748B", lw=0.42, zorder=4.2))
+        ax.add_patch(FancyBboxPatch((bx_b, by_b + 0.003), bw_b * frac_b, 0.014, boxstyle="round,pad=0.0,rounding_size=0.003",
+                                    facecolor=col_b, edgecolor="none", zorder=4.3))
 
-    _shadow_card(ax, 0.694, 0.498, 0.282, 0.196, title="Pluggable Detector Refit", accent=PAL["teal_xl"], title_fs=10.2, hdr_h=0.042)
-    _draw_3d_detector_suite(ax, 0.706, 0.520, 0.118, 0.118, zorder=4.3)
-    ax.text(0.900, 0.580, "GRX · CRD · Auto-AD\nPDBSNet · GT-HAD\nTrust-Region $\\mathcal{L}_{\\mathrm{TR}}$",
-            ha="center", va="center", fontsize=8.8, color=BLK, linespacing=1.24, zorder=5)
+    # M3-R2: Pluggable Detector Refit
+    _shadow_card(ax, x3, r2_y, cw, r2_h, title="Pluggable Detector Refit", accent=C3_HDR, lw=0.68, r=0.010, title_fs=10.0, hdr_h=0.038)
+    _draw_fine_detector_suite(ax, x3 + 0.014, r2_y + 0.024, 0.108, 0.104, zorder=4.3)
+    ax.text(x3 + 0.194, r2_y + 0.076,
+            "GRX · CRD · Auto-AD\nPDBSNet · GT-HAD\nTrust-Region $\\mathcal{L}_{\\mathrm{TR}}$",
+            ha="center", va="center", fontsize=8.6, color=BLK, linespacing=1.34, zorder=5)
 
-    _shadow_card(ax, 0.694, 0.258, 0.282, 0.198, title="4-Layer Gate & Thm. 1 / Prop. 2", accent=PAL["teal_xl"], title_fs=9.8, hdr_h=0.042)
+    # M3-R3: 4-Layer Safeguard Gate & Certified Output
+    _shadow_card(ax, x3, r3_y, cw, r3_h, title="4-Layer Gate & Certification", accent=C3_HDR, lw=0.68, r=0.010, title_fs=10.0, hdr_h=0.038)
     gates = [
-        (0.369, PAL["blue_xl"], "G1: Drift $\\delta_A \\leq 0.25$ (Thm. 1)"),
-        (0.335, PAL["teal_xl"], "G2: Utility $\\Delta J \\geq 10^{-3}$"),
-        (0.301, PAL["sand_xl"], "G3: Paired $S_B \\succ S_C$"),
-        (0.267, PAL["teal_l"], "G4: Prop. 2 Rank Proj."),
+        (r3_y + 0.114, C1_MID, C1_HDR, "G1: Drift $\\delta_A\\leq 0.25$ (Thm. 1)"),
+        (r3_y + 0.082, C2_MID, C2_HDR, "G2: Utility $\\Delta J\\geq 10^{-3}$"),
+        (r3_y + 0.050, C3_MID, C3_HDR, "G3: Paired $S_B \\succ S_C$"),
+        (r3_y + 0.018, C3_DK,  C3_LT,  "G4: Prop. 2 Rank Proj."),
     ]
-    for gy_g, fc_g, txt_g in gates:
-        ax.add_patch(FancyBboxPatch((0.705, gy_g), 0.172, 0.028, boxstyle="round,pad=0.0,rounding_size=0.004",
-                                    facecolor=fc_g, edgecolor=BLK, lw=0.55, zorder=4.3))
-        ax.text(0.791, gy_g + 0.014, txt_g, ha="center", va="center", fontsize=8.1, fontweight="bold", color=BLK, zorder=5)
-    # Raised slightly so Certified S* sits cleanly inside card bottom margin
-    _draw_real_map_card(ax, 0.892, 0.296, 0.070, 0.106, assets["s_psr"], CMAP_SCORE, caption="Certified $S^*$", fs=8.0, cap_dy=0.008, zorder=4.3)
+    for gy_g, bar_c, bg_c, txt_g in gates:
+        ax.add_patch(FancyBboxPatch((x3 + 0.012, gy_g), 0.164, 0.025, boxstyle="round,pad=0.0,rounding_size=0.004",
+                                    facecolor=bg_c, edgecolor="#94A3B8", lw=0.42, zorder=4.3))
+        # Delicate colored left accent stripe
+        ax.add_patch(Rectangle((x3 + 0.012, gy_g), 0.0045, 0.025, facecolor=bar_c, edgecolor="none", zorder=4.4))
+        ax.text(x3 + 0.097, gy_g + 0.0125, txt_g, ha="center", va="center", fontsize=7.9, fontweight="bold", color=BLK, zorder=5)
+    _draw_real_map_card(ax, x3 + 0.188, r3_y + 0.036, 0.064, 0.098, assets["s_psr"], CMAP_SCORE, caption="Certified $S^*$", fs=8.0, cap_dy=0.008, zorder=4.3)
 
-    _arr(ax, (0.640, 0.355), (0.694, 0.835), rad=-0.07)
-    _arr(ax, (0.835, 0.740), (0.835, 0.694))
-    _arr(ax, (0.835, 0.498), (0.835, 0.456))
+    _arr(ax, (cx_list[2], r1_y), (cx_list[2], r2_y + r2_h), lw=0.78, head=(4.0, 2.3))
+    _arr(ax, (cx_list[2], r2_y), (cx_list[2], r3_y + r3_h), lw=0.78, head=(4.0, 2.3))
 
-    # Outer Loop & Firewall
-    ax.plot([0.694, 0.666, 0.666, 0.161], [0.355, 0.355, 0.190, 0.190], color=BLK, lw=0.95, zorder=4)
-    _arr(ax, (0.161, 0.190), (0.161, 0.258), lw=0.95)
+    # =========================================================================
+    # CLEAN ORTHOGONAL INTER-MODULE CONNECTORS (zero awkward diagonal slashes!)
+    # =========================================================================
+    # Mod I (Row 3 right) -> crisp Z-path in wide gap x=0.328 -> Mod II (Row 1 left)
+    _ortho_arrow(ax, [(x1 + cw, r3_y + r3_h * 0.50), (0.328, r3_y + r3_h * 0.50),
+                      (0.328, r1_y + r1_h * 0.50), (x2, r1_y + r1_h * 0.50)], lw=0.82)
+    # Mod II (Row 3 right) -> crisp Z-path in wide gap x=0.672 -> Mod III (Row 1 left)
+    _ortho_arrow(ax, [(x2 + cw, r3_y + r3_h * 0.50), (0.672, r3_y + r3_h * 0.50),
+                      (0.672, r1_y + r1_h * 0.50), (x3, r1_y + r1_h * 0.50)], lw=0.82)
+
+    # Outer Accepted Refinement Loop (cleanly joins Module III frame -> Module I frame)
+    _ortho_arrow(ax, [(cx_list[2] - 0.048, 0.242), (cx_list[2] - 0.048, 0.198),
+                      (cx_list[0], 0.198), (cx_list[0], 0.242)], lw=0.84, color=C3_DK)
     ax.text(
-        0.415, 0.190, "Accepted Outer Iteration ($t \\leftarrow t+1$)",
-        ha="center", va="center", fontsize=9.8, fontweight="bold", color=BLK,
-        bbox=dict(boxstyle="round,pad=0.14", fc="#FFFFFF", ec=BLK, lw=0.72), zorder=6.5,
+        0.476, 0.198, "Accepted Outer Iteration ($t \\leftarrow t+1$): Feed Purified $(w_{t+1}, S_{t+1})$",
+        ha="center", va="center", fontsize=9.4, fontweight="bold", color=BLK,
+        bbox=dict(boxstyle="round,pad=0.16", fc="#FFFFFF", ec=C3_DK, lw=0.68), zorder=6.5,
     )
 
-    ax.plot([0.008, 0.992], [0.138, 0.138], color=PAL["rose_dd"], lw=0.95, ls="--", zorder=4)
+    # =========================================================================
+    # ZERO-LEAKAGE FIREWALL & OFFLINE EVALUATION SUITE (Clean Neutral Slate)
+    # =========================================================================
+    ax.plot([0.008, 0.992], [0.148, 0.148], color=C_FIRE, lw=0.90, ls="--", zorder=4)
     ax.text(
-        0.500, 0.138, "Zero-Leakage Firewall  (Ground Truth Strictly Isolated Offline)",
-        ha="center", va="center", fontsize=9.6, fontweight="bold", color=BLK,
-        bbox=dict(boxstyle="round,pad=0.15", fc=PAL["rose_xl"], ec=BLK, lw=0.75), zorder=6.5,
+        0.500, 0.148, "Zero-Leakage Firewall  (Ground Truth Isolated Offline)",
+        ha="center", va="center", fontsize=9.4, fontweight="bold", color=BLK,
+        bbox=dict(boxstyle="round,pad=0.16", fc="#FDF4F3", ec=C_FIRE, lw=0.72), zorder=6.5,
     )
 
-    _shadow_card(ax, 0.008, 0.014, 0.984, 0.094, fc="none", lw=0.82, r=0.010, shadow=False, zorder=1.0)
-    _shadow_card(ax, 0.024, 0.028, 0.288, 0.066, fc="#FFFFFF", lw=0.75, r=0.007, shadow=True, zorder=3.0)
-    _draw_real_map_card(ax, 0.036, 0.038, 0.032, 0.046, assets["gt"], "gray", zorder=4.2)
-    ax.text(0.190, 0.061, "Offline GT & SHA-256 Manifest", ha="center", va="center", fontsize=9.8, fontweight="bold", color=BLK, zorder=5)
+    _shadow_card(ax, 0.008, 0.016, 0.984, 0.100, fc="none", lw=0.72, r=0.010, shadow=False, zorder=1.0)
+    off_specs = [
+        (0.024, "Offline GT & SHA-256 Manifest"),
+        (0.356, "Frozen 3D-ROC & Low-FPR Suite"),
+        (0.688, "Bootstrap CI & RQ4 Safety Audit"),
+    ]
+    for ox, otxt in off_specs:
+        _shadow_card(ax, ox, 0.032, 0.288, 0.068, fc=C_OFF_HDR, lw=0.65, r=0.007, shadow=True, zorder=3.0)
+        ax.text(ox + 0.164, 0.066, otxt, ha="center", va="center", fontsize=9.6, fontweight="bold", color=BLK, zorder=5)
 
-    _shadow_card(ax, 0.356, 0.028, 0.288, 0.066, fc="#FFFFFF", lw=0.75, r=0.007, shadow=True, zorder=3.0)
-    _draw_mini_roc(ax, 0.368, 0.038, 0.036, 0.046, zorder=4.2)
-    ax.text(0.522, 0.061, "Frozen 3D-ROC & Low-FPR Suite", ha="center", va="center", fontsize=9.8, fontweight="bold", color=BLK, zorder=5)
+    _draw_real_map_card(ax, 0.038, 0.043, 0.030, 0.046, assets["gt"], "gray", zorder=4.2)
+    _draw_mini_roc(ax, 0.370, 0.043, 0.034, 0.046, zorder=4.2)
+    _draw_3d_shield(ax, 0.714, 0.066, ry=0.023, fc_l=C1_LT, fc_r=C1_MID, check=True, zorder=4.5)
 
-    _shadow_card(ax, 0.688, 0.028, 0.288, 0.066, fc="#FFFFFF", lw=0.75, r=0.007, shadow=True, zorder=3.0)
-    _draw_3d_shield(ax, 0.714, 0.061, ry=0.024, fc_l=PAL["blue_l"], fc_r=PAL["blue_m"], check=True, zorder=4.5)
-    ax.text(0.852, 0.061, "Bootstrap CI & RQ4 Safety Audit", ha="center", va="center", fontsize=9.8, fontweight="bold", color=BLK, zorder=5)
-
-    _arr(ax, (0.835, 0.258), (0.835, 0.094), ls=":")
-    _arr(ax, (0.312, 0.061), (0.356, 0.061))
-    _arr(ax, (0.644, 0.061), (0.688, 0.061))
+    _arr(ax, (cx_list[2] + 0.048, r3_y), (cx_list[2] + 0.048, 0.100), lw=0.80, ls=":", head=(4.0, 2.3))
+    _arr(ax, (0.312, 0.066), (0.356, 0.066), lw=0.78, head=(4.0, 2.3))
+    _arr(ax, (0.644, 0.066), (0.688, 0.066), lw=0.78, head=(4.0, 2.3))
 
     fig.tight_layout(pad=0.10)
     fig.savefig(FIG_DIR / "fig_architecture.pdf", bbox_inches="tight")

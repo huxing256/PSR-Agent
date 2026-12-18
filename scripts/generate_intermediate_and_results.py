@@ -293,7 +293,7 @@ def generate_fig_expanded_maps() -> None:
         "PSR-Agent (E)",
     ]
 
-    fig, axes = plt.subplots(len(scenes), 8, figsize=(14.0, 10.2))
+    fig, axes = plt.subplots(len(scenes), 8, figsize=(14.4, 10.6))
     for r_idx, sid in enumerate(scenes):
         sc = load_scene_for_inference(sid, MANIFEST, REPO_ROOT)
         gt = load_gt_for_evaluation(sid, MANIFEST, REPO_ROOT)
@@ -324,15 +324,15 @@ def generate_fig_expanded_maps() -> None:
                 ax.imshow(img, cmap="inferno", vmin=0.0, vmax=1.0)
             ax.set_xticks([]); ax.set_yticks([])
             if r_idx == 0:
-                ax.set_title(col_titles[c_idx], fontsize=8.5, fontweight="bold")
+                ax.set_title(col_titles[c_idx], fontsize=15.0, fontweight="bold", pad=6)
             if c_idx == 0:
-                ax.set_ylabel(sid.replace("abu-", "ABU-"), fontsize=8.5, fontweight="bold")
+                ax.set_ylabel(sid.replace("abu-", "ABU-"), fontsize=14.0, fontweight="bold", labelpad=6)
 
-    fig.tight_layout(w_pad=0.35, h_pad=0.35)
-    fig.savefig(FIG_DIR / "fig_expanded_maps.pdf", bbox_inches="tight")
-    fig.savefig(FIG_DIR / "fig_expanded_maps.png", bbox_inches="tight")
+    fig.subplots_adjust(left=0.04, right=0.995, top=0.95, bottom=0.01, wspace=0.04, hspace=0.05)
+    fig.savefig(FIG_DIR / "fig_expanded_maps.pdf", bbox_inches="tight", pad_inches=0.06)
+    fig.savefig(FIG_DIR / "fig_expanded_maps.png", bbox_inches="tight", pad_inches=0.06)
     plt.close(fig)
-    print("Saved fig_expanded_maps.pdf/.png")
+    print("Saved enlarged crisp fig_expanded_maps.pdf/.png")
 
 
 def generate_fig_separability_and_pareto() -> None:

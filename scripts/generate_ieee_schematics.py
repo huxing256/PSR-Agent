@@ -720,142 +720,135 @@ def _draw_3d_detector_suite(ax, x: float, y: float, w: float, h: float, zorder: 
 
 
 # =============================================================================
-# FIGURE 1: Prestigious IEEE TIP Working Principle Diagram
+# FIGURE 1: Concise, Spacious Two-Panel IEEE TIP Motivation & Principle Figure
 # =============================================================================
 def build_fig_principle(assets: Dict[str, np.ndarray]) -> None:
-    fig, ax = plt.subplots(figsize=(11.2, 5.25))
+    """Concise 3-step contrast with generous white separation between (a) and (b)."""
+    fig, ax = plt.subplots(figsize=(11.2, 4.85))
     ax.set_xlim(0, 1)
     ax.set_ylim(0, 1)
     ax.axis("off")
 
-    # PANEL (a): Blind Iterative Refinement (IRW-GRX)
-    _shadow_card(ax, 0.008, 0.590, 0.984, 0.388, fc="none", lw=0.88, ls="--", r=0.012, shadow=False, zorder=1.0)
-    _floating_badge(ax, 0.024, 0.978, "(a) Blind Iterative Refinement (IRW-GRX): Self-Feedback Collapse",
+    # =========================================================================
+    # PANEL (a): Blind Iterative Refinement (IRW-GRX) — 3 concise visual stages
+    # =========================================================================
+    _shadow_card(ax, 0.008, 0.590, 0.984, 0.375, fc="none", lw=0.88, ls="--", r=0.012, shadow=False, zorder=1.0)
+    _floating_badge(ax, 0.024, 0.965, "(a) Blind Iterative Refinement (IRW-GRX): Self-Feedback Collapse",
                     fc=PAL["rose_xl"], fs=11.0, pad=0.18, zorder=7.0)
 
-    _draw_real_3d_hsi_cube(ax, 0.029, 0.708, 0.082, 0.175, assets["rgb"], label_dims=True, fs=8.8, zorder=4.0)
-    ax.text(0.068, 0.656, "HSI Cube $X$", ha="center", va="center", fontsize=9.8, fontweight="bold", color=BLK, zorder=5)
-
-    _shadow_card(ax, 0.132, 0.642, 0.192, 0.296, title="Initial Scores $S_0$", accent=PAL["blue_xl"], title_fs=10.6, hdr_h=0.048)
-    _draw_real_map_card(ax, 0.143, 0.706, 0.070, 0.142, assets["s0"], CMAP_SCORE, caption="GRX $S_0$", fs=8.4)
+    # Stage A1: Real 3D Cube + Initial Score Map S_0 + 3D Bars
+    _shadow_card(ax, 0.022, 0.642, 0.305, 0.285, title="1. Initial Scores $S_0$ (Mixed Upper Tail)", accent=PAL["blue_xl"], title_fs=10.4, hdr_h=0.048)
+    _draw_real_3d_hsi_cube(ax, 0.036, 0.700, 0.084, 0.165, assets["rgb"], label_dims=True, fs=8.4, zorder=4.2)
+    _draw_real_map_card(ax, 0.132, 0.706, 0.072, 0.145, assets["s0"], CMAP_SCORE, caption="GRX $S_0$", fs=8.5)
     _draw_3d_bar_prisms(
-        ax, 0.223, 0.706, 0.090, 0.155,
+        ax, 0.218, 0.706, 0.096, 0.152,
         [0.74, 0.80, 0.18],
         [(PAL["teal_m"], PAL["teal_l"], PAL["teal_d"]),
          (PAL["rose_m"], PAL["rose_l"], PAL["rose_d"]),
          (PAL["blue_m"], PAL["blue_l"], PAL["blue_d"])],
-        ["Tgt", "Roof", "BG"], fs=8.4,
+        ["Tgt", "Roof", "BG"], fs=8.5,
     )
 
-    _shadow_card(ax, 0.352, 0.642, 0.168, 0.296, title="Blind Tail Cutoff", accent=PAL["rose_xl"], title_fs=10.6, hdr_h=0.048)
+    # Stage A2: Blind Tail Cutoff
+    _shadow_card(ax, 0.365, 0.642, 0.238, 0.285, title="2. Blind Score-Only Cutoff", accent=PAL["rose_xl"], title_fs=10.4, hdr_h=0.048)
     tx = np.linspace(0, 1, 50)
     ty = np.exp(-3.2 * tx) * (0.2 + 2.8 * tx)
     ty = ty / ty.max()
-    gx, gy, gw, gh = 0.366, 0.752, 0.140, 0.112
-    ax.add_patch(Rectangle((gx, gy), gw, gh, facecolor="#FFFFFF", edgecolor=BLK, lw=0.65, zorder=4))
+    gx, gy, gw, gh = 0.386, 0.746, 0.196, 0.112
+    ax.add_patch(Rectangle((gx, gy), gw, gh, facecolor="#FFFFFF", edgecolor=BLK, lw=0.68, zorder=4))
     xs = gx + (0.04 + 0.92 * tx) * gw
     ys = gy + (0.10 + 0.78 * ty) * gh
     ax.fill_between(xs, gy + 0.10 * gh, ys, where=(tx < 0.66), color=PAL["blue_l"], alpha=0.85, zorder=4.1)
-    ax.fill_between(xs, gy + 0.10 * gh, ys, where=(tx >= 0.66), color=PAL["rose_d"], alpha=0.80, zorder=4.2)
+    ax.fill_between(xs, gy + 0.10 * gh, ys, where=(tx >= 0.66), color=PAL["rose_d"], alpha=0.82, zorder=4.2)
     ax.plot(xs, ys, color=BLK, lw=0.95, zorder=4.4)
-    ax.plot([gx + 0.65 * gw, gx + 0.65 * gw], [gy + 0.06 * gh, gy + 0.92 * gh], color=PAL["rose_dd"], lw=0.85, ls="--", zorder=4.5)
-    ax.text(gx + 0.81 * gw, gy + 0.68 * gh, "Top 1%", ha="center", va="center", fontsize=8.0, fontweight="bold", color=PAL["rose_dd"], zorder=4.8)
-    ax.text(0.436, 0.692, "Blindly penalizes both:\n$w_{\\mathrm{Tgt}}\\downarrow$  &  $w_{\\mathrm{Roof}}\\downarrow$",
-            ha="center", va="center", fontsize=9.2, color=BLK, linespacing=1.22, zorder=5)
+    ax.plot([gx + 0.65 * gw, gx + 0.65 * gw], [gy + 0.06 * gh, gy + 0.92 * gh], color=PAL["rose_dd"], lw=0.88, ls="--", zorder=4.5)
+    ax.text(gx + 0.81 * gw, gy + 0.68 * gh, "Top 1%", ha="center", va="center", fontsize=8.6, fontweight="bold", color=PAL["rose_dd"], zorder=4.8)
+    ax.text(0.484, 0.688, "Penalizes both: $w_{\\mathrm{Tgt}}\\downarrow$ & $w_{\\mathrm{Roof}}\\downarrow$",
+            ha="center", va="center", fontsize=9.4, fontweight="bold", color=BLK, zorder=5)
 
-    _shadow_card(ax, 0.548, 0.642, 0.210, 0.296, title="Prop. 1 Self-Amplification", accent=PAL["rose_xl"], title_fs=10.6, hdr_h=0.048)
+    # Stage A3: Self-Amplification & Collapse
+    _shadow_card(ax, 0.642, 0.642, 0.334, 0.285, title="3. Prop. 1 Amplification & Collapse", accent=PAL["rose_xl"], title_fs=10.4, hdr_h=0.048)
     _draw_3d_bar_prisms(
-        ax, 0.558, 0.706, 0.104, 0.155,
-        [0.36, 0.98, 0.07],
+        ax, 0.656, 0.706, 0.106, 0.148,
+        [0.34, 0.98, 0.07],
         [(PAL["teal_m"], PAL["teal_l"], PAL["teal_d"]),
          (PAL["rose_d"], PAL["rose_m"], PAL["rose_dd"]),
          (PAL["blue_m"], PAL["blue_l"], PAL["blue_d"])],
-        ["Tgt", "Roof!", "BG"], fs=8.4, alert_idx=1, alert_txt="2.7–7.5×↑",
+        ["Tgt", "Roof!", "BG"], fs=8.5, alert_idx=1, alert_txt="2.7–7.5×↑",
     )
-    _draw_real_map_card(ax, 0.676, 0.706, 0.070, 0.142, assets["s_irw"], CMAP_SCORE, caption="IRW-GRX", fs=8.4)
+    _draw_real_map_card(ax, 0.778, 0.706, 0.072, 0.145, assets["s_irw"], CMAP_SCORE, caption="IRW-GRX", fs=8.4)
+    _draw_mini_roc(ax, 0.864, 0.752, 0.098, 0.100)
+    ax.text(0.913, 0.696, "12/15 degraded\nWorst: $-0.343$", ha="center", va="center", fontsize=8.6, fontweight="bold", color=PAL["rose_dd"], linespacing=1.18, zorder=5)
 
-    _shadow_card(ax, 0.786, 0.642, 0.190, 0.296, title="Low-FPR Collapse", accent=PAL["rose_xl"], title_fs=10.6, hdr_h=0.048)
-    _draw_mini_roc(ax, 0.802, 0.752, 0.158, 0.118)
-    ax.text(0.881, 0.692, "12/15 scenes degraded\nWorst $\\Delta\\mathrm{pAUC}_{0.01}$: $-0.343$",
-            ha="center", va="center", fontsize=9.0, fontweight="bold", color=BLK, linespacing=1.22, zorder=5)
+    _arr(ax, (0.327, 0.782), (0.365, 0.782))
+    _arr(ax, (0.603, 0.782), (0.642, 0.782))
+    _arr(ax, (0.760, 0.642), (0.484, 0.642), rad=-0.14, ls="--", color=PAL["rose_dd"],
+         label="Unchecked Positive Feedback ($\\partial s_i / \\partial \\log w_i \\leq 0$)", lpos=(0.622, 0.606), fs=9.2)
 
-    _arr(ax, (0.112, 0.790), (0.132, 0.790))
-    _arr(ax, (0.324, 0.790), (0.352, 0.790))
-    _arr(ax, (0.520, 0.790), (0.548, 0.790))
-    _arr(ax, (0.758, 0.790), (0.786, 0.790))
-    _arr(ax, (0.653, 0.642), (0.436, 0.642), rad=-0.16, ls="--", color=PAL["rose_dd"],
-         label="Unchecked Feedback ($\\partial s_i / \\partial \\log w_i \\leq 0$)", lpos=(0.545, 0.606), fs=9.2)
+    # =========================================================================
+    # GENEROUS WHITE SEPARATION GAP (y = 0.490 .. 0.590) -> unmistakable split!
+    # =========================================================================
 
-    # PANEL (b): Proposed PSR-Agent
-    _shadow_card(ax, 0.008, 0.015, 0.984, 0.540, fc="none", lw=0.92, ls="-", r=0.012, shadow=False, zorder=1.0)
-    _floating_badge(ax, 0.024, 0.555, "(b) Proposed PSR-Agent: Physics-Guided Agentic Reasoning & Safeguarded Refinement",
+    # =========================================================================
+    # PANEL (b): Proposed PSR-Agent — 3 concise visual stages
+    # =========================================================================
+    _shadow_card(ax, 0.008, 0.020, 0.984, 0.458, fc="none", lw=0.92, ls="-", r=0.012, shadow=False, zorder=1.0)
+    _floating_badge(ax, 0.024, 0.478, "(b) Proposed PSR-Agent: Physics-Guided Adaptive & Safeguarded Loop",
                     fc=PAL["teal_xl"], fs=11.0, pad=0.18, zorder=7.0)
 
-    _shadow_card(ax, 0.020, 0.220, 0.172, 0.296, title="1. Multi-Scale Propose", accent=PAL["blue_xl"], title_fs=10.4, hdr_h=0.048)
-    _draw_3d_feature_pyramid(ax, 0.027, 0.282, 0.078, 0.168)
-    _draw_3d_radar_rings(ax, 0.148, 0.362, ry=0.056, tilt=0.72)
-    ax.text(0.106, 0.246, "Rank-tail $R_1\\dots R_K$", ha="center", va="center", fontsize=9.2, fontweight="bold", color=BLK, zorder=5)
+    # Stage B1: Multi-Scale Propose + Material vs Gain Evidence
+    _shadow_card(ax, 0.022, 0.125, 0.305, 0.308, title="1. Multi-Scale Proposal & Physical Evidence", accent=PAL["blue_xl"], title_fs=10.2, hdr_h=0.048)
+    _draw_3d_feature_pyramid(ax, 0.032, 0.196, 0.080, 0.168)
+    _draw_mini_spectrum(ax, 0.126, 0.218, 0.088, 0.140, is_target=True)
+    _draw_mini_spectrum(ax, 0.226, 0.218, 0.088, 0.140, is_target=False)
+    ax.text(0.170, 0.188, "Material ($E^{\\mathrm{mat}}\\uparrow$)", ha="center", va="center", fontsize=8.4, fontweight="bold", color=PAL["teal_dd"], zorder=5)
+    ax.text(0.270, 0.188, "Gain-only ($\\eta\\downarrow$)", ha="center", va="center", fontsize=8.4, fontweight="bold", color=PAL["rose_dd"], zorder=5)
+    ax.text(0.174, 0.148, "Rank-tail $R_1\\dots R_{N_c}$ · 3 BG Rings · 2D FFT · Aux. CRD", ha="center", va="center", fontsize=8.5, color=BLK, zorder=5)
 
-    _shadow_card(ax, 0.212, 0.220, 0.178, 0.296, title="2. Physical Evidence", accent=PAL["teal_xl"], title_fs=10.4, hdr_h=0.048)
-    _draw_mini_spectrum(ax, 0.223, 0.300, 0.072, 0.142, is_target=True)
-    _draw_mini_spectrum(ax, 0.307, 0.300, 0.072, 0.142, is_target=False)
-    ax.text(0.259, 0.272, "Material ($E^{\\mathrm{mat}}\\uparrow$)", ha="center", va="center", fontsize=8.4, fontweight="bold", color=PAL["teal_dd"], zorder=5)
-    ax.text(0.343, 0.272, "Gain-only ($\\eta\\downarrow$)", ha="center", va="center", fontsize=8.4, fontweight="bold", color=PAL["rose_dd"], zorder=5)
-    ax.text(0.301, 0.238, "Edge · 2D FFT · Aux. CRD", ha="center", va="center", fontsize=8.6, color=BLK, zorder=5)
-
-    _shadow_card(ax, 0.410, 0.220, 0.182, 0.296, title="3. Adaptive Policy $\\pi_{\\theta,\\lambda}$", accent=PAL["lav_xl"], title_fs=10.2, hdr_h=0.048)
-    _draw_3d_llm_prism(ax, 0.420, 0.312, 0.094, 0.140, title="", zorder=4.2)
+    # Stage B2: Online Adaptive Policy + 4-Layer Safeguard Gate
+    _shadow_card(ax, 0.362, 0.125, 0.328, 0.308, title="2. Online Policy $\\pi_{\\theta,\\lambda}$ & Safeguard Gate", accent=PAL["lav_xl"], title_fs=10.2, hdr_h=0.048)
+    _draw_3d_llm_prism(ax, 0.376, 0.236, 0.096, 0.130, title="", zorder=4.2)
     chips = [
-        (0.414, PAL["teal_l"], "TGT $w\\downarrow$"),
-        (0.362, PAL["blue_l"], "BG  $w\\uparrow$"),
-        (0.310, PAL["sand_l"], "ART $=1$"),
+        (0.328, PAL["teal_l"], "TGT $w\\downarrow$"),
+        (0.282, PAL["blue_l"], "BG  $w\\uparrow$"),
+        (0.236, PAL["sand_l"], "ART $=1$"),
     ]
     for cy_c, fc_c, txt_c in chips:
-        ax.add_patch(FancyBboxPatch((0.520, cy_c), 0.064, 0.040, boxstyle="round,pad=0.0,rounding_size=0.005",
+        ax.add_patch(FancyBboxPatch((0.482, cy_c), 0.062, 0.036, boxstyle="round,pad=0.0,rounding_size=0.005",
                                     facecolor=fc_c, edgecolor=BLK, lw=0.62, zorder=4.6))
-        ax.text(0.552, cy_c + 0.020, txt_c, ha="center", va="center", fontsize=8.0, fontweight="bold", color=BLK, zorder=5.0)
-    ax.text(0.501, 0.248, "Primal-Dual OMD · Guard", ha="center", va="center", fontsize=8.8, fontweight="bold", color=BLK, zorder=5)
+        ax.text(0.513, cy_c + 0.018, txt_c, ha="center", va="center", fontsize=7.9, fontweight="bold", color=BLK, zorder=5.0)
+    _draw_mini_gauge(ax, 0.594, 0.278, ry=0.064, val_frac=0.56, label="$\\delta_A \\leq 0.25$", fs=8.2)
+    _draw_3d_shield(ax, 0.656, 0.304, ry=0.048, fc_l=PAL["teal_l"], fc_r=PAL["teal_m"], check=True)
+    ax.text(0.656, 0.236, "Rollback", ha="center", va="center", fontsize=8.1, fontweight="bold", color=BLK, zorder=5)
+    # Compact probe + feedback bar inside bottom of Stage B2
+    ax.add_patch(FancyBboxPatch((0.376, 0.142), 0.300, 0.056, boxstyle="round,pad=0.0,rounding_size=0.006",
+                                facecolor=PAL["lav_xl"], edgecolor=BLK, lw=0.62, zorder=4.2))
+    _draw_probe_pulse(ax, 0.386, 0.150, 0.048, 0.040, zorder=4.5)
+    ax.text(0.556, 0.170, "Probe & Shadow Feedback $\\to$ OMD $(\\theta_t, \\lambda_t)$", ha="center", va="center", fontsize=8.6, fontweight="bold", color=BLK, zorder=5)
 
-    _shadow_card(ax, 0.612, 0.220, 0.172, 0.296, title="4. Safeguarded Gate", accent=PAL["sand_xl"], title_fs=10.4, hdr_h=0.048)
-    _draw_mini_gauge(ax, 0.658, 0.365, ry=0.066, val_frac=0.58, label="$\\delta_A \\leq 0.25$", fs=8.3)
-    _draw_3d_shield(ax, 0.742, 0.390, ry=0.052, fc_l=PAL["teal_l"], fc_r=PAL["teal_m"], check=True)
-    ax.text(0.742, 0.318, "Rollback", ha="center", va="center", fontsize=8.4, fontweight="bold", color=BLK, zorder=5)
-    ax.add_patch(FancyBboxPatch((0.624, 0.236), 0.148, 0.052, boxstyle="round,pad=0.0,rounding_size=0.006",
-                                facecolor=PAL["teal_xl"], edgecolor=BLK, lw=0.60, zorder=4.2))
-    ax.text(0.698, 0.262, "Utility $\\Delta J$ · Paired $S_B \\succ S_C$", ha="center", va="center", fontsize=8.5, fontweight="bold", color=BLK, zorder=5)
-
-    _shadow_card(ax, 0.804, 0.220, 0.176, 0.296, title="5. Certified Output", accent=PAL["teal_xl"], title_fs=10.4, hdr_h=0.048)
-    _draw_real_map_card(ax, 0.814, 0.308, 0.064, 0.136, assets["s_psr"], CMAP_SCORE, caption="PSR Map", fs=8.2)
+    # Stage B3: Certified Purified Output
+    _shadow_card(ax, 0.725, 0.125, 0.251, 0.308, title="3. Certified Purified Output", accent=PAL["teal_xl"], title_fs=10.2, hdr_h=0.048)
+    _draw_real_map_card(ax, 0.742, 0.220, 0.082, 0.150, assets["s_psr"], CMAP_SCORE, caption="PSR Map", fs=8.5)
     _draw_3d_bar_prisms(
-        ax, 0.886, 0.308, 0.084, 0.142,
+        ax, 0.844, 0.220, 0.114, 0.154,
         [0.94, 0.20, 0.07],
         [(PAL["teal_d"], PAL["teal_m"], PAL["teal_dd"]),
          (PAL["rose_l"], PAL["rose_xl"], PAL["rose_m"]),
          (PAL["blue_l"], PAL["blue_xl"], PAL["blue_m"])],
-        ["Tgt", "Roof", "BG"], fs=8.0,
+        ["Tgt", "Roof", "BG"], fs=8.5,
     )
-    ax.text(0.892, 0.244, "Prop. 2: $\\geq 90\\%$ $\\mathrm{pAUC}_\\beta$", ha="center", va="center", fontsize=8.8, fontweight="bold", color=PAL["teal_dd"], zorder=5)
+    ax.text(0.850, 0.152, "Prop. 2: $\\geq 90\\%$ $\\mathrm{pAUC}_\\beta$ ($149\\times$ safer)", ha="center", va="center", fontsize=8.8, fontweight="bold", color=PAL["teal_dd"], zorder=5)
 
-    _arr(ax, (0.192, 0.365), (0.212, 0.365))
-    _arr(ax, (0.390, 0.365), (0.410, 0.365))
-    _arr(ax, (0.592, 0.365), (0.612, 0.365))
-    _arr(ax, (0.784, 0.365), (0.804, 0.365))
+    _arr(ax, (0.327, 0.280), (0.362, 0.280))
+    _arr(ax, (0.690, 0.280), (0.725, 0.280))
 
-    # Widened Counterfactual Probe box so text sits comfortably with clean padding
-    _shadow_card(ax, 0.326, 0.094, 0.352, 0.080, fc="#FFFFFF", lw=0.80, r=0.010, zorder=3.0)
-    _draw_probe_pulse(ax, 0.338, 0.107, 0.060, 0.054, zorder=4.2)
-    ax.text(0.538, 0.150, "Counterfactual Probe (PROBE_BACKGROUND)", ha="center", va="center", fontsize=9.3, fontweight="bold", color=BLK, zorder=5)
-    ax.text(0.538, 0.116, "Perturb $w + 0.25\\mathbf{1}_{C_R}$ $\\to$ measure $(\\Delta U, \\delta_A, \\delta_\\mu)$",
-            ha="center", va="center", fontsize=8.8, color=BLK, zorder=5)
-    _arr(ax, (0.465, 0.220), (0.465, 0.174), color=PAL["lav_dd"], label="QUERY", lpos=(0.422, 0.197), fs=8.8)
-    _arr(ax, (0.538, 0.174), (0.538, 0.220), color=PAL["lav_dd"], label="Probe Telemetry", lpos=(0.604, 0.197), fs=8.8)
-
-    ax.plot([0.698, 0.698, 0.106], [0.220, 0.048, 0.048], color=BLK, lw=0.95, zorder=4)
-    _arr(ax, (0.106, 0.048), (0.106, 0.220), lw=0.95)
+    # Clean bottom outer feedback loop
+    ax.plot([0.594, 0.594, 0.174], [0.125, 0.056, 0.056], color=BLK, lw=0.95, zorder=4)
+    _arr(ax, (0.174, 0.056), (0.174, 0.125), lw=0.95)
     ax.text(
-        0.405, 0.048,
-        "Accepted Outer Refinement Loop ($t = 1\\dots T_{\\max}$): Feed Purified $(w_{t+1}, S_{t+1})$",
-        ha="center", va="center", fontsize=9.8, fontweight="bold", color=BLK,
+        0.384, 0.056,
+        "Accepted Outer Loop ($t = 1\\dots T_{\\max}$): Feed Purified $(w_{t+1}, S_{t+1})$",
+        ha="center", va="center", fontsize=9.6, fontweight="bold", color=BLK,
         bbox=dict(boxstyle="round,pad=0.16", fc="#FFFFFF", ec=BLK, lw=0.72), zorder=6.5,
     )
 

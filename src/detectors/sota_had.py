@@ -368,12 +368,16 @@ def fit_pdbsnet(
     cube: np.ndarray,
     background_weight: Optional[np.ndarray] = None,
     verified_bg_mask: Optional[np.ndarray] = None,
+    ref_recon: Optional[np.ndarray] = None,
+    trust_anchor_mask: Optional[np.ndarray] = None,
+    trust_reg_mu: float = 0.0,
+    return_recon: bool = False,
     pd_stride: int = 2,
     epochs: int = 220,
     lr: float = 2e-3,
     seed: int = 2026,
     device: str = "cuda:0",
-) -> np.ndarray:
+):
     """PDBSNet (Wang et al., IEEE TGRS 2023): Pixel-Shuffle Downsampling Blind-Spot Network.
 
     Guaranteed equivalence: background_weight=None == ones.
@@ -423,6 +427,27 @@ def fit_pdbsnet(
     w_pd = pd_down(w_pad).squeeze(1).detach()  # (pd^2, H'/pd, W'/pd)
     w_sum = w_pd.sum().clamp_min(1e-12)
 
+    use_tr = (
+        (trust_reg_mu > 0.0)
+        and (ref_recon is not None)
+        and (trust_anchor_mask is not None)
+        and (background_weight is not None)
+        and (not np.allclose(background_weight, 1.0))
+    )
+    if use_tr:
+        ref_t = torch.from_numpy(np.asarray(ref_recon, dtype=np.float32)).permute(2, 0, 1).unsqueeze(0).to(dev)
+        anc_t = torch.from_numpy(np.asarray(trust_anchor_mask, dtype=np.float32)).unsqueeze(0).unsqueeze(0).to(dev)
+        if pad_h > 0 or pad_w > 0:
+            ref_pad = F.pad(ref_t, (0, pad_w, 0, pad_h), mode="reflect")
+            anc_pad = F.pad(anc_t, (0, pad_w, 0, pad_h), mode="reflect")
+        else:
+            ref_pad, anc_pad = ref_t, anc_t
+        ref_pd = pd_down(ref_pad).detach()
+        anc_pd = pd_down(anc_pad).squeeze(1).detach()
+    else:
+        ref_pd = None
+        anc_pd = None
+
     model = _PDBSNetModel(b, hidden=64).to(dev)
     opt = torch.optim.Adam(model.parameters(), lr=lr, weight_decay=1e-5)
 
@@ -432,6 +457,9 @@ def fit_pdbsnet(
         recon_pd = model(x_pd)
         err = (recon_pd - x_pd).abs().mean(dim=1) + 0.5 * (recon_pd - x_pd).square().mean(dim=1)
         loss = (w_pd * err).sum() / w_sum
+        if use_tr and ref_pd is not None and anc_pd is not None:
+            tr_err = (recon_pd - ref_pd).square().mean(dim=1)
+            loss = loss + float(trust_reg_mu) * (anc_pd * tr_err).mean()
         loss.backward()
         opt.step()
 
@@ -439,8 +467,11 @@ def fit_pdbsnet(
     with torch.no_grad():
         recon_pd = model(x_pd)
         recon_full = pd_up(recon_pd, hp, wp)[:, :, :h, :w]
-        scores = (recon_full - x_t).square().mean(dim=1).squeeze(0).cpu().numpy()
-    return scores.astype(np.float64)
+        scores = (recon_full - x_t).square().mean(dim=1).squeeze(0).cpu().numpy().astype(np.float64)
+        if return_recon:
+            recon_np = recon_full.squeeze(0).permute(1, 2, 0).cpu().numpy().astype(np.float32)
+            return scores, recon_np
+    return scores
 
 
 # ---------------------------------------------------------------------------
@@ -495,12 +526,16 @@ def fit_gthad(
     cube: np.ndarray,
     background_weight: Optional[np.ndarray] = None,
     verified_bg_mask: Optional[np.ndarray] = None,
+    ref_recon: Optional[np.ndarray] = None,
+    trust_anchor_mask: Optional[np.ndarray] = None,
+    trust_reg_mu: float = 0.0,
+    return_recon: bool = False,
     win_size: int = 10,
     epochs: int = 180,
     lr: float = 2e-3,
     seed: int = 2026,
     device: str = "cuda:0",
-) -> np.ndarray:
+):
     """GT-HAD (Lian et al., IEEE TNNLS 2025): Gated Transformer for HAD.
 
     Guaranteed equivalence: background_weight=None == ones.
@@ -545,6 +580,22 @@ def fit_gthad(
     w_win = w_win.squeeze(-1).detach()  # (N_win, W_tok)
     w_sum = w_win.sum().clamp_min(1e-12)
 
+    use_tr = (
+        (trust_reg_mu > 0.0)
+        and (ref_recon is not None)
+        and (trust_anchor_mask is not None)
+        and (background_weight is not None)
+        and (not np.allclose(background_weight, 1.0))
+    )
+    if use_tr:
+        ref_win, _, _ = to_windows(np.asarray(ref_recon, dtype=np.float32))
+        anc_win, _, _ = to_windows(np.asarray(trust_anchor_mask, dtype=np.float32)[:, :, None])
+        ref_win = ref_win.detach()
+        anc_win = anc_win.squeeze(-1).detach()
+    else:
+        ref_win = None
+        anc_win = None
+
     model = _GTHADNet(b, d_model=48, n_heads=4).to(dev)
     opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-4)
 
@@ -554,6 +605,9 @@ def fit_gthad(
         recon_win = model(x_win, bg_win)
         err = (recon_win - x_win).square().mean(dim=-1)
         loss = (w_win * err).sum() / w_sum
+        if use_tr and ref_win is not None and anc_win is not None:
+            tr_err = (recon_win - ref_win).square().mean(dim=-1)
+            loss = loss + float(trust_reg_mu) * (anc_win * tr_err).mean()
         loss.backward()
         opt.step()
 
@@ -562,5 +616,8 @@ def fit_gthad(
         recon_win = model(x_win, bg_win)
         recon_full = from_windows(recon_win, hp, wp, b)[:, :, :h, :w]
         x_t = torch.from_numpy(x_np).permute(2, 0, 1).unsqueeze(0).to(dev)
-        scores = (recon_full - x_t).square().mean(dim=1).squeeze(0).cpu().numpy()
-    return scores.astype(np.float64)
+        scores = (recon_full - x_t).square().mean(dim=1).squeeze(0).cpu().numpy().astype(np.float64)
+        if return_recon:
+            recon_np = recon_full.squeeze(0).permute(1, 2, 0).cpu().numpy().astype(np.float32)
+            return scores, recon_np
+    return scores

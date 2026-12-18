@@ -57,14 +57,19 @@ def fit_autoad(
     background_weight: Optional[np.ndarray] = None,
     verified_bg_mask: Optional[np.ndarray] = None,
     override_internal_bg: bool = True,
+    ref_recon: Optional[np.ndarray] = None,
+    trust_anchor_mask: Optional[np.ndarray] = None,
+    trust_reg_mu: float = 0.0,
+    return_recon: bool = False,
     epochs: int = 300,
     warmup_epochs: int = 25,
     refresh_every: int = 25,
     lr: float = 1e-3,
     seed: int = 2026,
     device: str = "cuda:0",
-) -> np.ndarray:
-    """Auto-AD-Proxy fully convolutional autoencoder with adaptive + PSR external weighting.
+):
+    """Auto-AD-Proxy fully convolutional autoencoder with adaptive + PSR external weighting
+    and optional Safe Trust-Region Background Manifold Anchor loss.
 
     Guaranteed equivalence: background_weight=None produces identical scores to ones.
     Final score is strictly unweighted MSE per pixel e_i = mean_b (x_i - x_hat_i)^2.
@@ -94,6 +99,20 @@ def fit_autoad(
         else None
     )
 
+    use_tr = (
+        (trust_reg_mu > 0.0)
+        and (ref_recon is not None)
+        and (trust_anchor_mask is not None)
+        and (background_weight is not None)
+        and (not np.allclose(background_weight, 1.0))
+    )
+    if use_tr:
+        ref_t = torch.from_numpy(np.asarray(ref_recon, dtype=np.float32)).permute(2, 0, 1).unsqueeze(0).to(dev)
+        anc_t = torch.from_numpy(np.asarray(trust_anchor_mask, dtype=np.float32)).unsqueeze(0).to(dev)
+    else:
+        ref_t = None
+        anc_t = None
+
     model = _AutoADNet(b).to(dev)
     opt = torch.optim.Adam(model.parameters(), lr=lr, betas=(0.9, 0.999))
     a_int = torch.ones((1, h, w), dtype=torch.float32, device=dev)
@@ -117,6 +136,9 @@ def fit_autoad(
 
         eff = w_ext.detach() * a_int.detach()
         loss = (eff * err).sum() / eff.sum().clamp_min(1e-12)
+        if use_tr and ref_t is not None and anc_t is not None:
+            tr_err = (recon - ref_t).square().mean(dim=1)
+            loss = loss + float(trust_reg_mu) * (anc_t * tr_err).mean()
         loss.backward()
         opt.step()
 
@@ -124,6 +146,9 @@ def fit_autoad(
     with torch.no_grad():
         recon = model(x_pad)[:, :, :h, :w]
         scores = (recon - x_t).square().mean(dim=1).squeeze(0).cpu().numpy().astype(np.float64)
+        if return_recon:
+            recon_np = recon.squeeze(0).permute(1, 2, 0).cpu().numpy().astype(np.float32)
+            return scores, recon_np
     return scores
 
 

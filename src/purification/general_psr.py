@@ -264,3 +264,106 @@ def run_psr_rgae(
         )
 
     return run_psr_generic(scene, "RGAE", _det, backend, cfg=cfg, aux_crd_scores=aux_crd_scores)
+
+
+def build_trust_anchor_mask(
+    s0: np.ndarray,
+    valid_mask: np.ndarray,
+    w_t: np.ndarray,
+    w_min: float = 0.25,
+    q_lo: float = 0.10,
+    q_hi: float = 0.30,
+) -> np.ndarray:
+    """Build GT-free background manifold anchor mask a_i(w_t) (identically 0 when w_t == 1)."""
+    if np.allclose(w_t, 1.0):
+        return np.zeros_like(w_t, dtype=np.float32)
+    q0 = compute_tail_probability(s0, valid_mask)
+    # Smaller q0 = more anomalous; top 10% baseline candidates get 0 anchor weight
+    b_mask = np.clip((q0 - q_lo) / max(q_hi - q_lo, 1e-6), 0.0, 1.0)
+    retain = np.clip((w_t - w_min) / max(1.0 - w_min, 1e-6), 0.0, 1.0)
+    boost = 1.0 + np.clip(w_t - 1.0, 0.0, 1.0)
+    return (b_mask * retain * boost * valid_mask.astype(np.float64)).astype(np.float32)
+
+
+def run_psr_trust_region_deep(
+    scene: SceneData,
+    detector_name: str,
+    backend: DecisionBackend,
+    seed: int = 2026,
+    cfg: Optional[PSRConfig] = None,
+    trust_reg_mu: float = 0.50,
+    device: str = "cuda:0",
+    aux_crd_scores: Optional[np.ndarray] = None,
+) -> GenericPSRResult:
+    """Closed-loop PSR for Auto-AD / PDBSNet / GT-HAD with Safe Trust-Region Manifold Anchor Loss."""
+    from src.detectors.sota_had import fit_gthad, fit_pdbsnet
+
+    cfg = cfg or PSRConfig(max_outer_iters=2, w_min=0.15, w_max=1.8, budget_m_minus=0.025, budget_m_plus=0.015)
+    valid = scene.valid_pixel_mask
+    cache: Dict[str, Any] = {"s0": None, "recon0": None}
+
+    def _fit_one(w: np.ndarray, vbg: Optional[np.ndarray]) -> np.ndarray:
+        is_uniform = bool(np.allclose(w, 1.0))
+        if is_uniform and cache["s0"] is not None:
+            return cache["s0"]
+
+        ref_recon = None if is_uniform else cache["recon0"]
+        anc_mask = (
+            None
+            if (is_uniform or cache["s0"] is None)
+            else build_trust_anchor_mask(cache["s0"], valid, w, w_min=cfg.w_min)
+        )
+        mu_eff = 0.0 if is_uniform else float(trust_reg_mu)
+        ret_rec = is_uniform and (cache["recon0"] is None)
+
+        if detector_name == "AutoAD":
+            out = fit_autoad(
+                scene.cube,
+                background_weight=None if is_uniform else w,
+                verified_bg_mask=vbg,
+                override_internal_bg=True,
+                ref_recon=ref_recon,
+                trust_anchor_mask=anc_mask,
+                trust_reg_mu=mu_eff,
+                return_recon=ret_rec,
+                epochs=300,
+                seed=seed,
+                device=device,
+            )
+        elif detector_name == "PDBSNet":
+            out = fit_pdbsnet(
+                scene.cube,
+                background_weight=None if is_uniform else w,
+                verified_bg_mask=vbg,
+                ref_recon=ref_recon,
+                trust_anchor_mask=anc_mask,
+                trust_reg_mu=mu_eff,
+                return_recon=ret_rec,
+                epochs=220,
+                seed=seed,
+                device=device,
+            )
+        elif detector_name == "GT-HAD":
+            out = fit_gthad(
+                scene.cube,
+                background_weight=None if is_uniform else w,
+                verified_bg_mask=vbg,
+                ref_recon=ref_recon,
+                trust_anchor_mask=anc_mask,
+                trust_reg_mu=mu_eff,
+                return_recon=ret_rec,
+                epochs=180,
+                seed=seed,
+                device=device,
+            )
+        else:
+            raise ValueError(f"Unsupported deep trust-region detector: {detector_name}")
+
+        if ret_rec:
+            s0, recon0 = out
+            cache["s0"] = s0
+            cache["recon0"] = recon0
+            return s0
+        return out
+
+    return run_psr_generic(scene, f"{detector_name}-TR", _fit_one, backend, cfg=cfg, aux_crd_scores=aux_crd_scores)
